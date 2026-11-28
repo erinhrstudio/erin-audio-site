@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ERIN Audio · Plugin audio</title>
+<meta name="description" content="ERIN Audio: plugin audio progettati da zero. ERIN PF2 Parametric Fuzz ed ERIN Verb.">
+<meta property="og:title" content="ERIN Audio">
+<meta property="og:description" content="Plugin audio progettati da zero: ERIN PF2 Parametric Fuzz ed ERIN Verb.">
+<meta property="og:image" content="img/og.jpg">
+<link rel="icon" href="img/erin-soundlab.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0d0b0f; --panel:#17131b; --line:#2c2433; --text:#efe6d8; --muted:#b3a89a;
+  --cream:#f1dcb4; --violet:#a63de0; --violet-2:#c77dff; --amber:#e8a33c; --teal:#2a8c8a;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 Inter,system-ui,sans-serif}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--violet-2)}
+h1,h2,h3{font-family:Oswald,Impact,sans-serif;text-transform:uppercase;letter-spacing:.02em;line-height:1.1;margin:0 0 .5em}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+
+/* nav */
+header.nav{position:sticky;top:0;z-index:10;background:rgba(13,11,15,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header.nav .wrap{display:flex;align-items:center;gap:20px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--cream);font:700 22px Oswald,sans-serif;letter-spacing:.04em}
+.brand img{width:40px;height:40px}
+nav.links{display:flex;gap:18px;margin-left:auto}
+nav.links a{color:var(--text);text-decoration:none;font-weight:600;font-size:14px;text-transform:uppercase;letter-spacing:.06em}
+nav.links a:hover{color:var(--violet-2)}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.lang button{background:none;border:0;color:var(--muted);font:600 13px Inter,sans-serif;padding:6px 10px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--violet);color:#fff}
+
+/* hero */
+.hero{position:relative;overflow:hidden;background:url(img/texture.jpg) center/cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,11,15,.2),var(--bg))}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1.15fr;gap:40px;align-items:center;padding-top:72px;padding-bottom:72px}
+.kicker{color:var(--amber);font-weight:600;text-transform:uppercase;letter-spacing:.14em;font-size:13px}
+.hero h1{font-size:clamp(40px,6vw,72px);color:var(--cream)}
+.hero h1 em{font-style:normal;color:var(--violet-2)}
+.hero p{color:var(--muted);font-size:18px;max-width:34em}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.btn{display:inline-block;padding:12px 22px;border-radius:8px;font-weight:600;text-decoration:none;border:1px solid var(--violet);color:#fff;background:var(--violet)}
+.btn.ghost{background:transparent;color:var(--cream);border-color:var(--cream)}
+.hero-shot{border-radius:14px;box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 1px #000;transform:rotate(1.5deg)}
+
+/* sections */
+section{padding:80px 0}
+.lead{color:var(--muted);max-width:46em;font-size:18px}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-top:32px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.card img{aspect-ratio:3/2;object-fit:cover;width:100%}
+.card .body{padding:22px;flex:1;display:flex;flex-direction:column}
+.card h3{font-size:26px;color:var(--cream)}
+.card p{color:var(--muted);flex:1}
+.tag{align-self:flex-start;display:inline-block;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;padding:3px 10px;border-radius:999px;background:#2a1838;color:var(--violet-2);margin-bottom:10px}
+.tag.amber{background:#2e2213;color:var(--amber)}
+
+.product{border-top:1px solid var(--line)}
+.split{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:start}
+.split.rev{grid-template-columns:1fr 1.1fr}
+.product h2{font-size:clamp(34px,4.5vw,52px);color:var(--cream)}
+.product h2 small{display:block;font-size:.45em;color:var(--violet-2);letter-spacing:.12em}
+ul.feat{list-style:none;padding:0;margin:20px 0}
+ul.feat li{padding:10px 0 10px 30px;border-bottom:1px solid var(--line);position:relative}
+ul.feat li::before{content:"";position:absolute;left:4px;top:19px;width:10px;height:10px;border-radius:50%;background:var(--violet);box-shadow:0 0 10px var(--violet)}
+ul.feat b{color:var(--cream)}
+.shots{display:grid;gap:14px}
+.switch{display:flex;gap:8px;margin-bottom:12px}
+.switch button{flex:1;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--muted);font:700 16px Oswald,sans-serif;letter-spacing:.08em;cursor:pointer}
+.switch button[aria-pressed=true]{border-color:var(--violet);color:#fff;background:#2a1838}
+.shot{border-radius:12px;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.presets span{font-size:13px;padding:5px 11px;border-radius:6px;background:var(--panel);border:1px solid var(--line);color:var(--text)}
+.presets.amber span{border-color:#4a3618}
+.verb-visual{position:relative}
+.verb-visual .knob{position:absolute;width:24%;right:-4%;bottom:-8%;filter:drop-shadow(0 12px 20px rgba(0,0,0,.6))}
+.note{font-size:13px;color:var(--muted);margin-top:10px}
+
+.about{background:linear-gradient(180deg,var(--bg),#140f18)}
+.about .wrap{display:grid;grid-template-columns:200px 1fr;gap:40px;align-items:center}
+.contact{text-align:center}
+.contact .lead{margin:0 auto}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+html[lang=it] [data-en],html[lang=en] [data-it]{display:none!important}
+
+@media (max-width:860px){
+  nav.links{display:none}
+  .lang{margin-left:auto}
+  .hero .wrap,.split,.split.rev,.cards,.about .wrap{grid-template-columns:1fr}
+  .hero-shot{transform:none}
+  .about .wrap img{width:140px}
+  section{padding:56px 0}
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="img/erin-soundlab.png" alt="">ERIN AUDIO</a>
+    <nav class="links">
+      <a href="#plugin"><span data-it>Plugin</span><span data-en>Plugins</span></a>
+      <a href="#pf2">PF2</a>
+      <a href="#verb">Verb</a>
+      <a href="#about"><span data-it>Chi siamo</span><span data-en>About</span></a>
+      <a href="#contatti"><span data-it>Contatti</span><span data-en>Contact</span></a>
+    </nav>
+    <div class="lang" role="group" aria-label="Lingua / Language">
+      <button type="button" data-set-lang="it" aria-pressed="true">IT</button>
+      <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <div class="kicker"><span data-it>Plugin audio · AU · VST3 · Standalone</span><span data-en>Audio plugins · AU · VST3 · Standalone</span></div>
+      <h1><span data-it>Suono <em>vero</em>,<br>progettato da zero.</span><span data-en><em>Real</em> sound,<br>built from scratch.</span></h1>
+      <p data-it>ERIN Audio crea plugin per chitarristi, bassisti e produttori: circuiti modellati componente per componente e riverberi nati da stanze calcolate con l'acustica fisica.</p>
+      <p data-en>ERIN Audio makes plugins for guitarists, bassists and producers: circuits modelled component by component, and reverbs born from rooms computed with physical acoustics.</p>
+      <div class="btns">
+        <a class="btn" href="#pf2"><span data-it>Scopri PF2</span><span data-en>Discover PF2</span></a>
+        <a class="btn ghost" href="#verb"><span data-it>Scopri Verb</span><span data-en>Discover Verb</span></a>
+      </div>
+    </div>
+    <img class="hero-shot" src="img/pf2-dirty.jpg" alt="ERIN PF2 Parametric Fuzz" width="1437" height="1096">
+  </div>
+</div>
+
+<section id="plugin">
+  <div class="wrap">
+    <h2><span data-it>I plugin</span><span data-en>The plugins</span></h2>
+    <p class="lead" data-it>Due strumenti, un solo modo di lavorare: niente scorciatoie, niente campioni presi da altri. Ogni suono nasce da un modello nostro.</p>
+    <p class="lead" data-en>Two tools, one way of working: no shortcuts, no borrowed samples. Every sound comes from a model of our own.</p>
+    <div class="cards">
+      <article class="card">
+        <img src="img/pf2-clean.jpg" alt="ERIN PF2 Parametric Fuzz" loading="lazy">
+        <div class="body">
+          <span class="tag">Fuzz · EQ</span>
+          <h3>ERIN PF2 Parametric Fuzz</h3>
+          <p data-it>Un filtro parametrico a valvola che diventa fuzz. Modo Clean per scolpire il tono, modo Dirty per farlo urlare.</p>
+          <p data-en>A valve parametric filter that turns into a fuzz. Clean mode to sculpt your tone, Dirty mode to make it scream.</p>
+          <a href="#pf2"><span data-it>Dettagli →</span><span data-en>Details →</span></a>
+        </div>
+      </article>
+      <article class="card">
+        <img src="img/verb-chassis.jpg" alt="ERIN Verb" loading="lazy">
+        <div class="body">
+          <span class="tag amber">Reverb</span>
+          <h3>ERIN Verb</h3>
+          <p data-it>Riverbero a convoluzione e ibrido: sale, stanze, lastre e molla progettate con l'acustica fisica, in una carrozzeria anni '50.</p>
+          <p data-en>Convolution and hybrid reverb: halls, rooms, plates and spring designed with physical acoustics, in a 1950s chassis.</p>
+          <a href="#verb"><span data-it>Dettagli →</span><span data-en>Details →</span></a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="pf2" class="product">
+  <div class="wrap split">
+    <div>
+      <h2><small>ERIN AUDIO</small>PF2 Parametric Fuzz</h2>
+      <p class="lead" data-it>Un circuito vero, simulato nota per nota: un filtro parametrico con valvola che in modo Dirty si trasforma in un fuzz ricco e reattivo al tocco.</p>
+      <p class="lead" data-en>A real circuit, simulated note by note: a valve parametric filter that turns, in Dirty mode, into a rich fuzz that reacts to your touch.</p>
+      <ul class="feat">
+        <li data-it><b>Clean e Dirty</b>: due anime nello stesso pedale, dal boost d'equalizzazione al muro di fuzz.</li>
+        <li data-en><b>Clean and Dirty</b>: two souls in one pedal, from EQ boost to a wall of fuzz.</li>
+        <li data-it><b>Gain, Frequency, Height, Bandwidth</b>: picco o notch dove vuoi, con 5 larghezze di banda.</li>
+        <li data-en><b>Gain, Frequency, Height, Bandwidth</b>: a peak or a notch wherever you want, with 5 bandwidths.</li>
+        <li data-it><b>Curva in tempo reale</b>: il grafico mostra la risposta del modello mentre giri le manopole.</li>
+        <li data-en><b>Live curve</b>: the display shows the model's response while you turn the knobs.</li>
+        <li data-it><b>Strumenti da studio</b>: VU in/out, meter PK/TP/RMS, Auto Level, A/B, undo/redo.</li>
+        <li data-en><b>Studio tools</b>: in/out VU, PK/TP/RMS meter, Auto Level, A/B, undo/redo.</li>
+        <li data-it><b>16 preset di fabbrica</b> e interfaccia in italiano o inglese, ridimensionabile.</li>
+        <li data-en><b>16 factory presets</b> and a resizable interface in Italian or English.</li>
+      </ul>
+      <h3 style="font-size:18px;color:var(--muted)"><span data-it>Alcuni preset</span><span data-en>Some presets</span></h3>
+      <div class="presets" data-it>
+        <span>Fuzz classico</span><span>Muro di fuzz</span><span>Assolo che canta</span><span>Fuzz per basso</span><span>Ronzio lo-fi</span><span>Wah fermo aperto</span><span>Presenza 3 kHz</span><span>Medie scavate</span>
+      </div>
+      <div class="presets" data-en>
+        <span>Classic fuzz</span><span>Fuzz wall</span><span>Singing lead</span><span>Bass fuzz</span><span>Lo-fi buzz</span><span>Fixed wah, open</span><span>Presence 3 kHz</span><span>Scooped mids</span>
+      </div>
+    </div>
+    <div class="shots">
+      <div class="switch" role="group" aria-label="Mode">
+        <button type="button" data-shot="img/pf2-clean.jpg" aria-pressed="false">CLEAN</button>
+        <button type="button" data-shot="img/pf2-dirty.jpg" aria-pressed="true">DIRTY</button>
+      </div>
+      <img id="pf2-shot" class="shot" src="img/pf2-dirty.jpg" alt="ERIN PF2" width="1437" height="1096" loading="lazy">
+      <p class="note">AU · VST3 · Standalone — macOS<span data-it> (Windows in arrivo)</span><span data-en> (Windows coming soon)</span></p>
+    </div>
+  </div>
+</section>
+
+<section id="verb" class="product">
+  <div class="wrap split rev">
+    <div class="verb-visual">
+      <img class="shot" src="img/verb-chassis.jpg" alt="ERIN Verb" width="1600" height="1067" loading="lazy">
+      <img class="knob" src="img/verb-knob.png" alt="" loading="lazy">
+    </div>
+    <div>
+      <h2><small>ERIN AUDIO</small>ERIN Verb</h2>
+      <p class="lead" data-it>Ogni preset è una stanza progettata: dimensioni, materiali, pubblico e aria. Il plugin ne calcola le riflessioni e la coda, poi ti lascia mettere le mani su tutto.</p>
+      <p class="lead" data-en>Every preset is a designed room: size, materials, audience and air. The plugin computes its reflections and tail, then lets you get your hands on everything.</p>
+      <ul class="feat">
+        <li data-it><b>Convoluzione o ibrido</b>: coda a convoluzione oppure algoritmica modulata, tarata sulla stessa stanza.</li>
+        <li data-en><b>Convolution or hybrid</b>: a convolution tail or a modulated algorithmic one, matched to the same room.</li>
+        <li data-it><b>Reverb Scope</b>: il monitor mostra la risposta vera del preset, con predelay, prime riflessioni e coda.</li>
+        <li data-en><b>Reverb Scope</b>: the monitor shows the preset's true response, with predelay, early reflections and tail.</li>
+        <li data-it><b>Pensato per il mix</b>: predelay a tempo, ducking, low/high cut, width, decay per banda.</li>
+        <li data-en><b>Built for the mix</b>: tempo-synced predelay, ducking, low/high cut, width, per-band decay.</li>
+        <li data-it><b>Livello costante</b>: tutti i preset suonano allo stesso volume percepito (LUFS).</li>
+        <li data-en><b>Consistent level</b>: every preset plays at the same perceived loudness (LUFS).</li>
+        <li data-it><b>Le tue IR</b>: carica una risposta all'impulso tua; resta salvata nella sessione.</li>
+        <li data-en><b>Your own IRs</b>: load your own impulse response; it is saved with the session.</li>
+      </ul>
+      <h3 style="font-size:18px;color:var(--muted)"><span data-it>16 stanze</span><span data-en>16 rooms</span></h3>
+      <div class="presets amber">
+        <span>Recital Hall</span><span>Concert Hall</span><span>Cathedral</span><span>Brick Hall</span><span>Live Room</span><span>Wood Studio</span><span>Stone Chamber</span><span>Velvet Booth</span><span>Close Air</span><span>Gold Plate</span><span>Silver Plate</span><span>Chrome Plate</span><span>Punch Plate</span><span>Coil Tank</span><span>Snap Gate</span><span>Backwash</span>
+      </div>
+      <p class="note">AU · VST3 · Standalone — macOS</p>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="about">
+  <div class="wrap">
+    <img src="img/erin-soundlab.png" alt="ERIN Soundlab" width="240" height="240">
+    <div>
+      <h2 style="color:var(--cream)"><span data-it>ERIN Soundlab</span><span data-en>ERIN Soundlab</span></h2>
+      <p class="lead" data-it>ERIN Audio nasce in un piccolo laboratorio italiano. Partiamo dagli schemi elettrici e dalle formule dell'acustica, non dai preset di qualcun altro: ogni plugin è verificato con migliaia di test automatici prima di arrivare nelle tue mani.</p>
+      <p class="lead" data-en>ERIN Audio was born in a small Italian lab. We start from schematics and the equations of acoustics, not from someone else's presets: every plugin goes through thousands of automated tests before it reaches you.</p>
+    </div>
+  </div>
+</section>
+
+<section id="contatti" class="contact">
+  <div class="wrap">
+    <h2><span data-it>Restiamo in contatto</span><span data-en>Stay in touch</span></h2>
+    <p class="lead" data-it>I plugin sono in fase di beta. Scrivici per provarli in anteprima o per avere notizie sull'uscita.</p>
+    <p class="lead" data-en>The plugins are in beta. Write to us to try them early or to hear about the release.</p>
+    <div class="btns" style="justify-content:center">
+      <a class="btn" href="mailto:info@erinaudio.example"><span data-it>Scrivici</span><span data-en>Email us</span></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr">2026</span> ERIN Audio</span>
+    <span data-it>Fatto in Italia</span><span data-en>Made in Italy</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  function setLang(l){
+    root.lang=l;
+    document.querySelectorAll('[data-set-lang]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.setLang===l)});
+    try{localStorage.setItem('erin-lang',l)}catch(e){}
+  }
+  var saved=null; try{saved=localStorage.getItem('erin-lang')}catch(e){}
+  setLang(saved||((navigator.language||'it').toLowerCase().indexOf('it')===0?'it':'en'));
+  document.querySelectorAll('[data-set-lang]').forEach(function(b){b.onclick=function(){setLang(b.dataset.setLang)}});
+  var shot=document.getElementById('pf2-shot');
+  document.querySelectorAll('[data-shot]').forEach(function(b){b.onclick=function(){
+    shot.src=b.dataset.shot;
+    document.querySelectorAll('[data-shot]').forEach(function(x){x.setAttribute('aria-pressed',x===b)});
+  }});
+  document.getElementById('yr').textContent=new Date().getFullYear();
+})();
+</script>
+</body>
+</html>

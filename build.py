@@ -10,7 +10,8 @@ OUT = Path(__file__).parent
 EMAIL = "erinhrstudio@proton.me"
 
 # Link esterni: lascia "" finché non esistono (il sito mostra "in arrivo").
-SOCIAL = {"youtube": "", "instagram": "", "tiktok": ""}
+SOCIAL = {"youtube": "https://www.youtube.com/@erinhrstudio", "instagram": "https://www.instagram.com/erin.soundlab/", "tiktok": "https://www.tiktok.com/@erinhrstudio"}
+HANDLE = {"youtube": "@erinhrstudio", "instagram": "@erin.soundlab", "tiktok": "@erinhrstudio"}
 SHOP_LINK = {"pf2": "", "verb": ""}      # link di acquisto del negozio esterno
 DEMO_LINK = {"pf2": "", "verb": ""}      # link di download delle demo
 PRICE = {"pf2": "", "verb": ""}          # es. "€ 49" — vuoto = "prezzo in arrivo"
@@ -283,6 +284,11 @@ def plugin_card(k, p):
 
 SOON_CARD = f"""<article class="pcard soon-card"><div>{ic("infinity")}{t("Altri plugin<br>in arrivo", "More plugins<br>coming soon")}</div></article>"""
 
+def fcard(k, ico, name, a, b):
+    return (f'<a class="fcard" href="{SOCIAL[k]}" target="_blank" rel="noopener">{ic(ico)}<b>{name}</b><span class="handle">{HANDLE[k]}</span>'
+            f'<div class="thumbs"><img src="{a}" alt="" loading="lazy"><img src="{b}" alt="" loading="lazy"></div></a>')
+
+
 HOME = f"""<section class="hero">
   <div class="wrap hero-grid">
     <div class="hero-left">
@@ -326,9 +332,9 @@ HOME = f"""<section class="hero">
   <div class="wrap">
     <div class="head-row"><h2 class="hline">Follow the lab</h2><span class="muted-caps">{t("Entra nella community ERIN Soundlab", "Enter the ERIN Soundlab community")}</span></div>
     <div class="fgrid">
-      <div class="fcard">{ic("note")}<b>TikTok</b><span class="soon-pill">{t("In arrivo", "Coming soon")}</span><div class="thumbs"><img src="img/pf2-d-valvola.jpg" alt="" loading="lazy"><img src="img/pf2-d-mode.jpg" alt="" loading="lazy"></div></div>
-      <div class="fcard">{ic("play")}<b>YouTube</b><span class="soon-pill">{t("In arrivo", "Coming soon")}</span><div class="thumbs"><img src="img/pf2-d-curva.jpg" alt="" loading="lazy"><img src="img/verb-d-scope.jpg" alt="" loading="lazy"></div></div>
-      <div class="fcard">{ic("insta")}<b>Instagram</b><span class="soon-pill">{t("In arrivo", "Coming soon")}</span><div class="thumbs"><img src="img/verb-d-valvola.jpg" alt="" loading="lazy"><img src="img/pf2-d-bandwidth.jpg" alt="" loading="lazy"></div></div>
+      {fcard("tiktok", "note", "TikTok", "img/pf2-d-valvola.jpg", "img/pf2-d-mode.jpg")}
+      {fcard("youtube", "play", "YouTube", "img/pf2-d-curva.jpg", "img/verb-d-scope.jpg")}
+      {fcard("instagram", "insta", "Instagram", "img/verb-d-valvola.jpg", "img/pf2-d-bandwidth.jpg")}
     </div>
   </div>
 </section>"""

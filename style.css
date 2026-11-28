@@ -148,6 +148,9 @@ h2.hline::after{content:"";flex:1;height:2px;background:linear-gradient(90deg,va
 .fgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .fcard{border:1px solid #3c4a4c;border-radius:12px;padding:16px;background:linear-gradient(180deg,rgba(30,44,46,.5),rgba(16,14,18,.9));display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center}
 .fcard:nth-child(2){border-color:#4a2f62;background:linear-gradient(180deg,rgba(60,30,80,.4),rgba(16,14,18,.9))}
+.fcard{text-decoration:none;color:var(--text)}
+.fcard:hover{border-color:var(--violet-2)}
+.fcard .handle{color:var(--muted);font-size:14px;justify-self:end}
 .fcard b{font:600 22px Oswald,sans-serif;color:var(--cream)}
 .fcard .ic{color:var(--cream);width:34px;height:34px}
 .thumbs{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:10px}

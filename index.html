@@ -3,113 +3,159 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Plugin audio · ERIN Soundlab</title>
-<meta name="description" content="ERIN Soundlab: plugin audio per musicisti creativi. ERIN PF2 Parametric Fuzz ed ERIN Verb.">
-<meta property="og:title" content="ERIN Soundlab · Audio plugins">
-<meta property="og:description" content="ERIN Soundlab: plugin audio per musicisti creativi. ERIN PF2 Parametric Fuzz ed ERIN Verb.">
+<title>Plugin audio per musicisti creativi · ERIN Soundlab</title>
+<meta name="description" content="ERIN Soundlab: plugin audio per musicisti creativi. PF2 Parametric Fuzz ed ERIN Verb.">
+<meta property="og:title" content="ERIN Soundlab · Audio plugins for creative musicians">
+<meta property="og:description" content="ERIN Soundlab: plugin audio per musicisti creativi. PF2 Parametric Fuzz ed ERIN Verb.">
 <meta property="og:image" content="img/og.jpg">
 <link rel="icon" href="img/erin-soundlab.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <script src="site.js" defer></script>
 </head>
 <body>
-<header class="nav">
+<header class="top">
   <div class="wrap">
-    <a class="brand" href="index.html" aria-label="ERIN Soundlab"><img src="img/erin-soundlab.png" alt="" width="52" height="52"><span>ERIN<br><small>SOUNDLAB</small></span></a>
-    <button class="burger" type="button" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button>
-    <nav class="links"><a href="plugin.html"><span data-it>Plugin</span><span data-en>Plugins</span></a><a href="freeware.html"><span data-it>Freeware e demo</span><span data-en>Freeware &amp; demos</span></a><a href="shop.html"><span data-it>Shop</span><span data-en>Shop</span></a><a href="tutorial.html"><span data-it>Tutorial</span><span data-en>Tutorials</span></a><a href="about.html"><span data-it>Chi siamo</span><span data-en>About</span></a><a href="support.html"><span data-it>Supporto</span><span data-en>Support</span></a></nav>
-    <div class="lang" role="group" aria-label="Lingua / Language">
-      <button type="button" data-set-lang="it" aria-pressed="true">IT</button>
-      <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+    <a class="logo" href="index.html" aria-label="ERIN Soundlab"><img src="img/erin-soundlab.png" alt="ERIN Soundlab" width="240" height="240"></a>
+    <div class="top-main">
+      <div class="top-line">
+        <a class="wordmark" href="index.html">ERIN SOUNDLAB</a>
+        <span class="tagline">Audio plugins for creative musicians</span>
+        <div class="top-tools">
+          <div class="lang" role="group" aria-label="Lingua / Language">
+            <button type="button" data-set-lang="it" aria-pressed="true">IT</button>
+            <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+          </div>
+          <a class="cart" href="shop.html" aria-label="Shop"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M3 7h7l5 25h24l4-17H13"/><circle cx="18" cy="40" r="3"/><circle cx="36" cy="40" r="3"/></svg></a>
+          <button class="burger" type="button" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button>
+        </div>
+      </div>
+      <nav class="links"><a href="index.html" aria-current=page><span data-it>Home</span><span data-en>Home</span></a><a href="plugin.html"><span data-it>Plugin</span><span data-en>Plugins</span></a><a href="freeware.html"><span data-it>Freeware</span><span data-en>Freeware</span></a><a href="demo.html"><span data-it>Demo</span><span data-en>Demos</span></a><a href="tutorial.html"><span data-it>Tutorial</span><span data-en>Tutorials</span></a><a href="shop.html"><span data-it>Shop</span><span data-en>Shop</span></a><a href="about.html"><span data-it>Chi siamo</span><span data-en>About</span></a></nav>
     </div>
   </div>
 </header>
 <main>
 <section class="hero">
-  <div class="wrap">
-    <div class="hero-text">
-      <h1>ERIN<br>SOUNDLAB</h1>
-      <p class="sub"><span data-it>Plugin audio per musicisti creativi</span><span data-en>Audio plugins for creative musicians</span></p>
-      <p class="cats">Fuzz · EQ · Reverb · Utilities</p>
-      <div class="btns">
-        <a class="btn cream" href="plugin.html"><span data-it>Scopri i plugin</span><span data-en>Discover the plugins</span> →</a>
-        <a class="btn ghost" href="freeware.html"><span data-it>Download gratuiti</span><span data-en>Free downloads</span></a>
-      </div>
-    </div>
-    <div class="hero-valve"><img src="img/valvola.jpg" alt="" width="720" height="840"></div>
-  </div>
-</section>
-
-<section class="featured">
-  <div class="wrap">
-    <h2 class="rule"><span data-it>Plugin in evidenza</span><span data-en>Featured plugin</span></h2>
-    <div class="feat-grid">
-      <a href="plugin.html#pf2" class="feat-shot"><img src="img/pf2-dirty.jpg" alt="ERIN PF2 Parametric Fuzz" width="1437" height="1096"></a>
-      <div>
-        <span class="badge"><span data-it>Nuovo</span><span data-en>New</span></span>
-        <h3 class="big">PF2<br>Parametric Fuzz</h3>
-        <p data-it>Un circuito vero, simulato componente per componente: filtro parametrico a valvola, modo Clean e Dirty, curva di risposta in tempo reale e 16 preset di fabbrica.</p><p data-en>A real circuit, simulated component by component: valve parametric filter, Clean and Dirty modes, a live response curve and 16 factory presets.</p>
-        <div class="btns col">
-          <a class="btn cream" href="plugin.html#pf2"><span data-it>Scopri PF2</span><span data-en>Discover PF2</span> →</a>
-          <a class="btn ghost" href="freeware.html#demo"><span data-it>Demo gratuita</span><span data-en>Free demo</span> ↓</a>
-        </div>
-      </div>
-    </div>
-    <div class="features">
-  <div><svg viewBox="0 0 48 48"><path d="M2 24h8l4-10 6 22 6-30 6 26 4-8h10"/></svg><b>VST3 · AU · Standalone</b><span data-it>macOS (Windows in arrivo)</span><span data-en>macOS (Windows coming soon)</span></div>
-  <div><svg viewBox="0 0 48 48"><path d="M12 6v36M24 6v36M36 6v36"/><rect x="7" y="12" width="10" height="6" rx="2"/><rect x="19" y="28" width="10" height="6" rx="2"/><rect x="31" y="18" width="10" height="6" rx="2"/></svg><span data-it><b>Suono pro</b>workflow semplice</span><span data-en><b>Pro sound</b>simple workflow</span></div>
-  <div><svg viewBox="0 0 48 48"><path d="M24 24c-5-7-9-10-14-10a10 10 0 0 0 0 20c5 0 9-3 14-10s9-10 14-10a10 10 0 0 1 0 20c-5 0-9-3-14-10z"/></svg><span data-it><b>Freeware e demo</b>prova prima di comprare</span><span data-en><b>Freeware &amp; demos</b>try before you buy</span></div>
-  <div><svg viewBox="0 0 48 48"><path d="M28 3 10 28h13l-3 17 18-26H25z"/></svg><span data-it><b>Fatto da musicisti</b>per musicisti</span><span data-en><b>Made by musicians</b>for musicians</span></div>
+  <div class="wrap hero-grid">
+    <div class="hero-left">
+      <div class="kicker">ERIN SOUNDLAB</div>
+      <h1><span data-it>Plugin audio<br>per musicisti<br>creativi</span><span data-en>Audio plugins<br>for creative<br>musicians</span></h1>
+      <p class="hero-p" data-it>ERIN Soundlab è il laboratorio dove nascono i plugin ERIN Audio: circuiti modellati componente per componente e stanze calcolate con l'acustica fisica, per chitarristi, bassisti, producer e sound designer.</p><p class="hero-p" data-en>ERIN Soundlab is the lab where ERIN Audio plugins are born: circuits modelled component by component and rooms computed with physical acoustics, for guitarists, bassists, producers and sound designers.</p>
+      <div class="cats">
+  <a href="plugin.html?cat=distortion"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M2 24h8l4-10 6 22 6-30 6 26 4-8h10"/></svg><span data-it>Distorsione<br>& fuzz</span><span data-en>Distortion<br>& fuzz</span></a>
+  <a href="plugin.html?cat=reverb"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="m24 6 18 9-18 9-18-9z"/><path d="m6 24 18 9 18-9M6 33l18 9 18-9"/></svg><span data-it>Riverbero<br>& spazio</span><span data-en>Reverb<br>& space</span></a>
+  <a href="plugin.html?cat=modulation"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="17"/><path d="M24 24l8-8"/><path d="M24 7v4M41 24h-4M7 24h4"/></svg><span data-it>Modulazione<br>& movimento</span><span data-en>Modulation<br>& movement</span></a>
+  <a href="plugin.html?cat=utility"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="7"/><path d="M24 4v6M24 38v6M4 24h6M38 24h6M10 10l4 4M34 34l4 4M38 10l-4 4M14 34l-4 4"/></svg><span data-it>Utility<br>& strumenti</span><span data-en>Utilities<br>& tools</span></a>
 </div>
+    </div>
+    <div class="hero-right">
+      <h2 class="rule"><span data-it>Plugin in evidenza</span><span data-en>Featured plugin</span></h2>
+      <div class="carousel" data-carousel>
+        <div class="slide on" data-slide>
+  <a class="slide-shot" href="pf2.html"><img src="img/pf2-dirty.jpg" alt="PF2 Parametric Fuzz" width="1437" height="1096"></a>
+  <div class="slide-text">
+    <h3 class="pname">PF2<small>Parametric Fuzz</small></h3>
+    <p data-it>Fuzz parametrico a valvola: modo Clean per scolpire il tono, Dirty per farlo urlare.</p><p data-en>Valve parametric fuzz: Clean mode to sculpt your tone, Dirty to make it scream.</p>
+    <ul class="checks"><li><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="m8 25 10 10 22-22"/></svg><span data-it>Modi Clean e Dirty</span><span data-en>Clean and Dirty modes</span></li><li><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="m8 25 10 10 22-22"/></svg><span data-it>Filtro parametrico a valvola</span><span data-en>Valve parametric filter</span></li><li><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="m8 25 10 10 22-22"/></svg><span data-it>Curva di risposta in tempo reale</span><span data-en>Live response curve</span></li><li><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="m8 25 10 10 22-22"/></svg><span data-it>VST3 / AU / Standalone</span><span data-en>VST3 / AU / Standalone</span></li></ul>
+    <a class="btn violet" href="pf2.html"><span data-it>Scopri</span><span data-en>Discover</span> PF2 <svg class="ic sm" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 24h34M28 12l12 12-12 12"/></svg></a>
+    <a class="btn ghost" href="demo.html"><span data-it>Demo gratuita</span><span data-en>Free demo</span> <svg class="ic sm" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6v24M14 20l10 10 10-10M8 34v8h32v-8"/></svg></a>
+  </div>
+</div>
+        <div class="slide" data-slide>
+  <a class="slide-shot" href="verb.html"><img src="img/verb.jpg" alt="ERIN Verb" width="1536" height="1024" loading="lazy"></a>
+  <div class="slide-text">
+    <h3 class="pname">ERIN<small>Verb</small></h3>
+    <p data-it>Riverbero a convoluzione e ibrido: 16 stanze progettate con l'acustica fisica.</p><p data-en>Convolution and hybrid reverb: 16 rooms designed with physical acoustics.</p>
+    <ul class="checks"><li><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="m8 25 10 10 22-22"/></svg><span data-it>Convoluzione o ibrido</span><span data-en>Convolution or hybrid</span></li><li><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="m8 25 10 10 22-22"/></svg><span data-it>16 stanze, lastre e molla</span><span data-en>16 rooms, plates and spring</span></li><li><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="m8 25 10 10 22-22"/></svg><span data-it>Reverb Scope in tempo reale</span><span data-en>Live Reverb Scope</span></li><li><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="m8 25 10 10 22-22"/></svg><span data-it>VST3 / AU / Standalone</span><span data-en>VST3 / AU / Standalone</span></li></ul>
+    <a class="btn violet" href="verb.html"><span data-it>Scopri</span><span data-en>Discover</span> Verb <svg class="ic sm" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 24h34M28 12l12 12-12 12"/></svg></a>
+    <a class="btn ghost" href="demo.html"><span data-it>Demo gratuita</span><span data-en>Free demo</span> <svg class="ic sm" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6v24M14 20l10 10 10-10M8 34v8h32v-8"/></svg></a>
+  </div>
+</div>
+        <div class="car-nav"><button type="button" data-prev aria-label="Precedente">‹</button><span class="dots"><i class="on"></i><i></i></span><button type="button" data-next aria-label="Successivo">›</button></div>
+      </div>
+    </div>
   </div>
 </section>
-
+<section class="band">
+  <div class="wrap"><div class="tiles">
+  <a href="freeware.html"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6v24M14 20l10 10 10-10M8 34v8h32v-8"/></svg><span><b><span data-it>Download gratuiti</span><span data-en>Free downloads</span></b><span data-it>Plugin gratuiti e utility</span><span data-en>Free plugins and utilities</span></span></a>
+  <a href="demo.html"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M18 5h12M20 5v13L8 40a3 3 0 0 0 3 4h26a3 3 0 0 0 3-4L28 18V5"/><path d="M13 32h22"/></svg><span><b>Demo</b><span data-it>Prova i plugin completi</span><span data-en>Try the full plugins</span></span></a>
+  <a href="shop.html"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M3 7h7l5 25h24l4-17H13"/><circle cx="18" cy="40" r="3"/><circle cx="36" cy="40" r="3"/></svg><span><b>Shop</b><span data-it>Licenze e versioni complete</span><span data-en>Licences and full versions</span></span></a>
+  <svg class="tile-wave" viewBox="0 0 300 60" aria-hidden="true"><path d="M0 30h40l6-6 6 12 6-20 6 28 6-34 6 40 6-44 6 46 6-40 6 30 6-22 6 16 6-10 6 6h120"/></svg>
+</div></div>
+</section>
+<section class="feats-row">
+  <div class="wrap">
+    <div class="features">
+      <div><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="7" width="40" height="27" rx="3"/><path d="M16 42h16M24 34v8"/><path d="M10 21h6l3-6 4 12 3-6h12"/></svg><b>VST3 · AU · Standalone</b><span data-it>macOS (Windows in arrivo)</span><span data-en>macOS (Windows coming soon)</span></div>
+      <div><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="m24 6 18 9-18 9-18-9z"/><path d="m6 24 18 9 18-9M6 33l18 9 18-9"/></svg><b><span data-it>Qualità da studio</span><span data-en>Studio quality</span></b><span data-it>modelli verificati</span><span data-en>verified models</span></div>
+      <div><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M12 6v36M24 6v36M36 6v36"/><rect x="7" y="12" width="10" height="6" rx="2"/><rect x="19" y="28" width="10" height="6" rx="2"/><rect x="31" y="18" width="10" height="6" rx="2"/></svg><b><span data-it>Controllo creativo</span><span data-en>Creative control</span></b><span data-it>e workflow semplice</span><span data-en>and simple workflow</span></div>
+      <div><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 24c-5-7-9-10-14-10a10 10 0 0 0 0 20c5 0 9-3 14-10s9-10 14-10a10 10 0 0 1 0 20c-5 0-9-3-14-10z"/></svg><b><span data-it>Freeware e demo</span><span data-en>Freeware &amp; demos</span></b><span data-it>prova prima di comprare</span><span data-en>try before you buy</span></div>
+      <div><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M28 3 10 28h13l-3 17 18-26H25z"/></svg><b><span data-it>Per musicisti</span><span data-en>For musicians</span></b><span data-it>producer e sound designer</span><span data-en>producers and sound designers</span></div>
+    </div>
+  </div>
+</section>
 <section>
   <div class="wrap">
-    <div class="head-row"><h2><span data-it>Ultimi plugin</span><span data-en>Latest plugins</span></h2><a href="plugin.html"><span data-it>Vedi tutti</span><span data-en>See all</span> →</a></div>
-    <div class="cards"><article class="card">
-  <a href="plugin.html#pf2"><img src="img/pf2-clean.jpg" alt="PF2 Parametric Fuzz" loading="lazy" width="1437" height="1096"></a>
+    <div class="head-row"><h2 class="hline"><span data-it>I nostri plugin</span><span data-en>Our plugins</span></h2><a href="plugin.html"><span data-it>Vedi tutti</span><span data-en>See all</span> <svg class="ic sm" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 24h34M28 12l12 12-12 12"/></svg></a></div>
+    <div class="pgrid"><article class="pcard" data-cat="distortion">
+  <a href="pf2.html" class="pimg"><img src="img/pf2-clean.jpg" alt="PF2 Parametric Fuzz" loading="lazy" width="1437" height="1096"><span class="badge"><span data-it>Nuovo</span><span data-en>New</span></span></a>
   <div class="body">
-    <div class="row"><span class="tag">Fuzz · EQ</span><span class="badge"><span data-it>Nuovo</span><span data-en>New</span></span></div>
-    <h3>PF2 Parametric Fuzz</h3>
-    <p data-it>Filtro parametrico a valvola che diventa fuzz: modo Clean per scolpire il tono, Dirty per farlo urlare.</p><p data-en>A valve parametric filter that turns into a fuzz: Clean mode to sculpt your tone, Dirty to make it scream.</p>
-    <div class="btns"><a class="btn" href="plugin.html#pf2"><span data-it>Scopri</span><span data-en>Discover</span> →</a><a class="btn ghost" href="freeware.html#demo"><span data-it>Demo</span><span data-en>Demo</span></a></div>
+    <div class="ptitle"><h3>PF2 Parametric Fuzz</h3><span class="price"><b data-it>Prezzo in arrivo</b><b data-en>Price coming soon</b></span></div>
+    <p data-it>Fuzz parametrico a valvola: modo Clean per scolpire il tono, Dirty per farlo urlare.</p><p data-en>Valve parametric fuzz: Clean mode to sculpt your tone, Dirty to make it scream.</p>
+    <div class="pbtns">
+      <a class="btn violet sm" href="shop.html#pf2"><svg class="ic sm" viewBox="0 0 48 48" aria-hidden="true"><path d="M3 7h7l5 25h24l4-17H13"/><circle cx="18" cy="40" r="3"/><circle cx="36" cy="40" r="3"/></svg><span data-it>Acquista</span><span data-en>Buy</span></a>
+      <a class="btn ghost sm" href="demo.html"><svg class="ic sm" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6v24M14 20l10 10 10-10M8 34v8h32v-8"/></svg>Demo</a>
+      <a class="btn ghost sm" href="tutorial.html"><svg class="ic sm" viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="10" width="40" height="28" rx="8"/><path d="m20 18 10 6-10 6z"/></svg>Video</a>
+    </div>
   </div>
-</article><article class="card">
-  <a href="plugin.html#verb"><img src="img/verb.jpg" alt="ERIN Verb" loading="lazy" width="1437" height="1096"></a>
+</article><article class="pcard" data-cat="reverb">
+  <a href="verb.html" class="pimg"><img src="img/verb.jpg" alt="ERIN Verb" loading="lazy" width="1536" height="1024"><span class="badge"><span data-it>Beta</span><span data-en>Beta</span></span></a>
   <div class="body">
-    <div class="row"><span class="tag">Reverb</span><span class="badge"><span data-it>Beta</span><span data-en>Beta</span></span></div>
-    <h3>ERIN Verb</h3>
-    <p data-it>Riverbero a convoluzione e ibrido con 16 stanze progettate con l'acustica fisica, in una carrozzeria anni '50.</p><p data-en>Convolution and hybrid reverb with 16 rooms designed with physical acoustics, in a 1950s chassis.</p>
-    <div class="btns"><a class="btn" href="plugin.html#verb"><span data-it>Scopri</span><span data-en>Discover</span> →</a><a class="btn ghost" href="freeware.html#demo"><span data-it>Demo</span><span data-en>Demo</span></a></div>
+    <div class="ptitle"><h3>ERIN Verb</h3><span class="price"><b data-it>Prezzo in arrivo</b><b data-en>Price coming soon</b></span></div>
+    <p data-it>Riverbero a convoluzione e ibrido: 16 stanze progettate con l'acustica fisica.</p><p data-en>Convolution and hybrid reverb: 16 rooms designed with physical acoustics.</p>
+    <div class="pbtns">
+      <a class="btn violet sm" href="shop.html#verb"><svg class="ic sm" viewBox="0 0 48 48" aria-hidden="true"><path d="M3 7h7l5 25h24l4-17H13"/><circle cx="18" cy="40" r="3"/><circle cx="36" cy="40" r="3"/></svg><span data-it>Acquista</span><span data-en>Buy</span></a>
+      <a class="btn ghost sm" href="demo.html"><svg class="ic sm" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6v24M14 20l10 10 10-10M8 34v8h32v-8"/></svg>Demo</a>
+      <a class="btn ghost sm" href="tutorial.html"><svg class="ic sm" viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="10" width="40" height="28" rx="8"/><path d="m20 18 10 6-10 6z"/></svg>Video</a>
+    </div>
   </div>
-</article></div>
+</article><article class="pcard soon-card"><div><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 24c-5-7-9-10-14-10a10 10 0 0 0 0 20c5 0 9-3 14-10s9-10 14-10a10 10 0 0 1 0 20c-5 0-9-3-14-10z"/></svg><span data-it>Altri plugin<br>in arrivo</span><span data-en>More plugins<br>coming soon</span></div></article></div>
+  </div>
+</section>
+<section class="follow">
+  <div class="wrap">
+    <div class="head-row"><h2 class="hline">Follow the lab</h2><span class="muted-caps"><span data-it>Entra nella community ERIN Soundlab</span><span data-en>Enter the ERIN Soundlab community</span></span></div>
+    <div class="fgrid">
+      <div class="fcard"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M27 6v24a8 8 0 1 1-6-7.7M27 6c2 6 7 9 13 9"/></svg><b>TikTok</b><span class="soon-pill"><span data-it>In arrivo</span><span data-en>Coming soon</span></span><div class="thumbs"><img src="img/pf2-d-valvola.jpg" alt="" loading="lazy"><img src="img/pf2-d-mode.jpg" alt="" loading="lazy"></div></div>
+      <div class="fcard"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="10" width="40" height="28" rx="8"/><path d="m20 18 10 6-10 6z"/></svg><b>YouTube</b><span class="soon-pill"><span data-it>In arrivo</span><span data-en>Coming soon</span></span><div class="thumbs"><img src="img/pf2-d-curva.jpg" alt="" loading="lazy"><img src="img/verb-d-scope.jpg" alt="" loading="lazy"></div></div>
+      <div class="fcard"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="8" width="32" height="32" rx="9"/><circle cx="24" cy="24" r="7"/><circle cx="34" cy="14" r="1.5"/></svg><b>Instagram</b><span class="soon-pill"><span data-it>In arrivo</span><span data-en>Coming soon</span></span><div class="thumbs"><img src="img/verb-d-valvola.jpg" alt="" loading="lazy"><img src="img/pf2-d-bandwidth.jpg" alt="" loading="lazy"></div></div>
+    </div>
   </div>
 </section>
 </main>
-<section class="social">
+<section class="newsletter">
   <div class="wrap">
     <div>
-      <h2><span data-it>Resta connesso</span><span data-en>Stay connected</span></h2>
-      <p><span data-it>Tutorial, demo, aggiornamenti e nuovi plugin: scrivici per entrare nella lista della beta. I canali YouTube, Instagram e TikTok arrivano presto.</span><span data-en>Tutorials, demos, updates and new plugins: write to us to join the beta list. YouTube, Instagram and TikTok channels are coming soon.</span></p>
+      <h2><span data-it>Resta aggiornato</span><span data-en>Stay updated</span></h2>
+      <p data-it>Nuovi plugin, versioni, tutorial e offerte esclusive.</p><p data-en>New plugins, releases, tutorials and exclusive offers.</p>
     </div>
-    <div class="soc">
-      <a href="mailto:erinhrstudio@proton.me?subject=ERIN%20Soundlab%20beta"><svg viewBox="0 0 48 48"><rect x="5" y="10" width="38" height="28" rx="4"/><path d="m6 12 18 14 18-14"/></svg><span>Email</span></a>
-      <span class="soon"><svg viewBox="0 0 48 48"><rect x="4" y="10" width="40" height="28" rx="8"/><path d="m20 18 10 6-10 6z"/></svg><span>YouTube</span></span>
-      <span class="soon"><svg viewBox="0 0 48 48"><rect x="8" y="8" width="32" height="32" rx="9"/><circle cx="24" cy="24" r="7"/><circle cx="34" cy="14" r="1.5"/></svg><span>Instagram</span></span>
-      <span class="soon"><svg viewBox="0 0 48 48"><path d="M27 6v24a8 8 0 1 1-6-7.7M27 6c2 6 7 9 13 9"/></svg><span>TikTok</span></span>
-    </div>
+    <form class="nl" data-mail="erinhrstudio@proton.me">
+      <svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="10" width="38" height="28" rx="4"/><path d="m6 12 18 14 18-14"/></svg><input type="email" required placeholder="La tua email / Your email" aria-label="Email">
+      <button type="submit"><span data-it>Iscriviti</span><span data-en>Subscribe</span></button>
+    </form>
+    <div class="soc"><span class="soon" title="In arrivo / Coming soon"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="10" width="40" height="28" rx="8"/><path d="m20 18 10 6-10 6z"/></svg><span>YouTube</span></span><span class="soon" title="In arrivo / Coming soon"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="8" width="32" height="32" rx="9"/><circle cx="24" cy="24" r="7"/><circle cx="34" cy="14" r="1.5"/></svg><span>Instagram</span></span><span class="soon" title="In arrivo / Coming soon"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M27 6v24a8 8 0 1 1-6-7.7M27 6c2 6 7 9 13 9"/></svg><span>TikTok</span></span></div>
   </div>
 </section>
 <footer>
   <div class="wrap">
-    <a class="brand small" href="index.html"><img src="img/erin-soundlab.png" alt="" width="36" height="36">ERIN AUDIO · ERIN SOUNDLAB</a>
-    <nav><a href="plugin.html"><span data-it>Plugin</span><span data-en>Plugins</span></a><a href="freeware.html"><span data-it>Freeware e demo</span><span data-en>Freeware &amp; demos</span></a><a href="shop.html"><span data-it>Shop</span><span data-en>Shop</span></a><a href="tutorial.html"><span data-it>Tutorial</span><span data-en>Tutorials</span></a><a href="about.html"><span data-it>Chi siamo</span><span data-en>About</span></a><a href="support.html"><span data-it>Supporto</span><span data-en>Support</span></a></nav>
-    <span>© <span class="yr">2026</span> · <a href="mailto:erinhrstudio@proton.me">erinhrstudio@proton.me</a> · <span data-it>Fatto in Italia</span><span data-en>Made in Italy</span></span>
+    <a class="foot-brand" href="index.html"><img src="img/erin-soundlab.png" alt="" width="64" height="64"><span><b>ERIN SOUNDLAB</b><small>Audio plugins for creative musicians</small></span></a>
+    <nav><a href="support.html"><span data-it>Supporto</span><span data-en>Support</span></a><a href="support.html#faq"><span data-it>FAQ</span><span data-en>FAQ</span></a><a href="support.html#licenza"><span data-it>Licenza</span><span data-en>Licence</span></a><a href="support.html#aggiornamenti"><span data-it>Aggiornamenti</span><span data-en>Updates</span></a></nav>
+    <div class="soc small"><span class="soon" title="In arrivo / Coming soon"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="10" width="40" height="28" rx="8"/><path d="m20 18 10 6-10 6z"/></svg><span>YouTube</span></span><span class="soon" title="In arrivo / Coming soon"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="8" width="32" height="32" rx="9"/><circle cx="24" cy="24" r="7"/><circle cx="34" cy="14" r="1.5"/></svg><span>Instagram</span></span><span class="soon" title="In arrivo / Coming soon"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M27 6v24a8 8 0 1 1-6-7.7M27 6c2 6 7 9 13 9"/></svg><span>TikTok</span></span></div>
   </div>
+  <div class="wrap legal">© <span class="yr">2026</span> ERIN Audio · <a href="mailto:erinhrstudio@proton.me">erinhrstudio@proton.me</a> · <span data-it>Fatto in Italia</span><span data-en>Made in Italy</span></div>
 </footer>
 </body>
 </html>

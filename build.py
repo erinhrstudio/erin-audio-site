@@ -1,14 +1,19 @@
 #!/usr/bin/env python3
-"""Genera le pagine del sito ERIN Audio / ERIN Soundlab.
+"""Genera le pagine del sito ERIN Soundlab (plugin ERIN Audio).
 
-Ogni pagina ha testo in italiano (data-it) e inglese (data-en); la lingua si
-cambia con il tasto IT/EN (site.js). Lancia `python3 build.py` dopo ogni modifica:
-scrive i file .html nella stessa cartella.
+Testi in italiano (data-it) e inglese (data-en); la lingua si cambia con IT/EN.
+Modifica qui testi, plugin, prezzi e link, poi lancia `python3 build.py`.
 """
 from pathlib import Path
 
 OUT = Path(__file__).parent
 EMAIL = "erinhrstudio@proton.me"
+
+# Link esterni: lascia "" finché non esistono (il sito mostra "in arrivo").
+SOCIAL = {"youtube": "", "instagram": "", "tiktok": ""}
+SHOP_LINK = {"pf2": "", "verb": ""}      # link di acquisto del negozio esterno
+DEMO_LINK = {"pf2": "", "verb": ""}      # link di download delle demo
+PRICE = {"pf2": "", "verb": ""}          # es. "€ 49" — vuoto = "prezzo in arrivo"
 
 
 def t(it, en, tag="span", cls=""):
@@ -17,354 +22,479 @@ def t(it, en, tag="span", cls=""):
 
 
 NAV = [
+    ("index.html", "Home", "Home"),
     ("plugin.html", "Plugin", "Plugins"),
-    ("freeware.html", "Freeware e demo", "Freeware &amp; demos"),
-    ("shop.html", "Shop", "Shop"),
+    ("freeware.html", "Freeware", "Freeware"),
+    ("demo.html", "Demo", "Demos"),
     ("tutorial.html", "Tutorial", "Tutorials"),
+    ("shop.html", "Shop", "Shop"),
     ("about.html", "Chi siamo", "About"),
-    ("support.html", "Supporto", "Support"),
 ]
+NAV_ACTIVE = {"pf2.html": "plugin.html", "verb.html": "plugin.html", "support.html": "about.html"}
 
-ICON = {
-    "wave": '<svg viewBox="0 0 48 48"><path d="M2 24h8l4-10 6 22 6-30 6 26 4-8h10"/></svg>',
-    "sliders": '<svg viewBox="0 0 48 48"><path d="M12 6v36M24 6v36M36 6v36"/><rect x="7" y="12" width="10" height="6" rx="2"/><rect x="19" y="28" width="10" height="6" rx="2"/><rect x="31" y="18" width="10" height="6" rx="2"/></svg>',
-    "infinity": '<svg viewBox="0 0 48 48"><path d="M24 24c-5-7-9-10-14-10a10 10 0 0 0 0 20c5 0 9-3 14-10s9-10 14-10a10 10 0 0 1 0 20c-5 0-9-3-14-10z"/></svg>',
-    "bolt": '<svg viewBox="0 0 48 48"><path d="M28 3 10 28h13l-3 17 18-26H25z"/></svg>',
-    "play": '<svg viewBox="0 0 48 48"><rect x="4" y="10" width="40" height="28" rx="8"/><path d="m20 18 10 6-10 6z"/></svg>',
-    "insta": '<svg viewBox="0 0 48 48"><rect x="8" y="8" width="32" height="32" rx="9"/><circle cx="24" cy="24" r="7"/><circle cx="34" cy="14" r="1.5"/></svg>',
-    "note": '<svg viewBox="0 0 48 48"><path d="M27 6v24a8 8 0 1 1-6-7.7M27 6c2 6 7 9 13 9"/></svg>',
-    "mail": '<svg viewBox="0 0 48 48"><rect x="5" y="10" width="38" height="28" rx="4"/><path d="m6 12 18 14 18-14"/></svg>',
+I = {  # icone SVG a tratto
+    "wave": '<path d="M2 24h8l4-10 6 22 6-30 6 26 4-8h10"/>',
+    "dial": '<circle cx="24" cy="24" r="17"/><path d="M24 24l8-8"/><path d="M24 7v4M41 24h-4M7 24h4"/>',
+    "layers": '<path d="m24 6 18 9-18 9-18-9z"/><path d="m6 24 18 9 18-9M6 33l18 9 18-9"/>',
+    "gear": '<circle cx="24" cy="24" r="7"/><path d="M24 4v6M24 38v6M4 24h6M38 24h6M10 10l4 4M34 34l4 4M38 10l-4 4M14 34l-4 4"/>',
+    "sliders": '<path d="M12 6v36M24 6v36M36 6v36"/><rect x="7" y="12" width="10" height="6" rx="2"/><rect x="19" y="28" width="10" height="6" rx="2"/><rect x="31" y="18" width="10" height="6" rx="2"/>',
+    "infinity": '<path d="M24 24c-5-7-9-10-14-10a10 10 0 0 0 0 20c5 0 9-3 14-10s9-10 14-10a10 10 0 0 1 0 20c-5 0-9-3-14-10z"/>',
+    "bolt": '<path d="M28 3 10 28h13l-3 17 18-26H25z"/>',
+    "download": '<path d="M24 6v24M14 20l10 10 10-10M8 34v8h32v-8"/>',
+    "flask": '<path d="M18 5h12M20 5v13L8 40a3 3 0 0 0 3 4h26a3 3 0 0 0 3-4L28 18V5"/><path d="M13 32h22"/>',
+    "cart": '<path d="M3 7h7l5 25h24l4-17H13"/><circle cx="18" cy="40" r="3"/><circle cx="36" cy="40" r="3"/>',
+    "play": '<rect x="4" y="10" width="40" height="28" rx="8"/><path d="m20 18 10 6-10 6z"/>',
+    "insta": '<rect x="8" y="8" width="32" height="32" rx="9"/><circle cx="24" cy="24" r="7"/><circle cx="34" cy="14" r="1.5"/>',
+    "note": '<path d="M27 6v24a8 8 0 1 1-6-7.7M27 6c2 6 7 9 13 9"/>',
+    "mail": '<rect x="5" y="10" width="38" height="28" rx="4"/><path d="m6 12 18 14 18-14"/>',
+    "monitor": '<rect x="4" y="7" width="40" height="27" rx="3"/><path d="M16 42h16M24 34v8"/><path d="M10 21h6l3-6 4 12 3-6h12"/>',
+    "ab": '<path d="M6 36 13 12h2l7 24M9 28h10M28 12h7a6 6 0 0 1 0 12h-7zM28 24h8a6 6 0 0 1 0 12h-8z"/>',
+    "apple": '<path d="M32 25c0-5 4-7 4-7-2-3-6-4-8-3-3 1-4 1-6 0-4-1-10 2-10 10 0 9 6 17 9 17 2 0 3-1 5-1s3 1 5 1c3 0 6-6 7-9 0 0-6-2-6-8zM27 10c2-2 3-5 2-7-2 0-5 2-6 4-1 2-1 4 0 5 2 0 3-1 4-2z"/>',
+    "check": '<path d="m8 25 10 10 22-22"/>',
+    "search": '<circle cx="21" cy="21" r="13"/><path d="m31 31 11 11"/>',
+    "arrow": '<path d="M6 24h34M28 12l12 12-12 12"/>',
+    "lang": '<circle cx="24" cy="24" r="18"/><path d="M6 24h36M24 6c6 6 6 30 0 36M24 6c-6 6-6 30 0 36"/>',
+    "undo": '<path d="M16 14 6 24l10 10"/><path d="M6 24h24a12 12 0 0 1 0 24"/>',
 }
 
 
-def page(name, title_it, title_en, body, desc_it):
-    links = "".join(
-        f'<a href="{h}"{" aria-current=page" if h == name else ""}>{t(i, e)}</a>' for h, i, e in NAV
-    )
+def ic(name, cls="ic"):
+    return f'<svg class="{cls}" viewBox="0 0 48 48" aria-hidden="true">{I[name]}</svg>'
+
+
+# ------------------------------------------------------------------ dati plugin
+PLUGINS = {
+    "pf2": dict(
+        page="pf2.html", name="PF2", sub="Parametric Fuzz", full="PF2 Parametric Fuzz", cat="distortion",
+        cat_l=("Distorsione · EQ", "Distortion · EQ"), badge=("Nuovo", "New"),
+        shot="img/pf2-dirty.jpg", shot2="img/pf2-clean.jpg", w=1437, h=1096,
+        short=("Fuzz parametrico a valvola: modo Clean per scolpire il tono, Dirty per farlo urlare.",
+               "Valve parametric fuzz: Clean mode to sculpt your tone, Dirty to make it scream."),
+        lead=("Un circuito vero, simulato componente per componente: un filtro parametrico a valvola che in modo Dirty diventa un fuzz ricco e reattivo al tocco.",
+              "A real circuit, simulated component by component: a valve parametric filter that turns, in Dirty mode, into a rich fuzz that reacts to your touch."),
+        checks=[("Modi Clean e Dirty", "Clean and Dirty modes"), ("Filtro parametrico a valvola", "Valve parametric filter"),
+                ("Curva di risposta in tempo reale", "Live response curve"), ("VST3 / AU / Standalone", "VST3 / AU / Standalone")],
+        icons=[("wave", "Modello del circuito", "Circuit model"), ("sliders", "Gain, Frequency<br>Height, Bandwidth", "Gain, Frequency<br>Height, Bandwidth"),
+               ("monitor", "Curva in<br>tempo reale", "Live<br>curve"), ("ab", "A/B, undo<br>e redo", "A/B, undo<br>and redo"),
+               ("lang", "Interfaccia<br>IT / EN", "IT / EN<br>interface"), ("apple", "macOS<br>VST3 · AU · Standalone", "macOS<br>VST3 · AU · Standalone")],
+        story=("Carattere, controllo, creatività", "Character, control, creativity",
+               "PF2 nasce dallo schema di un fuzz parametrico a valvola, ricostruito e simulato nota per nota. In modo Clean è un equalizzatore a picco o a notch con il colore della valvola; in modo Dirty lo stesso filtro guida il fuzz, così sposti la frequenza e il suono cambia carattere, dal wah fermo al muro di distorsione.",
+               "PF2 comes from the schematic of a valve parametric fuzz, rebuilt and simulated note by note. In Clean mode it's a peak or notch equaliser with the colour of the valve; in Dirty mode the same filter drives the fuzz, so as you move the frequency the sound changes character, from fixed wah to a wall of distortion."),
+        feats=[("Modi Clean e Dirty", "Clean and Dirty modes"),
+               ("Controlli Gain, Frequency, Height e Bandwidth (5 larghezze)", "Gain, Frequency, Height and Bandwidth controls (5 widths)"),
+               ("Picco o notch sulla frequenza che vuoi", "Peak or notch at any frequency"),
+               ("Curva di risposta del modello in tempo reale", "Live model response curve"),
+               ("VU in/out, meter PK / TP / RMS, Input Trim", "In/out VU, PK / TP / RMS meter, Input Trim"),
+               ("Auto Level e Bypass", "Auto Level and Bypass"),
+               ("A/B, undo/redo, 16 preset di fabbrica", "A/B, undo/redo, 16 factory presets"),
+               ("Interfaccia ridimensionabile in italiano o inglese", "Resizable interface in Italian or English")],
+        details=[("img/pf2-d-valvola.jpg", "Valvola accesa", "Glowing valve"), ("img/pf2-d-bandwidth.jpg", "5 larghezze di banda", "5 bandwidths"),
+                 ("img/pf2-d-mode.jpg", "Clean o Dirty", "Clean or Dirty"), ("img/pf2-d-curva.jpg", "Risposta del modello", "Model response")],
+        presets=[("Fuzz classico", "Classic fuzz"), ("Muro di fuzz", "Fuzz wall"), ("Assolo che canta", "Singing lead"),
+                 ("Fuzz per basso", "Bass fuzz"), ("Ronzio lo-fi", "Lo-fi buzz"), ("Ritmica granulosa", "Gritty rhythm"),
+                 ("Wah fermo aperto", "Fixed wah, open"), ("Presenza 3 kHz", "Presence 3 kHz"),
+                 ("Medie scavate", "Scooped mids"), ("Notch anti-rimbombo 200 Hz", "Boom notch 200 Hz")],
+    ),
+    "verb": dict(
+        page="verb.html", name="ERIN", sub="Verb", full="ERIN Verb", cat="reverb",
+        cat_l=("Riverbero", "Reverb"), badge=("Beta", "Beta"),
+        shot="img/verb.jpg", shot2=None, w=1536, h=1024,
+        short=("Riverbero a convoluzione e ibrido: 16 stanze progettate con l'acustica fisica.",
+               "Convolution and hybrid reverb: 16 rooms designed with physical acoustics."),
+        lead=("Ogni preset è una stanza progettata: dimensioni, materiali, pubblico e aria. Il plugin ne calcola riflessioni e coda, poi ti lascia mettere le mani su tutto.",
+              "Every preset is a designed room: size, materials, audience and air. The plugin computes its reflections and tail, then lets you get your hands on everything."),
+        checks=[("Convoluzione o ibrido", "Convolution or hybrid"), ("16 stanze, lastre e molla", "16 rooms, plates and spring"),
+                ("Reverb Scope in tempo reale", "Live Reverb Scope"), ("VST3 / AU / Standalone", "VST3 / AU / Standalone")],
+        icons=[("layers", "16 stanze<br>progettate", "16 designed<br>rooms"), ("infinity", "Convoluzione<br>o ibrido", "Convolution<br>or hybrid"),
+               ("monitor", "Reverb<br>Scope", "Reverb<br>Scope"), ("sliders", "Ducking, width<br>low/high cut", "Ducking, width<br>low/high cut"),
+               ("ab", "A/B, undo<br>e redo", "A/B, undo<br>and redo"), ("apple", "macOS<br>VST3 · AU · Standalone", "macOS<br>VST3 · AU · Standalone")],
+        story=("Stanze vere, calcolate", "Real rooms, computed",
+               "Le stanze di ERIN Verb non vengono da registrazioni di altri: sono progettate con l'acustica fisica, dalla geometria ai materiali fino all'assorbimento dell'aria. Ne escono riflessioni e code credibili, con lo stesso volume percepito su tutti i preset, pronte per il mix.",
+               "ERIN Verb's rooms don't come from other people's recordings: they're designed with physical acoustics, from geometry to materials to air absorption. The result is believable reflections and tails, at the same perceived loudness on every preset, ready for the mix."),
+        feats=[("Convoluzione o coda ibrida modulata", "Convolution or modulated hybrid tail"),
+               ("Reverb Scope con predelay, prime riflessioni e coda", "Reverb Scope with predelay, early reflections and tail"),
+               ("Predelay a tempo, ducking, width, low/high cut", "Tempo-synced predelay, ducking, width, low/high cut"),
+               ("Decay per banda (bassi e alti)", "Per-band decay (lows and highs)"),
+               ("Livello costante su tutti i preset (LUFS)", "Constant level on every preset (LUFS)"),
+               ("Carica le tue risposte all'impulso", "Load your own impulse responses"),
+               ("A/B, undo/redo, preset utente", "A/B, undo/redo, user presets"),
+               ("Interfaccia ridimensionabile anni '50", "Resizable 1950s interface")],
+        details=[("img/verb-d-scope.jpg", "Reverb Scope", "Reverb Scope"), ("img/verb-d-manopole.jpg", "Sei manopole per il mix", "Six knobs for the mix"),
+                 ("img/verb-d-valvola.jpg", "Clic sulla valvola = Power", "Click the valve = Power"), ("img/verb-d-barra.jpg", "Preset, A/B, Extra", "Presets, A/B, Extra")],
+        presets=[(n, n) for n in ["Recital Hall", "Concert Hall", "Cathedral", "Brick Hall", "Live Room", "Wood Studio", "Stone Chamber",
+                                  "Velvet Booth", "Close Air", "Gold Plate", "Silver Plate", "Chrome Plate", "Punch Plate", "Coil Tank",
+                                  "Snap Gate", "Backwash"]],
+    ),
+}
+
+
+def ext(url, label_html, cls, fallback_href):
+    """Pulsante verso un link esterno, o verso la pagina interna finché il link non c'è."""
+    return f'<a class="{cls}" href="{url or fallback_href}">{label_html}</a>'
+
+
+def price(k):
+    return f'<b>{PRICE[k]}</b>' if PRICE[k] else t("Prezzo in arrivo", "Price coming soon", "b")
+
+
+# ------------------------------------------------------------------ cornice
+def social_links(cls="soc"):
+    out = []
+    for k, ico, name in (("youtube", "play", "YouTube"), ("instagram", "insta", "Instagram"), ("tiktok", "note", "TikTok")):
+        if SOCIAL[k]:
+            out.append(f'<a href="{SOCIAL[k]}" target="_blank" rel="noopener">{ic(ico)}<span>{name}</span></a>')
+        else:
+            out.append(f'<span class="soon" title="In arrivo / Coming soon">{ic(ico)}<span>{name}</span></span>')
+    return f'<div class="{cls}">' + "".join(out) + "</div>"
+
+
+NEWSLETTER = f"""<section class="newsletter">
+  <div class="wrap">
+    <div>
+      <h2>{t("Resta aggiornato", "Stay updated")}</h2>
+      {t("Nuovi plugin, versioni, tutorial e offerte esclusive.", "New plugins, releases, tutorials and exclusive offers.", "p")}
+    </div>
+    <form class="nl" data-mail="{EMAIL}">
+      {ic("mail")}<input type="email" required placeholder="La tua email / Your email" aria-label="Email">
+      <button type="submit">{t("Iscriviti", "Subscribe")}</button>
+    </form>
+    {social_links()}
+  </div>
+</section>"""
+
+
+def page(name, title_it, title_en, body, desc):
+    active = NAV_ACTIVE.get(name, name)
+    links = "".join(f'<a href="{h}"{" aria-current=page" if h == active else ""}>{t(i, e)}</a>' for h, i, e in NAV)
+    flinks = "".join(f'<a href="{h}">{t(i, e)}</a>' for h, i, e in [
+        ("support.html", "Supporto", "Support"), ("support.html#faq", "FAQ", "FAQ"),
+        ("support.html#licenza", "Licenza", "Licence"), ("support.html#aggiornamenti", "Aggiornamenti", "Updates")])
     return f"""<!doctype html>
 <html lang="it">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title_it} · ERIN Soundlab</title>
-<meta name="description" content="{desc_it}">
+<meta name="description" content="{desc}">
 <meta property="og:title" content="ERIN Soundlab · {title_en}">
-<meta property="og:description" content="{desc_it}">
+<meta property="og:description" content="{desc}">
 <meta property="og:image" content="img/og.jpg">
 <link rel="icon" href="img/erin-soundlab.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <script src="site.js" defer></script>
 </head>
 <body>
-<header class="nav">
+<header class="top">
   <div class="wrap">
-    <a class="brand" href="index.html" aria-label="ERIN Soundlab"><img src="img/erin-soundlab.png" alt="" width="52" height="52"><span>ERIN<br><small>SOUNDLAB</small></span></a>
-    <button class="burger" type="button" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button>
-    <nav class="links">{links}</nav>
-    <div class="lang" role="group" aria-label="Lingua / Language">
-      <button type="button" data-set-lang="it" aria-pressed="true">IT</button>
-      <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+    <a class="logo" href="index.html" aria-label="ERIN Soundlab"><img src="img/erin-soundlab.png" alt="ERIN Soundlab" width="240" height="240"></a>
+    <div class="top-main">
+      <div class="top-line">
+        <a class="wordmark" href="index.html">ERIN SOUNDLAB</a>
+        <span class="tagline">Audio plugins for creative musicians</span>
+        <div class="top-tools">
+          <div class="lang" role="group" aria-label="Lingua / Language">
+            <button type="button" data-set-lang="it" aria-pressed="true">IT</button>
+            <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+          </div>
+          <a class="cart" href="shop.html" aria-label="Shop">{ic("cart")}</a>
+          <button class="burger" type="button" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button>
+        </div>
+      </div>
+      <nav class="links">{links}</nav>
     </div>
   </div>
 </header>
 <main>
 {body}
 </main>
-{SOCIAL}
+{NEWSLETTER}
 <footer>
   <div class="wrap">
-    <a class="brand small" href="index.html"><img src="img/erin-soundlab.png" alt="" width="36" height="36">ERIN AUDIO · ERIN SOUNDLAB</a>
-    <nav>{links}</nav>
-    <span>© <span class="yr">2026</span> · <a href="mailto:{EMAIL}">{EMAIL}</a> · {t("Fatto in Italia", "Made in Italy")}</span>
+    <a class="foot-brand" href="index.html"><img src="img/erin-soundlab.png" alt="" width="64" height="64"><span><b>ERIN SOUNDLAB</b><small>Audio plugins for creative musicians</small></span></a>
+    <nav>{flinks}</nav>
+    {social_links("soc small")}
   </div>
+  <div class="wrap legal">© <span class="yr">2026</span> ERIN Audio · <a href="mailto:{EMAIL}">{EMAIL}</a> · {t("Fatto in Italia", "Made in Italy")}</div>
 </footer>
 </body>
 </html>
 """
 
 
-SOCIAL = f"""<section class="social">
-  <div class="wrap">
-    <div>
-      <h2>{t("Resta connesso", "Stay connected")}</h2>
-      <p>{t("Tutorial, demo, aggiornamenti e nuovi plugin: scrivici per entrare nella lista della beta. I canali YouTube, Instagram e TikTok arrivano presto.",
-            "Tutorials, demos, updates and new plugins: write to us to join the beta list. YouTube, Instagram and TikTok channels are coming soon.")}</p>
-    </div>
-    <div class="soc">
-      <a href="mailto:{EMAIL}?subject=ERIN%20Soundlab%20beta">{ICON["mail"]}<span>Email</span></a>
-      <span class="soon">{ICON["play"]}<span>YouTube</span></span>
-      <span class="soon">{ICON["insta"]}<span>Instagram</span></span>
-      <span class="soon">{ICON["note"]}<span>TikTok</span></span>
-    </div>
+def page_head(it, en, lead_it, lead_en, crumb=None):
+    c = ""
+    if crumb:
+        c = f'<div class="crumb"><a href="plugin.html">{t("Plugin", "Plugins")}</a> › {crumb}</div>'
+    return f"""<section class="page-head">
+  <div class="wrap">{c}
+    <h1>{t(it, en)}</h1>
+    {t(lead_it, lead_en, "p", "lead")}
   </div>
 </section>"""
 
-PLUGINS = [
-    dict(id="pf2", name="PF2 Parametric Fuzz", img="img/pf2-clean.jpg", tag="Fuzz · EQ", badge=("Nuovo", "New"),
-         it="Filtro parametrico a valvola che diventa fuzz: modo Clean per scolpire il tono, Dirty per farlo urlare.",
-         en="A valve parametric filter that turns into a fuzz: Clean mode to sculpt your tone, Dirty to make it scream."),
-    dict(id="verb", name="ERIN Verb", img="img/verb.jpg", tag="Reverb", badge=("Beta", "Beta"),
-         it="Riverbero a convoluzione e ibrido con 16 stanze progettate con l'acustica fisica, in una carrozzeria anni '50.",
-         en="Convolution and hybrid reverb with 16 rooms designed with physical acoustics, in a 1950s chassis."),
-]
 
-
-def plugin_card(p):
-    return f"""<article class="card">
-  <a href="plugin.html#{p['id']}"><img src="{p['img']}" alt="{p['name']}" loading="lazy" width="1437" height="1096"></a>
-  <div class="body">
-    <div class="row"><span class="tag">{p['tag']}</span><span class="badge">{t(*p['badge'])}</span></div>
-    <h3>{p['name']}</h3>
-    {t(p['it'], p['en'], 'p')}
-    <div class="btns"><a class="btn" href="plugin.html#{p['id']}">{t("Scopri", "Discover")} →</a><a class="btn ghost" href="freeware.html#demo">{t("Demo", "Demo")}</a></div>
+# ------------------------------------------------------------------ home
+def slide(k, p, first):
+    checks = "".join(f"<li>{ic('check')}{t(i, e)}</li>" for i, e in p["checks"])
+    return f"""<div class="slide{' on' if first else ''}" data-slide>
+  <a class="slide-shot" href="{p['page']}"><img src="{p['shot']}" alt="{p['full']}" width="{p['w']}" height="{p['h']}"{'' if first else ' loading="lazy"'}></a>
+  <div class="slide-text">
+    <h3 class="pname">{p['name']}<small>{p['sub']}</small></h3>
+    {t(*p['short'], "p")}
+    <ul class="checks">{checks}</ul>
+    <a class="btn violet" href="{p['page']}">{t("Scopri", "Discover")} {p['name'] if k == 'pf2' else 'Verb'} {ic("arrow", "ic sm")}</a>
+    {ext(DEMO_LINK[k], t("Demo gratuita", "Free demo") + " " + ic("download", "ic sm"), "btn ghost", "demo.html")}
   </div>
-</article>"""
-
-
-FEATURES = f"""<div class="features">
-  <div>{ICON["wave"]}<b>VST3 · AU · Standalone</b>{t("macOS (Windows in arrivo)", "macOS (Windows coming soon)")}</div>
-  <div>{ICON["sliders"]}{t("<b>Suono pro</b>workflow semplice", "<b>Pro sound</b>simple workflow")}</div>
-  <div>{ICON["infinity"]}{t("<b>Freeware e demo</b>prova prima di comprare", "<b>Freeware &amp; demos</b>try before you buy")}</div>
-  <div>{ICON["bolt"]}{t("<b>Fatto da musicisti</b>per musicisti", "<b>Made by musicians</b>for musicians")}</div>
 </div>"""
 
-# ---------------------------------------------------------------- home
-HOME = f"""<section class="hero">
-  <div class="wrap">
-    <div class="hero-text">
-      <h1>ERIN<br>SOUNDLAB</h1>
-      <p class="sub">{t("Plugin audio per musicisti creativi", "Audio plugins for creative musicians")}</p>
-      <p class="cats">Fuzz · EQ · Reverb · Utilities</p>
-      <div class="btns">
-        <a class="btn cream" href="plugin.html">{t("Scopri i plugin", "Discover the plugins")} →</a>
-        <a class="btn ghost" href="freeware.html">{t("Download gratuiti", "Free downloads")}</a>
-      </div>
-    </div>
-    <div class="hero-valve"><img src="img/valvola.jpg" alt="" width="720" height="840"></div>
-  </div>
-</section>
 
-<section class="featured">
-  <div class="wrap">
-    <h2 class="rule">{t("Plugin in evidenza", "Featured plugin")}</h2>
-    <div class="feat-grid">
-      <a href="plugin.html#pf2" class="feat-shot"><img src="img/pf2-dirty.jpg" alt="ERIN PF2 Parametric Fuzz" width="1437" height="1096"></a>
-      <div>
-        <span class="badge">{t("Nuovo", "New")}</span>
-        <h3 class="big">PF2<br>Parametric Fuzz</h3>
-        {t("Un circuito vero, simulato componente per componente: filtro parametrico a valvola, modo Clean e Dirty, curva di risposta in tempo reale e 16 preset di fabbrica.",
-           "A real circuit, simulated component by component: valve parametric filter, Clean and Dirty modes, a live response curve and 16 factory presets.", "p")}
-        <div class="btns col">
-          <a class="btn cream" href="plugin.html#pf2">{t("Scopri PF2", "Discover PF2")} →</a>
-          <a class="btn ghost" href="freeware.html#demo">{t("Demo gratuita", "Free demo")} ↓</a>
-        </div>
-      </div>
-    </div>
-    {FEATURES}
-  </div>
-</section>
+CATS = f"""<div class="cats">
+  <a href="plugin.html?cat=distortion">{ic("wave")}{t("Distorsione<br>& fuzz", "Distortion<br>& fuzz")}</a>
+  <a href="plugin.html?cat=reverb">{ic("layers")}{t("Riverbero<br>& spazio", "Reverb<br>& space")}</a>
+  <a href="plugin.html?cat=modulation">{ic("dial")}{t("Modulazione<br>& movimento", "Modulation<br>& movement")}</a>
+  <a href="plugin.html?cat=utility">{ic("gear")}{t("Utility<br>& strumenti", "Utilities<br>& tools")}</a>
+</div>"""
 
-<section>
-  <div class="wrap">
-    <div class="head-row"><h2>{t("Ultimi plugin", "Latest plugins")}</h2><a href="plugin.html">{t("Vedi tutti", "See all")} →</a></div>
-    <div class="cards">{"".join(plugin_card(p) for p in PLUGINS)}</div>
-  </div>
-</section>"""
-
-# ---------------------------------------------------------------- plugin
-PF2_FEAT = [
-    ("<b>Clean e Dirty</b>: due anime nello stesso pedale, dal boost d'equalizzazione al muro di fuzz.",
-     "<b>Clean and Dirty</b>: two souls in one pedal, from EQ boost to a wall of fuzz."),
-    ("<b>Gain, Frequency, Height, Bandwidth</b>: picco o notch dove vuoi, con 5 larghezze di banda.",
-     "<b>Gain, Frequency, Height, Bandwidth</b>: a peak or a notch wherever you want, with 5 bandwidths."),
-    ("<b>Curva in tempo reale</b>: il grafico mostra la risposta del modello mentre giri le manopole.",
-     "<b>Live curve</b>: the display shows the model's response while you turn the knobs."),
-    ("<b>Strumenti da studio</b>: VU in/out, meter PK/TP/RMS, Input Trim, Auto Level, A/B, undo/redo.",
-     "<b>Studio tools</b>: in/out VU, PK/TP/RMS meter, Input Trim, Auto Level, A/B, undo/redo."),
-    ("<b>16 preset di fabbrica</b> e interfaccia ridimensionabile in italiano o inglese.",
-     "<b>16 factory presets</b> and a resizable interface in Italian or English."),
-]
-VERB_FEAT = [
-    ("<b>Convoluzione o ibrido</b>: coda a convoluzione oppure algoritmica modulata, tarata sulla stessa stanza.",
-     "<b>Convolution or hybrid</b>: a convolution tail or a modulated algorithmic one, matched to the same room."),
-    ("<b>Reverb Scope</b>: il monitor mostra la risposta vera del preset, con predelay, prime riflessioni e coda.",
-     "<b>Reverb Scope</b>: the monitor shows the preset's true response, with predelay, early reflections and tail."),
-    ("<b>Pensato per il mix</b>: predelay a tempo, ducking, low/high cut, width, decay per banda.",
-     "<b>Built for the mix</b>: tempo-synced predelay, ducking, low/high cut, width, per-band decay."),
-    ("<b>Livello costante</b>: tutti i preset suonano allo stesso volume percepito (LUFS).",
-     "<b>Consistent level</b>: every preset plays at the same perceived loudness (LUFS)."),
-    ("<b>Le tue IR</b>: carica una risposta all'impulso tua; resta salvata nella sessione.",
-     "<b>Your own IRs</b>: load your own impulse response; it is saved with the session."),
-]
-PF2_PRESETS = [("Fuzz classico", "Classic fuzz"), ("Muro di fuzz", "Fuzz wall"), ("Assolo che canta", "Singing lead"),
-               ("Fuzz per basso", "Bass fuzz"), ("Ronzio lo-fi", "Lo-fi buzz"), ("Ritmica granulosa", "Gritty rhythm"),
-               ("Wah fermo aperto", "Fixed wah, open"), ("Presenza 3 kHz", "Presence 3 kHz"),
-               ("Medie scavate", "Scooped mids"), ("Notch anti-rimbombo 200 Hz", "Boom notch 200 Hz")]
-VERB_PRESETS = ["Recital Hall", "Concert Hall", "Cathedral", "Brick Hall", "Live Room", "Wood Studio", "Stone Chamber",
-                "Velvet Booth", "Close Air", "Gold Plate", "Silver Plate", "Chrome Plate", "Punch Plate", "Coil Tank",
-                "Snap Gate", "Backwash"]
+TILES = f"""<div class="tiles">
+  <a href="freeware.html">{ic("download")}<span><b>{t("Download gratuiti", "Free downloads")}</b>{t("Plugin gratuiti e utility", "Free plugins and utilities")}</span></a>
+  <a href="demo.html">{ic("flask")}<span><b>Demo</b>{t("Prova i plugin completi", "Try the full plugins")}</span></a>
+  <a href="shop.html">{ic("cart")}<span><b>Shop</b>{t("Licenze e versioni complete", "Licences and full versions")}</span></a>
+  <svg class="tile-wave" viewBox="0 0 300 60" aria-hidden="true"><path d="M0 30h40l6-6 6 12 6-20 6 28 6-34 6 40 6-44 6 46 6-40 6 30 6-22 6 16 6-10 6 6h120"/></svg>
+</div>"""
 
 
-def feats(lst):
-    return '<ul class="feat">' + "".join(f"<li>{t(i, e)}</li>" for i, e in lst) + "</ul>"
-
-
-PLUGIN = f"""<section class="page-head">
-  <div class="wrap">
-    <h1>{t("I plugin", "Plugins")}</h1>
-    {t("Niente scorciatoie, niente campioni presi da altri: ogni suono nasce da un modello nostro, verificato con migliaia di test automatici.",
-       "No shortcuts, no borrowed samples: every sound comes from a model of our own, checked with thousands of automated tests.", "p", "lead")}
-  </div>
-</section>
-
-<section id="pf2" class="product">
-  <div class="wrap split">
-    <div>
-      <span class="badge">{t("Nuovo", "New")}</span>
-      <h2 class="big"><small>ERIN AUDIO</small>PF2 Parametric Fuzz</h2>
-      {t("Un filtro parametrico con valvola che in modo Dirty si trasforma in un fuzz ricco e reattivo al tocco.",
-         "A valve parametric filter that turns, in Dirty mode, into a rich fuzz that reacts to your touch.", "p", "lead")}
-      {feats(PF2_FEAT)}
-      <h3 class="mini">{t("Alcuni preset", "Some presets")}</h3>
-      <div class="presets">{"".join(f"<span>{t(i, e)}</span>" for i, e in PF2_PRESETS)}</div>
-      <div class="btns"><a class="btn cream" href="shop.html#pf2">{t("Acquista", "Buy")} →</a><a class="btn ghost" href="freeware.html#demo">{t("Demo gratuita", "Free demo")}</a></div>
-    </div>
-    <div>
-      <div class="switch" role="group" aria-label="Mode">
-        <button type="button" data-shot="img/pf2-clean.jpg" data-target="pf2-shot" aria-pressed="false">CLEAN</button>
-        <button type="button" data-shot="img/pf2-dirty.jpg" data-target="pf2-shot" aria-pressed="true">DIRTY</button>
-      </div>
-      <img id="pf2-shot" class="shot" src="img/pf2-dirty.jpg" alt="ERIN PF2" width="1437" height="1096">
-      <p class="note">VST3 · AU · Standalone — macOS{t(" (Windows in arrivo)", " (Windows coming soon)")}</p>
-    </div>
-  </div>
-</section>
-
-<section id="verb" class="product">
-  <div class="wrap split rev">
-    <div>
-      <img class="shot" src="img/verb.jpg" alt="ERIN Verb" loading="lazy">
-      <p class="note">VST3 · AU · Standalone — macOS</p>
-    </div>
-    <div>
-      <span class="badge">Beta</span>
-      <h2 class="big"><small>ERIN AUDIO</small>ERIN Verb</h2>
-      {t("Ogni preset è una stanza progettata: dimensioni, materiali, pubblico e aria. Il plugin ne calcola le riflessioni e la coda, poi ti lascia mettere le mani su tutto.",
-         "Every preset is a designed room: size, materials, audience and air. The plugin computes its reflections and tail, then lets you get your hands on everything.", "p", "lead")}
-      {feats(VERB_FEAT)}
-      <h3 class="mini">{t("16 stanze", "16 rooms")}</h3>
-      <div class="presets amber">{"".join(f"<span>{n}</span>" for n in VERB_PRESETS)}</div>
-      <div class="btns"><a class="btn cream" href="shop.html#verb">{t("Acquista", "Buy")} →</a><a class="btn ghost" href="freeware.html#demo">{t("Demo gratuita", "Free demo")}</a></div>
-    </div>
-  </div>
-</section>"""
-
-# ---------------------------------------------------------------- freeware & demo
-FREEWARE = f"""<section class="page-head">
-  <div class="wrap">
-    <h1>{t("Freeware e demo", "Freeware &amp; demos")}</h1>
-    {t("Prova i plugin prima di comprarli. Le demo e i primi plugin gratuiti sono in preparazione: lasciaci la tua email e ti avvisiamo appena sono pronti.",
-       "Try the plugins before you buy. Demos and the first free plugins are on the way: leave us your email and we'll let you know as soon as they're ready.", "p", "lead")}
-  </div>
-</section>
-<section id="demo">
-  <div class="wrap">
-    <h2>{t("Demo", "Demos")}</h2>
-    <div class="list">
-      <div class="item"><img src="img/pf2-clean.jpg" alt="" width="1437" height="1096" loading="lazy"><div><h3>PF2 Parametric Fuzz</h3>{t("Versione di prova completa, con un breve silenzio periodico.", "Full trial version, with a short periodic silence.", "p")}<span class="soon-pill">{t("In arrivo", "Coming soon")}</span></div></div>
-      <div class="item"><img src="img/verb.jpg" alt="" loading="lazy"><div><h3>ERIN Verb</h3>{t("Versione di prova completa, con un breve silenzio periodico.", "Full trial version, with a short periodic silence.", "p")}<span class="soon-pill">{t("In arrivo", "Coming soon")}</span></div></div>
-    </div>
-  </div>
-</section>
-<section id="freeware">
-  <div class="wrap">
-    <h2>Freeware</h2>
-    {t("Piccoli strumenti gratuiti nati in laboratorio. Il primo arriva presto.", "Small free tools born in the lab. The first one is coming soon.", "p", "lead")}
-    <div class="btns"><a class="btn cream" href="mailto:{EMAIL}?subject=Avvisami%20-%20freeware%20e%20demo">{t("Avvisami", "Notify me")} →</a></div>
-  </div>
-</section>"""
-
-# ---------------------------------------------------------------- shop
-def shop_item(p):
-    return f"""<article class="card" id="{p['id']}">
-  <img src="{p['img']}" alt="{p['name']}" loading="lazy" width="1437" height="1096">
+def plugin_card(k, p):
+    return f"""<article class="pcard" data-cat="{p['cat']}">
+  <a href="{p['page']}" class="pimg"><img src="{p['shot2'] or p['shot']}" alt="{p['full']}" loading="lazy" width="{p['w']}" height="{p['h']}"><span class="badge">{t(*p['badge'])}</span></a>
   <div class="body">
-    <h3>{p['name']}</h3>
-    {t(p['it'], p['en'], 'p')}
-    <div class="price">{t("Prezzo al lancio", "Launch price")}: <b>{t("in arrivo", "coming soon")}</b></div>
-    <div class="btns"><a class="btn cream" href="mailto:{EMAIL}?subject=Avvisami%20-%20{p['name'].replace(' ', '%20')}">{t("Avvisami al lancio", "Notify me at launch")}</a></div>
+    <div class="ptitle"><h3>{p['full']}</h3><span class="price">{price(k)}</span></div>
+    {t(*p['short'], "p")}
+    <div class="pbtns">
+      {ext(SHOP_LINK[k], ic("cart", "ic sm") + t("Acquista", "Buy"), "btn violet sm", "shop.html#" + k)}
+      {ext(DEMO_LINK[k], ic("download", "ic sm") + "Demo", "btn ghost sm", "demo.html")}
+      <a class="btn ghost sm" href="tutorial.html">{ic("play", "ic sm")}Video</a>
+    </div>
   </div>
 </article>"""
 
 
-SHOP = f"""<section class="page-head">
+SOON_CARD = f"""<article class="pcard soon-card"><div>{ic("infinity")}{t("Altri plugin<br>in arrivo", "More plugins<br>coming soon")}</div></article>"""
+
+HOME = f"""<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-left">
+      <div class="kicker">ERIN SOUNDLAB</div>
+      <h1>{t("Plugin audio<br>per musicisti<br>creativi", "Audio plugins<br>for creative<br>musicians")}</h1>
+      {t("ERIN Soundlab è il laboratorio dove nascono i plugin ERIN Audio: circuiti modellati componente per componente e stanze calcolate con l'acustica fisica, per chitarristi, bassisti, producer e sound designer.",
+         "ERIN Soundlab is the lab where ERIN Audio plugins are born: circuits modelled component by component and rooms computed with physical acoustics, for guitarists, bassists, producers and sound designers.", "p", "hero-p")}
+      {CATS}
+    </div>
+    <div class="hero-right">
+      <h2 class="rule">{t("Plugin in evidenza", "Featured plugin")}</h2>
+      <div class="carousel" data-carousel>
+        {slide("pf2", PLUGINS["pf2"], True)}
+        {slide("verb", PLUGINS["verb"], False)}
+        <div class="car-nav"><button type="button" data-prev aria-label="Precedente">‹</button><span class="dots"><i class="on"></i><i></i></span><button type="button" data-next aria-label="Successivo">›</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="band">
+  <div class="wrap">{TILES}</div>
+</section>
+<section class="feats-row">
   <div class="wrap">
-    <h1>Shop</h1>
-    {t("Le licenze si acquisteranno con carta o PayPal: ricevi subito il link per scaricare il plugin e la tua chiave di licenza via email. Una licenza vale per i tuoi computer personali.",
-       "Licences will be sold by card or PayPal: you get the download link and your licence key by email straight away. One licence covers your personal computers.", "p", "lead")}
+    <div class="features">
+      <div>{ic("monitor")}<b>VST3 · AU · Standalone</b>{t("macOS (Windows in arrivo)", "macOS (Windows coming soon)")}</div>
+      <div>{ic("layers")}<b>{t("Qualità da studio", "Studio quality")}</b>{t("modelli verificati", "verified models")}</div>
+      <div>{ic("sliders")}<b>{t("Controllo creativo", "Creative control")}</b>{t("e workflow semplice", "and simple workflow")}</div>
+      <div>{ic("infinity")}<b>{t("Freeware e demo", "Freeware &amp; demos")}</b>{t("prova prima di comprare", "try before you buy")}</div>
+      <div>{ic("bolt")}<b>{t("Per musicisti", "For musicians")}</b>{t("producer e sound designer", "producers and sound designers")}</div>
+    </div>
   </div>
 </section>
 <section>
   <div class="wrap">
-    <div class="cards">{"".join(shop_item(p) for p in PLUGINS)}</div>
+    <div class="head-row"><h2 class="hline">{t("I nostri plugin", "Our plugins")}</h2><a href="plugin.html">{t("Vedi tutti", "See all")} {ic("arrow", "ic sm")}</a></div>
+    <div class="pgrid">{plugin_card("pf2", PLUGINS["pf2"])}{plugin_card("verb", PLUGINS["verb"])}{SOON_CARD}</div>
+  </div>
+</section>
+<section class="follow">
+  <div class="wrap">
+    <div class="head-row"><h2 class="hline">Follow the lab</h2><span class="muted-caps">{t("Entra nella community ERIN Soundlab", "Enter the ERIN Soundlab community")}</span></div>
+    <div class="fgrid">
+      <div class="fcard">{ic("note")}<b>TikTok</b><span class="soon-pill">{t("In arrivo", "Coming soon")}</span><div class="thumbs"><img src="img/pf2-d-valvola.jpg" alt="" loading="lazy"><img src="img/pf2-d-mode.jpg" alt="" loading="lazy"></div></div>
+      <div class="fcard">{ic("play")}<b>YouTube</b><span class="soon-pill">{t("In arrivo", "Coming soon")}</span><div class="thumbs"><img src="img/pf2-d-curva.jpg" alt="" loading="lazy"><img src="img/verb-d-scope.jpg" alt="" loading="lazy"></div></div>
+      <div class="fcard">{ic("insta")}<b>Instagram</b><span class="soon-pill">{t("In arrivo", "Coming soon")}</span><div class="thumbs"><img src="img/verb-d-valvola.jpg" alt="" loading="lazy"><img src="img/pf2-d-bandwidth.jpg" alt="" loading="lazy"></div></div>
+    </div>
   </div>
 </section>"""
 
-# ---------------------------------------------------------------- tutorial
+
+# ------------------------------------------------------------------ pagina prodotto
+def product_page(k):
+    p = PLUGINS[k]
+    icons = "".join(f"<div>{ic(n)}{t(i, e)}</div>" for n, i, e in p["icons"])
+    feats = "".join(f"<li>{ic('check')}{t(i, e)}</li>" for i, e in p["feats"])
+    details = "".join(f'<figure><img src="{src}" alt="" loading="lazy" width="480" height="360"><figcaption>{t(i, e)}</figcaption></figure>' for src, i, e in p["details"])
+    presets = "".join(f"<span>{t(i, e)}</span>" for i, e in p["presets"])
+    switch = ""
+    if p["shot2"]:
+        switch = f"""<div class="switch" role="group" aria-label="Mode">
+        <button type="button" data-shot="{p['shot2']}" data-target="shot-{k}" aria-pressed="false">CLEAN</button>
+        <button type="button" data-shot="{p['shot']}" data-target="shot-{k}" aria-pressed="true">DIRTY</button></div>"""
+    s_it, s_en, st_it, st_en = p["story"]
+    return f"""<section class="prod-hero">
+  <div class="wrap">
+    <div class="crumb"><a href="plugin.html">{t("Plugin", "Plugins")}</a> › {t(*p['cat_l'])} › {p['full']}</div>
+    <div class="ph-grid">
+      <div>
+        <span class="badge">{t(*p['badge'])}</span>
+        <h1 class="pname huge">{p['name']}<small>{p['sub']}</small></h1>
+        <div class="brush"></div>
+        {t(*p['lead'], "p", "lead")}
+        <div class="btns">
+          <a class="btn cream" href="#audio">{ic("play", "ic sm")}{t("Ascolta il demo", "Listen to the demo")}</a>
+          {ext(DEMO_LINK[k], t("Scarica la demo gratuita", "Download the free demo") + " " + ic("download", "ic sm"), "btn ghost", "demo.html")}
+        </div>
+      </div>
+      <div>{switch}<img id="shot-{k}" class="shot" src="{p['shot']}" alt="{p['full']}" width="{p['w']}" height="{p['h']}"></div>
+    </div>
+    <div class="features six">{icons}</div>
+  </div>
+</section>
+<section>
+  <div class="wrap pd-grid">
+    <div class="pd-main">
+      <div class="pd-cols">
+        <div>
+          <h2>{t(s_it, s_en)}</h2>
+          {t(st_it, st_en, "p", "muted")}
+          <h3 class="mini" id="audio">{t("Audio demo", "Audio demo")}</h3>
+          <div class="player">{ic("play")}<span>{t("Gli esempi audio arrivano con il lancio", "Audio examples arrive with the launch")}</span><svg class="mini-wave" viewBox="0 0 200 30" aria-hidden="true"><path d="M0 15h20l3-5 3 10 3-12 3 14 3-16 3 18 3-14 3 10 3-6 3 4h30l3-8 3 12 3-14 3 16 3-10 3 6h70"/></svg></div>
+        </div>
+        <div>
+          <h2 class="amber">{t("Caratteristiche principali", "Key features")}</h2>
+          <ul class="checks big">{feats}</ul>
+        </div>
+      </div>
+      <h2 class="mt">{t("In evidenza", "Highlights")}</h2>
+      <div class="details">{details}</div>
+      <h3 class="mini">{t("Preset", "Presets")}</h3>
+      <div class="presets">{presets}</div>
+    </div>
+    <aside>
+      <div class="buybox" id="buy">
+        <h3>{p['full']}</h3>
+        <div class="bigprice">{price(k)}</div>
+        {ext(SHOP_LINK[k], ic("cart", "ic sm") + t("Acquista ora", "Buy now"), "btn violet wide", "shop.html#" + k)}
+        <div class="or">{t("oppure", "or")}</div>
+        {ext(DEMO_LINK[k], ic("download", "ic sm") + t("Scarica la demo gratuita", "Download the free demo"), "btn ghost wide", "demo.html")}
+        {t("Demo completa, con un breve silenzio periodico.", "Full demo, with a short periodic silence.", "p", "small")}
+      </div>
+      <div class="reqbox">
+        <h3>{ic("monitor", "ic sm")}{t("Requisiti di sistema", "System requirements")}</h3>
+        <p>macOS (Apple Silicon / Intel)<br>{t("Formati", "Formats")}: VST3, AU, Standalone<br>{t("Windows: in arrivo", "Windows: coming soon")}</p>
+      </div>
+    </aside>
+  </div>
+</section>"""
+
+
+# ------------------------------------------------------------------ catalogo
+PLUGIN = page_head("Plugin", "Plugins", "Strumenti audio per producer, chitarristi e sound designer.",
+                   "Audio tools for producers, guitarists and sound designers.") + f"""
+<section class="tight">
+  <div class="wrap">
+    <div class="filters" role="group" aria-label="Filtro">
+      <button type="button" data-filter="all" aria-pressed="true">{t("Tutti", "All")}</button>
+      <button type="button" data-filter="distortion" aria-pressed="false">{t("Distorsione", "Distortion")}</button>
+      <button type="button" data-filter="modulation" aria-pressed="false">{t("Modulazione", "Modulation")}</button>
+      <button type="button" data-filter="reverb" aria-pressed="false">{t("Riverbero", "Reverb")}</button>
+      <button type="button" data-filter="utility" aria-pressed="false">Utility</button>
+    </div>
+    <div class="pgrid">{plugin_card("pf2", PLUGINS["pf2"])}{plugin_card("verb", PLUGINS["verb"])}{SOON_CARD}</div>
+    {t("Nessun plugin in questa categoria, per ora: è in preparazione.", "No plugins in this category yet: it's in the works.", "p", "empty-msg muted")}
+  </div>
+</section>"""
+
+# ------------------------------------------------------------------ freeware / demo
+FREEWARE = page_head("Freeware", "Freeware", "Strumenti di qualità, gratis, per il tuo studio. Il primo arriva presto.",
+                     "Quality tools, free, for your studio. The first one is coming soon.") + f"""
+<section class="tight">
+  <div class="wrap narrow">
+    <div class="row-item soon-row">{ic("download")}<div><h3>{t("Il primo freeware è in laboratorio", "The first freeware is in the lab")}</h3>{t("Iscriviti alla newsletter qui sotto e te lo mandiamo appena è pronto.", "Subscribe to the newsletter below and we'll send it as soon as it's ready.", "p")}</div><span class="soon-pill">{t("In arrivo", "Coming soon")}</span></div>
+  </div>
+</section>"""
+
+DEMO = page_head("Demo", "Demos", "Prova i plugin completi prima di comprarli: tutte le funzioni, con un breve silenzio periodico.",
+                 "Try the full plugins before you buy: every feature, with a short periodic silence.") + f"""
+<section class="tight">
+  <div class="wrap narrow">
+    {"".join(f'<div class="row-item"><img src="{p["shot"]}" alt="" loading="lazy" width="{p["w"]}" height="{p["h"]}"><div><h3>{p["full"]}</h3>{t(*p["short"], "p")}</div>' + (f'<a class="btn violet sm" href="{DEMO_LINK[k]}">{ic("download", "ic sm")}Demo</a>' if DEMO_LINK[k] else f'<span class="soon-pill">{t("In arrivo", "Coming soon")}</span>') + '</div>' for k, p in PLUGINS.items())}
+  </div>
+</section>"""
+
+# ------------------------------------------------------------------ tutorial
 TUTS = [
-    ("pf2-clean.jpg", "PF2: primi passi", "PF2: getting started", "Le manopole, i modi Clean e Dirty, come leggere la curva.", "The knobs, Clean and Dirty modes, how to read the curve."),
-    ("pf2-dirty.jpg", "PF2: fuzz per basso e chitarra", "PF2: fuzz for bass and guitar", "Dai preset al tuo suono, con esempi audio.", "From the presets to your own sound, with audio examples."),
-    ("verb.jpg", "ERIN Verb: scegliere la stanza", "ERIN Verb: choosing the room", "Sale, lastre e molla: quale usare nel mix.", "Halls, plates and spring: which one to use in a mix."),
+    ("img/pf2-d-curva.jpg", "PF2: dal pulito al distrutto", "PF2: from subtle to destroyed"),
+    ("img/pf2-d-mode.jpg", "Il fuzz nel mix: consigli pratici", "Fuzz in the mix: practical tips"),
+    ("img/verb-d-scope.jpg", "ERIN Verb: scegliere la stanza", "ERIN Verb: choosing the room"),
 ]
-TUTORIAL = f"""<section class="page-head">
+TUTORIAL = page_head("Tutorial", "Tutorials", "Consigli, approfondimenti ed esempi reali con i plugin ERIN Soundlab. I primi video arrivano con il lancio.",
+                     "Tips, deep dives and real-world examples with ERIN Soundlab plugins. The first videos arrive with the launch.") + f"""
+<section class="tight">
   <div class="wrap">
-    <h1>Tutorial</h1>
-    {t("Video, guide e workflow per tirare fuori il meglio dai plugin. I primi video arrivano con il lancio, anche sul canale YouTube.",
-       "Videos, guides and workflows to get the most out of the plugins. The first videos arrive with the launch, on YouTube too.", "p", "lead")}
-  </div>
-</section>
-<section>
-  <div class="wrap">
-    <div class="cards three">{"".join(f'<article class="card"><div class="vid"><img src="img/{img}" alt="" loading="lazy" width="1437" height="1096">{ICON["play"]}</div><div class="body"><h3>{t(ti, te)}</h3>{t(di, de, "p")}<span class="soon-pill">{t("In arrivo", "Coming soon")}</span></div></article>' for img, ti, te, di, de in TUTS)}</div>
+    <div class="tut-main"><img src="img/pf2-dirty.jpg" alt="" width="1437" height="1096"><div class="tut-over"><h2>{t("PF2: guida completa<br>e sound design", "PF2 walkthrough<br>&amp; sound design")}</h2>{ic("play", "ic playbig")}<span class="soon-pill">{t("In arrivo", "Coming soon")}</span></div></div>
+    <div class="tut-grid">{"".join(f'<figure><div class="vid"><img src="{src}" alt="" loading="lazy" width="480" height="360">{ic("play", "ic playmid")}</div><figcaption>{t(i, e)}</figcaption></figure>' for src, i, e in TUTS)}</div>
   </div>
 </section>"""
 
-# ---------------------------------------------------------------- about
-ABOUT = f"""<section class="page-head about">
+# ------------------------------------------------------------------ shop
+def shop_item(k, p):
+    return f"""<article class="pcard" id="{k}">
+  <a class="pimg" href="{p['page']}"><img src="{p['shot']}" alt="{p['full']}" loading="lazy" width="{p['w']}" height="{p['h']}"></a>
+  <div class="body">
+    <div class="ptitle"><h3>{p['full']}</h3><span class="price">{price(k)}</span></div>
+    {t(*p['short'], "p")}
+    <div class="pbtns">{ext(SHOP_LINK[k], ic("cart", "ic sm") + t("Acquista ora", "Buy now"), "btn violet sm", "mailto:" + EMAIL + "?subject=Avvisami%20al%20lancio%20-%20" + p['full'].replace(' ', '%20'))}<a class="btn ghost sm" href="{p['page']}">Info</a></div>
+  </div>
+</article>"""
+
+
+SHOP = page_head("Shop", "Shop", "Paghi con carta o PayPal e ricevi subito via email il link per scaricare e la tua chiave di licenza. Finché il negozio non apre, il pulsante Acquista ti avvisa al lancio.",
+                 "Pay by card or PayPal and get the download link and your licence key by email straight away. Until the shop opens, the Buy button notifies you at launch.") + f"""
+<section class="tight">
+  <div class="wrap">
+    <div class="pgrid two">{"".join(shop_item(k, p) for k, p in PLUGINS.items())}</div>
+    <div class="shop-notes">
+      <div>{ic("download")}<b>{t("Download immediato", "Instant download")}</b></div>
+      <div>{ic("undo")}<b>{t("Aggiornamenti gratuiti", "Free updates")}</b></div>
+      <div>{ic("check")}<b>{t("Pagamento sicuro", "Secure payment")}</b></div>
+    </div>
+  </div>
+</section>"""
+
+# ------------------------------------------------------------------ about / support
+ABOUT = f"""<section class="about-hero">
   <div class="wrap about-grid">
-    <img src="img/erin-soundlab.png" alt="ERIN Soundlab" width="240" height="240">
+    <div class="about-img"><img src="img/valvola.jpg" alt="" width="720" height="840"></div>
     <div>
-      <h1>{t("Chi siamo", "About")}</h1>
-      {t("ERIN Soundlab è il laboratorio dietro ai plugin ERIN Audio: un piccolo studio italiano dove si suona, si saldano pedali e si scrive codice.",
-         "ERIN Soundlab is the lab behind the ERIN Audio plugins: a small Italian studio where we play, solder pedals and write code.", "p", "lead")}
-    </div>
-  </div>
-</section>
-<section>
-  <div class="wrap split">
-    <div>
-      <h2>{t("Come lavoriamo", "How we work")}</h2>
-      {feats([
-          ("<b>Da zero</b>: partiamo dagli schemi elettrici e dalle formule dell'acustica, non dai preset di qualcun altro.",
-           "<b>From scratch</b>: we start from schematics and the equations of acoustics, not from someone else's presets."),
-          ("<b>Verificato</b>: ogni versione passa migliaia di test automatici e la validazione dei plugin prima di uscire.",
-           "<b>Verified</b>: every release passes thousands of automated tests and plugin validation before it ships."),
-          ("<b>Per musicisti</b>: interfacce che si leggono al volo, in italiano o in inglese.",
-           "<b>For musicians</b>: interfaces you can read at a glance, in Italian or English."),
-      ])}
-    </div>
-    <div>
-      <h2>{t("Contatti", "Contact")}</h2>
-      {t("Per domande, collaborazioni o per entrare nella beta scrivici:", "For questions, collaborations or to join the beta, write to us:", "p", "lead")}
-      <div class="btns"><a class="btn cream" href="mailto:{EMAIL}">{EMAIL}</a></div>
+      <h1>{t("Chi è ERIN Soundlab", "About ERIN Soundlab")}</h1>
+      <div class="brush"></div>
+      {t("ERIN Soundlab è un marchio indipendente di plugin audio, creato da musicisti per musicisti. È il mio laboratorio di sviluppo, nato dalla passione per il suono, la sperimentazione e la produzione musicale.",
+         "ERIN Soundlab is an independent audio plugin brand, made by musicians for musicians. It's my development lab, born from a passion for sound, experimentation and music production.", "p", "lead")}
+      {t("L'obiettivo è costruire strumenti creativi e con carattere, attenti al suono, facili da usare e con un'estetica ispirata all'hardware analogico. Ogni plugin parte dagli schemi elettrici e dalle formule dell'acustica, e passa migliaia di test automatici prima di uscire.",
+         "The goal is to build creative tools with character, focused on sound, easy to use and with an aesthetic inspired by analog hardware. Every plugin starts from schematics and the equations of acoustics, and passes thousands of automated tests before release.", "p", "lead")}
+      <div class="btns"><a class="btn cream" href="mailto:{EMAIL}">{ic("mail", "ic sm")}{EMAIL}</a></div>
+      {social_links()}
     </div>
   </div>
 </section>"""
 
-# ---------------------------------------------------------------- support
 FAQ = [
     ("Quali sistemi sono supportati?", "Which systems are supported?",
      "macOS (Apple Silicon e Intel) in formato VST3, AU e Standalone. La versione per Windows è in preparazione.",
@@ -378,32 +508,34 @@ FAQ = [
     ("Posso cambiare la lingua?", "Can I change the language?",
      "Sì: l'interfaccia è in italiano o in inglese e la scelta resta salvata per tutte le sessioni.",
      "Yes: the interface is in Italian or English and your choice is saved for every session."),
-    ("Ho perso la licenza", "I lost my licence",
-     "Scrivici dall'email usata per l'acquisto e te la rimandiamo.",
-     "Write to us from the email you used to buy and we'll send it again."),
 ]
-SUPPORT = f"""<section class="page-head">
-  <div class="wrap">
-    <h1>{t("Supporto", "Support")}</h1>
-    {t("Domande frequenti e assistenza. Se non trovi la risposta, scrivici: rispondiamo di solito entro due giorni lavorativi.",
-       "Frequently asked questions and help. If you can't find the answer, write to us: we usually reply within two working days.", "p", "lead")}
-  </div>
-</section>
-<section>
+SUPPORT = page_head("Supporto", "Support", "Domande frequenti, licenza e aggiornamenti. Se non trovi la risposta scrivici: rispondiamo di solito entro due giorni lavorativi.",
+                    "FAQ, licence and updates. If you can't find the answer, write to us: we usually reply within two working days.") + f"""
+<section class="tight">
   <div class="wrap narrow">
+    <h2 id="faq">FAQ</h2>
     {"".join(f'<details class="faq"><summary>{t(qi, qe)}</summary>{t(ai, ae, "p")}</details>' for qi, qe, ai, ae in FAQ)}
-    <div class="btns"><a class="btn cream" href="mailto:{EMAIL}?subject=Supporto%20ERIN">{t("Richiedi assistenza", "Ask for help")} →</a></div>
+    <h2 id="licenza" class="mt">{t("Licenza", "Licence")}</h2>
+    {t("Una licenza è personale e vale per i tuoi computer. Se perdi la chiave, scrivici dall'email usata per l'acquisto e te la rimandiamo.",
+       "A licence is personal and covers your own computers. If you lose your key, write to us from the email you bought with and we'll resend it.", "p", "muted")}
+    <h2 id="aggiornamenti" class="mt">{t("Aggiornamenti", "Updates")}</h2>
+    {t("Gli aggiornamenti della stessa versione principale sono gratuiti: li annunciamo nella newsletter e li trovi nell'area download del negozio.",
+       "Updates within the same major version are free: we announce them in the newsletter and you'll find them in the shop's download area.", "p", "muted")}
+    <div class="btns"><a class="btn cream" href="mailto:{EMAIL}?subject=Supporto%20ERIN">{ic("mail", "ic sm")}{t("Richiedi assistenza", "Ask for help")}</a></div>
   </div>
 </section>"""
 
 PAGES = [
-    ("index.html", "Plugin audio", "Audio plugins", HOME, "ERIN Soundlab: plugin audio per musicisti creativi. ERIN PF2 Parametric Fuzz ed ERIN Verb."),
-    ("plugin.html", "Plugin", "Plugins", PLUGIN, "ERIN PF2 Parametric Fuzz ed ERIN Verb: caratteristiche, preset e formati."),
-    ("freeware.html", "Freeware e demo", "Freeware & demos", FREEWARE, "Demo gratuite e freeware di ERIN Soundlab."),
-    ("shop.html", "Shop", "Shop", SHOP, "Acquista le licenze dei plugin ERIN Audio."),
+    ("index.html", "Plugin audio per musicisti creativi", "Audio plugins for creative musicians", HOME, "ERIN Soundlab: plugin audio per musicisti creativi. PF2 Parametric Fuzz ed ERIN Verb."),
+    ("plugin.html", "Plugin", "Plugins", PLUGIN, "I plugin ERIN Audio: PF2 Parametric Fuzz ed ERIN Verb."),
+    ("pf2.html", "PF2 Parametric Fuzz", "PF2 Parametric Fuzz", product_page("pf2"), "PF2 Parametric Fuzz: fuzz parametrico a valvola con modi Clean e Dirty."),
+    ("verb.html", "ERIN Verb", "ERIN Verb", product_page("verb"), "ERIN Verb: riverbero a convoluzione e ibrido con 16 stanze progettate."),
+    ("freeware.html", "Freeware", "Freeware", FREEWARE, "Plugin gratuiti di ERIN Soundlab."),
+    ("demo.html", "Demo", "Demos", DEMO, "Demo gratuite dei plugin ERIN Audio."),
     ("tutorial.html", "Tutorial", "Tutorials", TUTORIAL, "Video e guide per i plugin ERIN Audio."),
+    ("shop.html", "Shop", "Shop", SHOP, "Acquista le licenze dei plugin ERIN Audio."),
     ("about.html", "Chi siamo", "About", ABOUT, "ERIN Soundlab, il laboratorio dietro ai plugin ERIN Audio."),
-    ("support.html", "Supporto", "Support", SUPPORT, "Domande frequenti e assistenza per i plugin ERIN Audio."),
+    ("support.html", "Supporto", "Support", SUPPORT, "FAQ, licenza e aggiornamenti dei plugin ERIN Audio."),
 ]
 
 if __name__ == "__main__":

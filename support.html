@@ -4,26 +4,35 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Supporto · ERIN Soundlab</title>
-<meta name="description" content="Domande frequenti e assistenza per i plugin ERIN Audio.">
+<meta name="description" content="FAQ, licenza e aggiornamenti dei plugin ERIN Audio.">
 <meta property="og:title" content="ERIN Soundlab · Support">
-<meta property="og:description" content="Domande frequenti e assistenza per i plugin ERIN Audio.">
+<meta property="og:description" content="FAQ, licenza e aggiornamenti dei plugin ERIN Audio.">
 <meta property="og:image" content="img/og.jpg">
 <link rel="icon" href="img/erin-soundlab.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <script src="site.js" defer></script>
 </head>
 <body>
-<header class="nav">
+<header class="top">
   <div class="wrap">
-    <a class="brand" href="index.html" aria-label="ERIN Soundlab"><img src="img/erin-soundlab.png" alt="" width="52" height="52"><span>ERIN<br><small>SOUNDLAB</small></span></a>
-    <button class="burger" type="button" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button>
-    <nav class="links"><a href="plugin.html"><span data-it>Plugin</span><span data-en>Plugins</span></a><a href="freeware.html"><span data-it>Freeware e demo</span><span data-en>Freeware &amp; demos</span></a><a href="shop.html"><span data-it>Shop</span><span data-en>Shop</span></a><a href="tutorial.html"><span data-it>Tutorial</span><span data-en>Tutorials</span></a><a href="about.html"><span data-it>Chi siamo</span><span data-en>About</span></a><a href="support.html" aria-current=page><span data-it>Supporto</span><span data-en>Support</span></a></nav>
-    <div class="lang" role="group" aria-label="Lingua / Language">
-      <button type="button" data-set-lang="it" aria-pressed="true">IT</button>
-      <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+    <a class="logo" href="index.html" aria-label="ERIN Soundlab"><img src="img/erin-soundlab.png" alt="ERIN Soundlab" width="240" height="240"></a>
+    <div class="top-main">
+      <div class="top-line">
+        <a class="wordmark" href="index.html">ERIN SOUNDLAB</a>
+        <span class="tagline">Audio plugins for creative musicians</span>
+        <div class="top-tools">
+          <div class="lang" role="group" aria-label="Lingua / Language">
+            <button type="button" data-set-lang="it" aria-pressed="true">IT</button>
+            <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+          </div>
+          <a class="cart" href="shop.html" aria-label="Shop"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M3 7h7l5 25h24l4-17H13"/><circle cx="18" cy="40" r="3"/><circle cx="36" cy="40" r="3"/></svg></a>
+          <button class="burger" type="button" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button>
+        </div>
+      </div>
+      <nav class="links"><a href="index.html"><span data-it>Home</span><span data-en>Home</span></a><a href="plugin.html"><span data-it>Plugin</span><span data-en>Plugins</span></a><a href="freeware.html"><span data-it>Freeware</span><span data-en>Freeware</span></a><a href="demo.html"><span data-it>Demo</span><span data-en>Demos</span></a><a href="tutorial.html"><span data-it>Tutorial</span><span data-en>Tutorials</span></a><a href="shop.html"><span data-it>Shop</span><span data-en>Shop</span></a><a href="about.html" aria-current=page><span data-it>Chi siamo</span><span data-en>About</span></a></nav>
     </div>
   </div>
 </header>
@@ -31,36 +40,41 @@
 <section class="page-head">
   <div class="wrap">
     <h1><span data-it>Supporto</span><span data-en>Support</span></h1>
-    <p class="lead" data-it>Domande frequenti e assistenza. Se non trovi la risposta, scrivici: rispondiamo di solito entro due giorni lavorativi.</p><p class="lead" data-en>Frequently asked questions and help. If you can't find the answer, write to us: we usually reply within two working days.</p>
+    <p class="lead" data-it>Domande frequenti, licenza e aggiornamenti. Se non trovi la risposta scrivici: rispondiamo di solito entro due giorni lavorativi.</p><p class="lead" data-en>FAQ, licence and updates. If you can't find the answer, write to us: we usually reply within two working days.</p>
   </div>
 </section>
-<section>
+<section class="tight">
   <div class="wrap narrow">
-    <details class="faq"><summary><span data-it>Quali sistemi sono supportati?</span><span data-en>Which systems are supported?</span></summary><p data-it>macOS (Apple Silicon e Intel) in formato VST3, AU e Standalone. La versione per Windows è in preparazione.</p><p data-en>macOS (Apple Silicon and Intel) as VST3, AU and Standalone. The Windows version is on the way.</p></details><details class="faq"><summary><span data-it>Come installo un plugin?</span><span data-en>How do I install a plugin?</span></summary><p data-it>Apri l'installer e segui i passaggi: i plugin vanno nelle cartelle standard. Poi riapri la DAW e cerca il produttore "ERIN Audio".</p><p data-en>Open the installer and follow the steps: the plugins go into the standard folders. Then reopen your DAW and look for the manufacturer "ERIN Audio".</p></details><details class="faq"><summary><span data-it>La DAW non vede il plugin</span><span data-en>My DAW doesn't see the plugin</span></summary><p data-it>Fai una nuova scansione dei plugin dalla DAW. In Logic, se l'AU non compare, riavvia il Mac. Se non basta scrivici con il nome della DAW e la versione di macOS.</p><p data-en>Rescan the plugins from your DAW. In Logic, if the AU doesn't show up, restart the Mac. If that doesn't help, write to us with your DAW and macOS version.</p></details><details class="faq"><summary><span data-it>Posso cambiare la lingua?</span><span data-en>Can I change the language?</span></summary><p data-it>Sì: l'interfaccia è in italiano o in inglese e la scelta resta salvata per tutte le sessioni.</p><p data-en>Yes: the interface is in Italian or English and your choice is saved for every session.</p></details><details class="faq"><summary><span data-it>Ho perso la licenza</span><span data-en>I lost my licence</span></summary><p data-it>Scrivici dall'email usata per l'acquisto e te la rimandiamo.</p><p data-en>Write to us from the email you used to buy and we'll send it again.</p></details>
-    <div class="btns"><a class="btn cream" href="mailto:erinhrstudio@proton.me?subject=Supporto%20ERIN"><span data-it>Richiedi assistenza</span><span data-en>Ask for help</span> →</a></div>
+    <h2 id="faq">FAQ</h2>
+    <details class="faq"><summary><span data-it>Quali sistemi sono supportati?</span><span data-en>Which systems are supported?</span></summary><p data-it>macOS (Apple Silicon e Intel) in formato VST3, AU e Standalone. La versione per Windows è in preparazione.</p><p data-en>macOS (Apple Silicon and Intel) as VST3, AU and Standalone. The Windows version is on the way.</p></details><details class="faq"><summary><span data-it>Come installo un plugin?</span><span data-en>How do I install a plugin?</span></summary><p data-it>Apri l'installer e segui i passaggi: i plugin vanno nelle cartelle standard. Poi riapri la DAW e cerca il produttore "ERIN Audio".</p><p data-en>Open the installer and follow the steps: the plugins go into the standard folders. Then reopen your DAW and look for the manufacturer "ERIN Audio".</p></details><details class="faq"><summary><span data-it>La DAW non vede il plugin</span><span data-en>My DAW doesn't see the plugin</span></summary><p data-it>Fai una nuova scansione dei plugin dalla DAW. In Logic, se l'AU non compare, riavvia il Mac. Se non basta scrivici con il nome della DAW e la versione di macOS.</p><p data-en>Rescan the plugins from your DAW. In Logic, if the AU doesn't show up, restart the Mac. If that doesn't help, write to us with your DAW and macOS version.</p></details><details class="faq"><summary><span data-it>Posso cambiare la lingua?</span><span data-en>Can I change the language?</span></summary><p data-it>Sì: l'interfaccia è in italiano o in inglese e la scelta resta salvata per tutte le sessioni.</p><p data-en>Yes: the interface is in Italian or English and your choice is saved for every session.</p></details>
+    <h2 id="licenza" class="mt"><span data-it>Licenza</span><span data-en>Licence</span></h2>
+    <p class="muted" data-it>Una licenza è personale e vale per i tuoi computer. Se perdi la chiave, scrivici dall'email usata per l'acquisto e te la rimandiamo.</p><p class="muted" data-en>A licence is personal and covers your own computers. If you lose your key, write to us from the email you bought with and we'll resend it.</p>
+    <h2 id="aggiornamenti" class="mt"><span data-it>Aggiornamenti</span><span data-en>Updates</span></h2>
+    <p class="muted" data-it>Gli aggiornamenti della stessa versione principale sono gratuiti: li annunciamo nella newsletter e li trovi nell'area download del negozio.</p><p class="muted" data-en>Updates within the same major version are free: we announce them in the newsletter and you'll find them in the shop's download area.</p>
+    <div class="btns"><a class="btn cream" href="mailto:erinhrstudio@proton.me?subject=Supporto%20ERIN"><svg class="ic sm" viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="10" width="38" height="28" rx="4"/><path d="m6 12 18 14 18-14"/></svg><span data-it>Richiedi assistenza</span><span data-en>Ask for help</span></a></div>
   </div>
 </section>
 </main>
-<section class="social">
+<section class="newsletter">
   <div class="wrap">
     <div>
-      <h2><span data-it>Resta connesso</span><span data-en>Stay connected</span></h2>
-      <p><span data-it>Tutorial, demo, aggiornamenti e nuovi plugin: scrivici per entrare nella lista della beta. I canali YouTube, Instagram e TikTok arrivano presto.</span><span data-en>Tutorials, demos, updates and new plugins: write to us to join the beta list. YouTube, Instagram and TikTok channels are coming soon.</span></p>
+      <h2><span data-it>Resta aggiornato</span><span data-en>Stay updated</span></h2>
+      <p data-it>Nuovi plugin, versioni, tutorial e offerte esclusive.</p><p data-en>New plugins, releases, tutorials and exclusive offers.</p>
     </div>
-    <div class="soc">
-      <a href="mailto:erinhrstudio@proton.me?subject=ERIN%20Soundlab%20beta"><svg viewBox="0 0 48 48"><rect x="5" y="10" width="38" height="28" rx="4"/><path d="m6 12 18 14 18-14"/></svg><span>Email</span></a>
-      <span class="soon"><svg viewBox="0 0 48 48"><rect x="4" y="10" width="40" height="28" rx="8"/><path d="m20 18 10 6-10 6z"/></svg><span>YouTube</span></span>
-      <span class="soon"><svg viewBox="0 0 48 48"><rect x="8" y="8" width="32" height="32" rx="9"/><circle cx="24" cy="24" r="7"/><circle cx="34" cy="14" r="1.5"/></svg><span>Instagram</span></span>
-      <span class="soon"><svg viewBox="0 0 48 48"><path d="M27 6v24a8 8 0 1 1-6-7.7M27 6c2 6 7 9 13 9"/></svg><span>TikTok</span></span>
-    </div>
+    <form class="nl" data-mail="erinhrstudio@proton.me">
+      <svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="10" width="38" height="28" rx="4"/><path d="m6 12 18 14 18-14"/></svg><input type="email" required placeholder="La tua email / Your email" aria-label="Email">
+      <button type="submit"><span data-it>Iscriviti</span><span data-en>Subscribe</span></button>
+    </form>
+    <div class="soc"><span class="soon" title="In arrivo / Coming soon"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="10" width="40" height="28" rx="8"/><path d="m20 18 10 6-10 6z"/></svg><span>YouTube</span></span><span class="soon" title="In arrivo / Coming soon"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="8" width="32" height="32" rx="9"/><circle cx="24" cy="24" r="7"/><circle cx="34" cy="14" r="1.5"/></svg><span>Instagram</span></span><span class="soon" title="In arrivo / Coming soon"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M27 6v24a8 8 0 1 1-6-7.7M27 6c2 6 7 9 13 9"/></svg><span>TikTok</span></span></div>
   </div>
 </section>
 <footer>
   <div class="wrap">
-    <a class="brand small" href="index.html"><img src="img/erin-soundlab.png" alt="" width="36" height="36">ERIN AUDIO · ERIN SOUNDLAB</a>
-    <nav><a href="plugin.html"><span data-it>Plugin</span><span data-en>Plugins</span></a><a href="freeware.html"><span data-it>Freeware e demo</span><span data-en>Freeware &amp; demos</span></a><a href="shop.html"><span data-it>Shop</span><span data-en>Shop</span></a><a href="tutorial.html"><span data-it>Tutorial</span><span data-en>Tutorials</span></a><a href="about.html"><span data-it>Chi siamo</span><span data-en>About</span></a><a href="support.html" aria-current=page><span data-it>Supporto</span><span data-en>Support</span></a></nav>
-    <span>© <span class="yr">2026</span> · <a href="mailto:erinhrstudio@proton.me">erinhrstudio@proton.me</a> · <span data-it>Fatto in Italia</span><span data-en>Made in Italy</span></span>
+    <a class="foot-brand" href="index.html"><img src="img/erin-soundlab.png" alt="" width="64" height="64"><span><b>ERIN SOUNDLAB</b><small>Audio plugins for creative musicians</small></span></a>
+    <nav><a href="support.html"><span data-it>Supporto</span><span data-en>Support</span></a><a href="support.html#faq"><span data-it>FAQ</span><span data-en>FAQ</span></a><a href="support.html#licenza"><span data-it>Licenza</span><span data-en>Licence</span></a><a href="support.html#aggiornamenti"><span data-it>Aggiornamenti</span><span data-en>Updates</span></a></nav>
+    <div class="soc small"><span class="soon" title="In arrivo / Coming soon"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="10" width="40" height="28" rx="8"/><path d="m20 18 10 6-10 6z"/></svg><span>YouTube</span></span><span class="soon" title="In arrivo / Coming soon"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="8" width="32" height="32" rx="9"/><circle cx="24" cy="24" r="7"/><circle cx="34" cy="14" r="1.5"/></svg><span>Instagram</span></span><span class="soon" title="In arrivo / Coming soon"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M27 6v24a8 8 0 1 1-6-7.7M27 6c2 6 7 9 13 9"/></svg><span>TikTok</span></span></div>
   </div>
+  <div class="wrap legal">© <span class="yr">2026</span> ERIN Audio · <a href="mailto:erinhrstudio@proton.me">erinhrstudio@proton.me</a> · <span data-it>Fatto in Italia</span><span data-en>Made in Italy</span></div>
 </footer>
 </body>
 </html>

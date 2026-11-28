@@ -306,3 +306,40 @@ footer .legal a{color:var(--muted)}
   .lang button{padding:5px 8px}
   .top-tools{gap:8px}
 }
+
+/* ================= TEMA TOLEX (fondo panna come il rivestimento di un ampli vintage) ================= */
+:root{--ink:#2a2018;--ink-2:#5e4b37;--tolex-edge:#bfa77c}
+body{background:#ecdcbd url(img/tolex.jpg) repeat;background-size:512px 512px}
+main{background:radial-gradient(ellipse at 50% 0%,rgba(255,250,235,.35),transparent 60%),linear-gradient(180deg,rgba(60,40,20,.10),transparent 18%,transparent 82%,rgba(60,40,20,.14))}
+/* le zone su tolex usano inchiostro scuro */
+main>section:not(.hero):not(.band):not(.prod-hero){--text:var(--ink);--muted:var(--ink-2);--cream:var(--ink);--line:rgba(60,40,20,.22);color:var(--ink)}
+main>section:not(.hero):not(.band):not(.prod-hero) a:not(.btn):not(.fcard){color:#14605e}
+.feats-row .ic,.page-head .ic,.cats .ic{color:var(--ink)}
+.feats-row .features .ic{color:#1b7675}
+h2.amber,h3.mini{color:#a8641b}
+/* intestazioni di pagina su tolex */
+.page-head{background:none;border-bottom:1px solid var(--line);box-shadow:inset 0 -12px 18px -14px rgba(60,40,20,.35)}
+.page-head h1,.about-hero h1{color:var(--ink);text-shadow:0 1px 0 rgba(255,255,255,.5)}
+.about-hero{background:none}
+.prose p{color:var(--ink-2)}
+/* i pannelli restano scuri, come le piastre di un ampli avvitate sul tolex */
+.pcard,.fcard,.buybox,.reqbox,.player,details.faq,.shop-notes div,.filters,.presets span,.tut-main,.row-item{
+  --text:#f1e0bd;--muted:#c8b694;--cream:#f8d496;--line:#2f2836;color:#f1e0bd;
+  box-shadow:0 2px 0 rgba(255,255,255,.35),0 10px 24px rgba(40,25,10,.35)}
+.row-item{background:var(--panel);border:1px solid #2f2836;border-radius:12px;padding:16px 18px;margin-bottom:14px}
+.presets span{box-shadow:none}
+.soon-card{background:rgba(60,40,20,.06);border-color:rgba(60,40,20,.35);box-shadow:inset 0 2px 10px rgba(60,40,20,.15)}
+.soon-card div,.soon-card .ic{color:var(--ink-2)}
+.details img,.vid img,.thumbs img{border-color:rgba(60,40,20,.3)}
+.btn.ghost{color:var(--ink);border-color:var(--ink);background:rgba(255,248,230,.35)}
+.hero .btn.ghost,.prod-hero .btn.ghost,.pcard .btn.ghost,.buybox .btn.ghost,.slide .btn.ghost{color:#f8d496;border-color:#f8d496;background:rgba(0,0,0,.4)}
+.soon-pill{border-color:currentColor;color:inherit}
+h2.hline::after{background:linear-gradient(90deg,#1b7675,transparent)}
+/* cuciture: bordo in rilievo tra le fasce scure e il tolex */
+.band,.hero,.prod-hero,.newsletter{box-shadow:0 6px 14px rgba(40,25,10,.35)}
+footer{box-shadow:0 -4px 12px rgba(40,25,10,.3)}
+.prod-hero{background-color:#0c0a0e;background-image:linear-gradient(90deg,rgba(12,10,14,.95) 25%,rgba(12,10,14,.6)),url(img/valvola.jpg),url(img/texture.jpg);background-position:0 0,0 40%,center;background-size:auto,auto 120%,cover;background-repeat:no-repeat}
+.fcard,.buybox{background-color:#151217}
+.fcard{background-image:linear-gradient(180deg,rgba(30,44,46,.7),rgba(16,14,18,.95))}
+.fcard:nth-child(2){background-image:linear-gradient(180deg,rgba(20,90,88,.45),rgba(16,14,18,.95))}
+@media (max-width:860px){.prod-hero{background:#0c0a0e}}

@@ -18,9 +18,16 @@ DEMO_LINK = {"pf2": "", "verb": ""}      # link di download delle demo
 PRICE = {"pf2": "", "verb": ""}          # es. "€ 49" — vuoto = "prezzo in arrivo"
 
 
+from i18n import DE, JA   # traduzioni tedesco e giapponese, chiave = testo inglese
+
+LANGS = ["it", "en", "de", "ja"]
+
+
 def t(it, en, tag="span", cls=""):
+    """Testo nelle 4 lingue; DE e JA vengono da i18n.py (se mancano resta l'inglese)."""
     c = f' class="{cls}"' if cls else ""
-    return f'<{tag}{c} data-it>{it}</{tag}><{tag}{c} data-en>{en}</{tag}>'
+    texts = {"it": it, "en": en, "de": DE.get(en, en), "ja": JA.get(en, en)}
+    return "".join(f'<{tag}{c} data-{l} lang="{l}">{texts[l]}</{tag}>' for l in LANGS)
 
 
 NAV = [
@@ -157,7 +164,7 @@ NEWSLETTER = f"""<section class="newsletter">
       {t("Nuovi plugin, versioni, tutorial e offerte esclusive.", "New plugins, releases, tutorials and exclusive offers.", "p")}
     </div>
     <form class="nl" data-mail="{EMAIL}">
-      {ic("mail")}<input type="email" required placeholder="La tua email / Your email" aria-label="Email">
+      {ic("mail")}<input type="email" required placeholder="Email" aria-label="Email">
       <button type="submit">{t("Iscriviti", "Subscribe")}</button>
     </form>
     {social_links()}
@@ -211,6 +218,8 @@ def page(name, title_it, title_en, body, desc):
           <div class="lang" role="group" aria-label="Lingua / Language">
             <button type="button" data-set-lang="it" aria-pressed="true">IT</button>
             <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+            <button type="button" data-set-lang="de" aria-pressed="false">DE</button>
+            <button type="button" data-set-lang="ja" aria-pressed="false" title="日本語">JA</button>
           </div>
           <a class="cart" href="shop.html" aria-label="Shop">{ic("cart")}</a>
           <button class="burger" type="button" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button>
@@ -550,8 +559,8 @@ PRIVACY = page_head("Privacy", "Privacy", "Come trattiamo i tuoi dati, in breve 
     {t(f"Il titolare del trattamento è ERIN Audio / ERIN Soundlab. Per qualsiasi richiesta sui tuoi dati scrivi a <a href=\"mailto:{EMAIL}\">{EMAIL}</a>.",
        f"The data controller is ERIN Audio / ERIN Soundlab. For any request about your data write to <a href=\"mailto:{EMAIL}\">{EMAIL}</a>.", "p")}
     <h2>{t("Cosa raccogliamo", "What we collect")}</h2>
-    {t("Questo sito non usa cookie di profilazione né strumenti di statistica. Ricorda solo la lingua che scegli (IT/EN), salvata nel tuo browser. I caratteri vengono caricati da Google Fonts, che riceve il tuo indirizzo IP per servirli.",
-       "This site uses no tracking cookies or analytics. It only remembers the language you pick (IT/EN), stored in your browser. Fonts are loaded from Google Fonts, which receives your IP address to serve them.", "p")}
+    {t("Questo sito non usa cookie di profilazione né strumenti di statistica. Ricorda solo la lingua che scegli, salvata nel tuo browser. I caratteri vengono caricati da Google Fonts, che riceve il tuo indirizzo IP per servirli.",
+       "This site uses no tracking cookies or analytics. It only remembers the language you pick, stored in your browser. Fonts are loaded from Google Fonts, which receives your IP address to serve them.", "p")}
     {t("Se ci scrivi o ti iscrivi alla newsletter, usiamo la tua email solo per risponderti e mandarti le novità di ERIN Soundlab. Puoi chiedere in ogni momento di essere cancellato.",
        "If you write to us or subscribe to the newsletter, we use your email only to reply and to send you ERIN Soundlab news. You can ask to be removed at any time.", "p")}
     <h2>{t("Acquisti", "Purchases")}</h2>

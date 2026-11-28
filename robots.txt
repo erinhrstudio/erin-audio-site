@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://erinhrstudio.github.io/erin-audio-site/sitemap.xml

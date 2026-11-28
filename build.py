@@ -8,6 +8,7 @@ from pathlib import Path
 
 OUT = Path(__file__).parent
 EMAIL = "erinhrstudio@proton.me"
+BASE = "https://erinhrstudio.github.io/erin-audio-site/"   # indirizzo pubblico (cambialo se colleghi un dominio)
 
 # Link esterni: lascia "" finché non esistono (il sito mostra "in arrivo").
 SOCIAL = {"youtube": "https://www.youtube.com/@erinhrstudio", "instagram": "https://www.instagram.com/erin.soundlab/", "tiktok": "https://www.tiktok.com/@erinhrstudio"}
@@ -169,7 +170,9 @@ def page(name, title_it, title_en, body, desc):
     links = "".join(f'<a href="{h}"{" aria-current=page" if h == active else ""}>{t(i, e)}</a>' for h, i, e in NAV)
     flinks = "".join(f'<a href="{h}">{t(i, e)}</a>' for h, i, e in [
         ("support.html", "Supporto", "Support"), ("support.html#faq", "FAQ", "FAQ"),
-        ("support.html#licenza", "Licenza", "Licence"), ("support.html#aggiornamenti", "Aggiornamenti", "Updates")])
+        ("support.html#licenza", "Licenza", "Licence"), ("support.html#aggiornamenti", "Aggiornamenti", "Updates"),
+        ("privacy.html", "Privacy", "Privacy")])
+    url = BASE + ("" if name == "index.html" else name)
     return f"""<!doctype html>
 <html lang="it">
 <head>
@@ -177,9 +180,18 @@ def page(name, title_it, title_en, body, desc):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title_it} · ERIN Soundlab</title>
 <meta name="description" content="{desc}">
+<link rel="canonical" href="{url}">
+<meta name="theme-color" content="#0c0a0e">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ERIN Soundlab">
+<meta property="og:url" content="{url}">
 <meta property="og:title" content="ERIN Soundlab · {title_en}">
 <meta property="og:description" content="{desc}">
-<meta property="og:image" content="img/og.jpg">
+<meta property="og:image" content="{BASE}img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{BASE}img/og.jpg">
 <link rel="icon" href="img/erin-soundlab.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -246,7 +258,7 @@ def slide(k, p, first):
     <h3 class="pname">{p['name']}<small>{p['sub']}</small></h3>
     {t(*p['short'], "p")}
     <ul class="checks">{checks}</ul>
-    <a class="btn violet" href="{p['page']}">{t("Scopri", "Discover")} {p['name'] if k == 'pf2' else 'Verb'} {ic("arrow", "ic sm")}</a>
+    <a class="btn teal" href="{p['page']}">{t("Scopri", "Discover")} {p['name'] if k == 'pf2' else 'Verb'} {ic("arrow", "ic sm")}</a>
     {ext(DEMO_LINK[k], t("Demo gratuita", "Free demo") + " " + ic("download", "ic sm"), "btn ghost", "demo.html")}
   </div>
 </div>"""
@@ -274,7 +286,7 @@ def plugin_card(k, p):
     <div class="ptitle"><h3>{p['full']}</h3><span class="price">{price(k)}</span></div>
     {t(*p['short'], "p")}
     <div class="pbtns">
-      {ext(SHOP_LINK[k], ic("cart", "ic sm") + t("Acquista", "Buy"), "btn violet sm", "shop.html#" + k)}
+      {ext(SHOP_LINK[k], ic("cart", "ic sm") + t("Acquista", "Buy"), "btn teal sm", "shop.html#" + k)}
       {ext(DEMO_LINK[k], ic("download", "ic sm") + "Demo", "btn ghost sm", "demo.html")}
       <a class="btn ghost sm" href="tutorial.html">{ic("play", "ic sm")}Video</a>
     </div>
@@ -396,7 +408,7 @@ def product_page(k):
       <div class="buybox" id="buy">
         <h3>{p['full']}</h3>
         <div class="bigprice">{price(k)}</div>
-        {ext(SHOP_LINK[k], ic("cart", "ic sm") + t("Acquista ora", "Buy now"), "btn violet wide", "shop.html#" + k)}
+        {ext(SHOP_LINK[k], ic("cart", "ic sm") + t("Acquista ora", "Buy now"), "btn teal wide", "shop.html#" + k)}
         <div class="or">{t("oppure", "or")}</div>
         {ext(DEMO_LINK[k], ic("download", "ic sm") + t("Scarica la demo gratuita", "Download the free demo"), "btn ghost wide", "demo.html")}
         {t("Demo completa, con un breve silenzio periodico.", "Full demo, with a short periodic silence.", "p", "small")}
@@ -440,7 +452,7 @@ DEMO = page_head("Demo", "Demos", "Prova i plugin completi prima di comprarli: t
                  "Try the full plugins before you buy: every feature, with a short periodic silence.") + f"""
 <section class="tight">
   <div class="wrap narrow">
-    {"".join(f'<div class="row-item"><img src="{p["shot"]}" alt="" loading="lazy" width="{p["w"]}" height="{p["h"]}"><div><h3>{p["full"]}</h3>{t(*p["short"], "p")}</div>' + (f'<a class="btn violet sm" href="{DEMO_LINK[k]}">{ic("download", "ic sm")}Demo</a>' if DEMO_LINK[k] else f'<span class="soon-pill">{t("In arrivo", "Coming soon")}</span>') + '</div>' for k, p in PLUGINS.items())}
+    {"".join(f'<div class="row-item"><img src="{p["shot"]}" alt="" loading="lazy" width="{p["w"]}" height="{p["h"]}"><div><h3>{p["full"]}</h3>{t(*p["short"], "p")}</div>' + (f'<a class="btn teal sm" href="{DEMO_LINK[k]}">{ic("download", "ic sm")}Demo</a>' if DEMO_LINK[k] else f'<span class="soon-pill">{t("In arrivo", "Coming soon")}</span>') + '</div>' for k, p in PLUGINS.items())}
   </div>
 </section>"""
 
@@ -466,7 +478,7 @@ def shop_item(k, p):
   <div class="body">
     <div class="ptitle"><h3>{p['full']}</h3><span class="price">{price(k)}</span></div>
     {t(*p['short'], "p")}
-    <div class="pbtns">{ext(SHOP_LINK[k], ic("cart", "ic sm") + t("Acquista ora", "Buy now"), "btn violet sm", "mailto:" + EMAIL + "?subject=Avvisami%20al%20lancio%20-%20" + p['full'].replace(' ', '%20'))}<a class="btn ghost sm" href="{p['page']}">Info</a></div>
+    <div class="pbtns">{ext(SHOP_LINK[k], ic("cart", "ic sm") + t("Acquista ora", "Buy now"), "btn teal sm", "mailto:" + EMAIL + "?subject=Avvisami%20al%20lancio%20-%20" + p['full'].replace(' ', '%20'))}<a class="btn ghost sm" href="{p['page']}">Info</a></div>
   </div>
 </article>"""
 
@@ -531,6 +543,27 @@ SUPPORT = page_head("Supporto", "Support", "Domande frequenti, licenza e aggiorn
   </div>
 </section>"""
 
+PRIVACY = page_head("Privacy", "Privacy", "Come trattiamo i tuoi dati, in breve e in chiaro.", "How we handle your data, short and clear.") + f"""
+<section class="tight">
+  <div class="wrap narrow prose">
+    <h2>{t("Chi è il titolare", "Who is responsible")}</h2>
+    {t(f"Il titolare del trattamento è ERIN Audio / ERIN Soundlab. Per qualsiasi richiesta sui tuoi dati scrivi a <a href=\"mailto:{EMAIL}\">{EMAIL}</a>.",
+       f"The data controller is ERIN Audio / ERIN Soundlab. For any request about your data write to <a href=\"mailto:{EMAIL}\">{EMAIL}</a>.", "p")}
+    <h2>{t("Cosa raccogliamo", "What we collect")}</h2>
+    {t("Questo sito non usa cookie di profilazione né strumenti di statistica. Ricorda solo la lingua che scegli (IT/EN), salvata nel tuo browser. I caratteri vengono caricati da Google Fonts, che riceve il tuo indirizzo IP per servirli.",
+       "This site uses no tracking cookies or analytics. It only remembers the language you pick (IT/EN), stored in your browser. Fonts are loaded from Google Fonts, which receives your IP address to serve them.", "p")}
+    {t("Se ci scrivi o ti iscrivi alla newsletter, usiamo la tua email solo per risponderti e mandarti le novità di ERIN Soundlab. Puoi chiedere in ogni momento di essere cancellato.",
+       "If you write to us or subscribe to the newsletter, we use your email only to reply and to send you ERIN Soundlab news. You can ask to be removed at any time.", "p")}
+    <h2>{t("Acquisti", "Purchases")}</h2>
+    {t("I pagamenti e le licenze sono gestiti dal negozio esterno indicato al momento dell'acquisto, che tratta i dati di pagamento secondo la propria informativa. Noi riceviamo solo nome, email e prodotto acquistato.",
+       "Payments and licences are handled by the external shop shown at checkout, which processes payment data under its own policy. We only receive your name, email and the product you bought.", "p")}
+    <h2>{t("I tuoi diritti", "Your rights")}</h2>
+    {t("Puoi chiedere di vedere, correggere o cancellare i tuoi dati, e puoi rivolgerti al Garante per la protezione dei dati personali.",
+       "You can ask to see, correct or delete your data, and you can complain to the Italian data protection authority (Garante).", "p")}
+    <p class="muted small-left">{t("Ultimo aggiornamento: 28 novembre 2026", "Last updated: 28 November 2026")}</p>
+  </div>
+</section>"""
+
 PAGES = [
     ("index.html", "Plugin audio per musicisti creativi", "Audio plugins for creative musicians", HOME, "ERIN Soundlab: plugin audio per musicisti creativi. PF2 Parametric Fuzz ed ERIN Verb."),
     ("plugin.html", "Plugin", "Plugins", PLUGIN, "I plugin ERIN Audio: PF2 Parametric Fuzz ed ERIN Verb."),
@@ -541,6 +574,7 @@ PAGES = [
     ("tutorial.html", "Tutorial", "Tutorials", TUTORIAL, "Video e guide per i plugin ERIN Audio."),
     ("shop.html", "Shop", "Shop", SHOP, "Acquista le licenze dei plugin ERIN Audio."),
     ("about.html", "Chi siamo", "About", ABOUT, "ERIN Soundlab, il laboratorio dietro ai plugin ERIN Audio."),
+    ("privacy.html", "Privacy", "Privacy", PRIVACY, "Informativa privacy del sito ERIN Soundlab."),
     ("support.html", "Supporto", "Support", SUPPORT, "FAQ, licenza e aggiornamenti dei plugin ERIN Audio."),
 ]
 
@@ -548,3 +582,9 @@ if __name__ == "__main__":
     for name, ti, te, body, desc in PAGES:
         (OUT / name).write_text(page(name, ti, te, body, desc), encoding="utf-8")
         print("scritto", name)
+    today = __import__("datetime").date.today().isoformat()
+    urls = "".join(f"  <url><loc>{BASE}{'' if n == 'index.html' else n}</loc><lastmod>{today}</lastmod></url>\n" for n, *_ in PAGES)
+    (OUT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n', encoding="utf-8")
+    (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {BASE}sitemap.xml\n", encoding="utf-8")
+    (OUT / "404.html").write_text(page("404.html", "Pagina non trovata", "Page not found", page_head("Pagina non trovata", "Page not found", "Questa pagina non esiste. Torna alla home o guarda i plugin.", "This page doesn't exist. Go back home or browse the plugins.") + f'<section class="tight"><div class="wrap"><div class="btns"><a class="btn cream" href="{BASE}">Home</a><a class="btn ghost" href="{BASE}plugin.html">Plugin</a></div></div></section>', "Pagina non trovata"), encoding="utf-8")
+    print("scritti sitemap.xml, robots.txt, 404.html")

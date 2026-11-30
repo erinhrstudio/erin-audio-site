@@ -16,6 +16,7 @@ HANDLE = {"youtube": "@erinhrstudio", "instagram": "@erin.soundlab", "tiktok": "
 SHOP_LINK = {"pf2": "", "verb": ""}      # link di acquisto del negozio esterno
 DEMO_LINK = {"pf2": "", "verb": ""}      # link di download delle demo
 PRICE = {"pf2": "", "verb": ""}          # es. "€ 49" — vuoto = "prezzo in arrivo"
+FREE_LINK = {"tuna": "", "crackle": ""}  # link di download dei freeware — vuoto = "scrivici per riceverlo"
 
 
 from i18n import DE, JA   # traduzioni tedesco e giapponese, chiave = testo inglese
@@ -39,7 +40,7 @@ NAV = [
     ("shop.html", "Shop", "Shop"),
     ("about.html", "Chi siamo", "About"),
 ]
-NAV_ACTIVE = {"pf2.html": "plugin.html", "verb.html": "plugin.html", "support.html": "about.html"}
+NAV_ACTIVE = {"pf2.html": "plugin.html", "verb.html": "plugin.html", "tuna.html": "freeware.html", "crackle.html": "freeware.html", "support.html": "about.html"}
 
 I = {  # icone SVG a tratto
     "wave": '<path d="M2 24h8l4-10 6 22 6-30 6 26 4-8h10"/>',
@@ -134,6 +135,69 @@ PLUGINS = {
                                   "Velvet Booth", "Close Air", "Gold Plate", "Silver Plate", "Chrome Plate", "Punch Plate", "Coil Tank",
                                   "Snap Gate", "Backwash"]],
     ),
+    "tuna": dict(
+        page="tuna.html", name="TUNA", sub="Precision Tuner", full="ERIN TUNA", short_name="TUNA", cat="utility", free=True,
+        cat_l=("Utility · Accordatore", "Utility · Tuner"), badge=("Gratis", "Free"),
+        shot="img/tuna.jpg", shot2=None, w=1774, h=887,
+        short=("Accordatore cromatico di precisione per chitarra, basso e ukulele, con accordature alternative.",
+               "Precision chromatic tuner for guitar, bass and ukulele, with alternate tunings."),
+        lead=("Precisione entro 0,4 cent, risposta in circa 85 ms e l'audio che passa intatto. Mettilo all'inizio della catena e accorda senza uscire dalla DAW.",
+              "Accurate to within 0.4 cents, responds in about 85 ms, and your audio passes through untouched. Put it first in the chain and tune without leaving your DAW."),
+        checks=[("Cromatico, chitarra, basso, ukulele", "Chromatic, guitar, bass, ukulele"), ("Accordature alternative", "Alternate tunings"),
+                ("Mute e nota di riferimento", "Mute and reference tone"), ("macOS e Windows", "macOS and Windows")],
+        icons=[("dial", "Precisione<br>0,4 cent", "0.4 cent<br>accuracy"), ("bolt", "Risposta<br>in ~85 ms", "Responds<br>in ~85 ms"),
+               ("layers", "19 accordature<br>alternative", "19 alternate<br>tunings"), ("sliders", "Calibrazione<br>La4 430–450 Hz", "A4 calibration<br>430–450 Hz"),
+               ("lang", "Interfaccia IT / EN<br>C D E o Do Re Mi", "IT / EN interface<br>C D E or Do Re Mi"), ("monitor", "macOS · Windows<br>VST3 · AU · Standalone", "macOS · Windows<br>VST3 · AU · Standalone")],
+        story=("Accordato, subito", "In tune, right away",
+               "TUNA legge la nota con un'analisi di periodicità fatta su misura per gli strumenti a corda: trova la fondamentale anche sulle corde basse del basso a cinque corde, tiene ferma la lancetta e non si lascia ingannare dalle armoniche. Nei modi per strumento ti indica la corda più vicina dell'accordatura scelta.",
+               "TUNA reads the note with a periodicity analysis built for stringed instruments: it finds the fundamental even on the low strings of a five-string bass, keeps the needle steady and isn't fooled by harmonics. In the instrument modes it shows you the nearest string of the tuning you picked."),
+        feats=[("Modi Chromatic, Guitar, Bass e Ukulele", "Chromatic, Guitar, Bass and Ukulele modes"),
+               ("Drop D, mezzo tono sotto, DADGAD, Open G/D/E, 7 corde, basso 4/5/6 corde e altre", "Drop D, half step down, DADGAD, Open G/D/E, 7 strings, 4/5/6-string bass and more"),
+               ("Lancetta ±50 cent, nota, ottava, frequenza e scarto", "±50 cent needle, note, octave, frequency and offset"),
+               ("Precisione entro 0,4 cent da B0 a C8", "Accurate to within 0.4 cents from B0 to C8"),
+               ("Mute per accordare in silenzio", "Mute for silent tuning"),
+               ("Nota di riferimento per accordare a orecchio", "Reference tone for tuning by ear"),
+               ("Calibrazione del La4 da 430 a 450 Hz", "A4 calibration from 430 to 450 Hz"),
+               ("Interfaccia ridimensionabile in italiano o inglese", "Resizable interface in Italian or English")],
+        details=[("img/tuna-d-display.jpg", "Lancetta ±50 cent", "±50 cent needle"), ("img/tuna-d-mode.jpg", "Modi e calibrazione", "Modes and calibration"),
+                 ("img/tuna-d-input.jpg", "Sensibilità d'ingresso", "Input sensitivity"), ("img/tuna-d-pesce.jpg", "Grafica originale", "Original artwork")],
+        presets_title=("Accordature", "Tunings"),
+        presets=[("Standard", "Standard"), ("Drop D", "Drop D"), ("Mezzo tono sotto", "Half step down"), ("Un tono sotto", "Whole step down"),
+                 ("Drop C", "Drop C"), ("DADGAD", "DADGAD"), ("Open G", "Open G"), ("Open D", "Open D"), ("Open E", "Open E"),
+                 ("Chitarra 7 corde", "7-string guitar"), ("Basso 4, 5 e 6 corde", "4, 5 and 6-string bass"),
+                 ("Ukulele G alto e G basso", "Ukulele high G and low G"), ("Ukulele baritono", "Baritone ukulele")],
+        req=("macOS: VST3, AU, Standalone<br>Windows 10/11: VST3, Standalone", "macOS: VST3, AU, Standalone<br>Windows 10/11: VST3, Standalone"),
+    ),
+    "crackle": dict(
+        page="crackle.html", name="Vinyl", sub="Crackle", full="ERIN Vinyl Crackle", short_name="Vinyl Crackle", cat="modulation", free=True,
+        cat_l=("Lo-fi · Texture", "Lo-fi · Texture"), badge=("Gratis", "Free"),
+        shot="img/crackle.jpg", shot2=None, w=1774, h=887,
+        short=("Rumore di superficie di vinile, gommalacca, nastro e radio AM, generato in tempo reale.",
+               "Surface noise of vinyl, shellac, tape and AM radio, generated in real time."),
+        lead=("Crackle, fruscio, pop, wow & flutter e quattro stadi d'invecchiamento: tutto generato in tempo reale, senza un solo campione registrato, così non si ripete mai.",
+              "Crackle, hiss, pops, wow & flutter and four stages of ageing: all generated in real time, without a single recorded sample, so it never loops."),
+        checks=[("Vinile, gommalacca, nastro, radio AM", "Vinyl, shellac, tape, AM radio"), ("Quattro stadi d'invecchiamento", "Four ageing stages"),
+                ("Nessun campione: mai un loop", "No samples: never loops"), ("macOS e Windows", "macOS and Windows")],
+        icons=[("layers", "4 supporti<br>diversi", "4 different<br>media"), ("wave", "Crackle, hiss<br>e pop", "Crackle, hiss<br>and pops"),
+               ("dial", "Wow<br>& flutter", "Wow<br>& flutter"), ("infinity", "Procedurale<br>mai un loop", "Procedural<br>never loops"),
+               ("monitor", "Vinile che gira<br>e VU", "Spinning record<br>and VU"), ("apple", "macOS · Windows<br>VST3 · AU · Standalone", "macOS · Windows<br>VST3 · AU · Standalone")],
+        story=("Il suono del tempo", "The sound of time",
+               "Ogni supporto ha il suo carattere: il vinile con i graffi che tornano a ogni giro, la gommalacca ruggente dei 78 giri, il nastro con fruscio chiaro e dropout, la radio AM che svanisce e torna. Il cursore AGE porta tutto da un disco quasi nuovo a uno consumato, e il vinile al centro gira a tempo con il motore.",
+               "Every medium has its own character: vinyl with scratches that come back on every turn, the roaring shellac of 78s, tape with bright hiss and dropouts, AM radio that fades away and comes back. The AGE slider takes everything from an almost new record to a worn-out one, and the record in the middle spins in time with the engine."),
+        feats=[("Tipi Vinile, Gommalacca, Nastro e Radio AM", "Vinyl, Shellac, Tape and AM Radio types"),
+               ("Crackle, Hiss e Pop regolabili", "Adjustable Crackle, Hiss and Pop"),
+               ("Graffi fissi che tornano a ogni giro del disco", "Fixed scratches that return on every turn of the record"),
+               ("Wow & flutter realistici", "Realistic wow & flutter"),
+               ("AGE in quattro stadi: banda, difetti e saturazione", "Four-stage AGE: bandwidth, defects and saturation"),
+               ("Stereo, Mix, Tone e Output", "Stereo, Mix, Tone and Output"),
+               ("Vinile animato e VU meter", "Animated record and VU meter"),
+               ("Interfaccia ridimensionabile in italiano o inglese", "Resizable interface in Italian or English")],
+        details=[("img/crackle-d-disco.jpg", "Il vinile gira con il suono", "The record spins with the sound"), ("img/crackle-d-type.jpg", "Quattro supporti", "Four media"),
+                 ("img/crackle-d-age.jpg", "AGE da I a IV", "AGE from I to IV"), ("img/crackle-d-vu.jpg", "VU meter", "VU meter")],
+        presets_title=("Supporti", "Media"),
+        presets=[("Vinile 33⅓", "Vinyl 33⅓"), ("Gommalacca 78", "Shellac 78"), ("Nastro", "Tape"), ("Radio AM", "AM radio")],
+        req=("macOS: VST3, AU, Standalone<br>Windows 10/11: VST3, Standalone", "macOS: VST3, AU, Standalone<br>Windows 10/11: VST3, Standalone"),
+    ),
 }
 
 
@@ -143,7 +207,22 @@ def ext(url, label_html, cls, fallback_href):
 
 
 def price(k):
+    if PLUGINS[k].get("free"):
+        return t("Gratis", "Free", "b")
     return f'<b>{PRICE[k]}</b>' if PRICE[k] else t("Prezzo in arrivo", "Price coming soon", "b")
+
+
+def free_dl(k, label_html, cls):
+    """Download di un freeware; finché il link non c'è, una email per riceverlo."""
+    p = PLUGINS[k]
+    return ext(FREE_LINK[k], label_html, cls, "mailto:" + EMAIL + "?subject=Download%20" + p['full'].replace(' ', '%20'))
+
+
+def side_btn(k, cls):
+    """Secondo pulsante: demo per i plugin a pagamento, download per i gratuiti."""
+    if PLUGINS[k].get("free"):
+        return free_dl(k, t("Scarica gratis", "Free download") + " " + ic("download", "ic sm"), cls)
+    return ext(DEMO_LINK[k], t("Demo gratuita", "Free demo") + " " + ic("download", "ic sm"), cls, "demo.html")
 
 
 # ------------------------------------------------------------------ cornice
@@ -267,8 +346,8 @@ def slide(k, p, first):
     <h3 class="pname">{p['name']}<small>{p['sub']}</small></h3>
     {t(*p['short'], "p")}
     <ul class="checks">{checks}</ul>
-    <a class="btn teal" href="{p['page']}">{t("Scopri", "Discover")} {p['name'] if k == 'pf2' else 'Verb'} {ic("arrow", "ic sm")}</a>
-    {ext(DEMO_LINK[k], t("Demo gratuita", "Free demo") + " " + ic("download", "ic sm"), "btn ghost", "demo.html")}
+    <a class="btn teal" href="{p['page']}">{t("Scopri", "Discover")} {p.get('short_name') or (p['name'] if k == 'pf2' else 'Verb')} {ic("arrow", "ic sm")}</a>
+    {side_btn(k, "btn ghost")}
   </div>
 </div>"""
 
@@ -294,14 +373,24 @@ def plugin_card(k, p):
   <div class="body">
     <div class="ptitle"><h3>{p['full']}</h3><span class="price">{price(k)}</span></div>
     {t(*p['short'], "p")}
-    <div class="pbtns">
-      {ext(SHOP_LINK[k], ic("cart", "ic sm") + t("Acquista", "Buy"), "btn teal sm", "shop.html#" + k)}
-      {ext(DEMO_LINK[k], ic("download", "ic sm") + "Demo", "btn ghost sm", "demo.html")}
-      <a class="btn ghost sm" href="tutorial.html">{ic("play", "ic sm")}Video</a>
-    </div>
+    <div class="pbtns">{card_btns(k, p)}</div>
   </div>
 </article>"""
 
+
+def card_btns(k, p):
+    if p.get("free"):
+        return (free_dl(k, ic("download", "ic sm") + t("Scarica gratis", "Free download"), "btn teal sm")
+                + f'<a class="btn ghost sm" href="{p["page"]}">Info</a>')
+    return (ext(SHOP_LINK[k], ic("cart", "ic sm") + t("Acquista", "Buy"), "btn teal sm", "shop.html#" + k)
+            + ext(DEMO_LINK[k], ic("download", "ic sm") + "Demo", "btn ghost sm", "demo.html")
+            + f'<a class="btn ghost sm" href="tutorial.html">{ic("play", "ic sm")}Video</a>')
+
+
+ORDER = ["pf2", "verb", "crackle", "tuna"]
+PAID = [k for k in ORDER if not PLUGINS[k].get("free")]
+FREE = [k for k in ORDER if PLUGINS[k].get("free")]
+ALL_CARDS = "".join(plugin_card(k, PLUGINS[k]) for k in ORDER)
 
 SOON_CARD = f"""<article class="pcard soon-card"><div>{ic("infinity")}{t("Altri plugin<br>in arrivo", "More plugins<br>coming soon")}</div></article>"""
 
@@ -322,9 +411,8 @@ HOME = f"""<section class="hero">
     <div class="hero-right">
       <h2 class="rule">{t("Plugin in evidenza", "Featured plugin")}</h2>
       <div class="carousel" data-carousel>
-        {slide("pf2", PLUGINS["pf2"], True)}
-        {slide("verb", PLUGINS["verb"], False)}
-        <div class="car-nav"><button type="button" data-prev aria-label="Precedente">‹</button><span class="dots"><i class="on"></i><i></i></span><button type="button" data-next aria-label="Successivo">›</button></div>
+        {"".join(slide(k, PLUGINS[k], i == 0) for i, k in enumerate(ORDER))}
+        <div class="car-nav"><button type="button" data-prev aria-label="Precedente">‹</button><span class="dots">{"".join('<i class="on"></i>' if i == 0 else '<i></i>' for i in range(len(ORDER)))}</span><button type="button" data-next aria-label="Successivo">›</button></div>
       </div>
     </div>
   </div>
@@ -335,7 +423,7 @@ HOME = f"""<section class="hero">
 <section class="feats-row">
   <div class="wrap">
     <div class="features">
-      <div>{ic("monitor")}<b>VST3 · AU · Standalone</b>{t("macOS (Windows in arrivo)", "macOS (Windows coming soon)")}</div>
+      <div>{ic("monitor")}<b>VST3 · AU · Standalone</b>{t("macOS e Windows", "macOS and Windows")}</div>
       <div>{ic("layers")}<b>{t("Qualità da studio", "Studio quality")}</b>{t("modelli verificati", "verified models")}</div>
       <div>{ic("sliders")}<b>{t("Controllo creativo", "Creative control")}</b>{t("e workflow semplice", "and simple workflow")}</div>
       <div>{ic("infinity")}<b>{t("Freeware e demo", "Freeware &amp; demos")}</b>{t("prova prima di comprare", "try before you buy")}</div>
@@ -346,7 +434,7 @@ HOME = f"""<section class="hero">
 <section>
   <div class="wrap">
     <div class="head-row"><h2 class="hline">{t("I nostri plugin", "Our plugins")}</h2><a href="plugin.html">{t("Vedi tutti", "See all")} {ic("arrow", "ic sm")}</a></div>
-    <div class="pgrid">{plugin_card("pf2", PLUGINS["pf2"])}{plugin_card("verb", PLUGINS["verb"])}{SOON_CARD}</div>
+    <div class="pgrid two">{ALL_CARDS}</div>
   </div>
 </section>
 <section class="follow">
@@ -362,6 +450,17 @@ HOME = f"""<section class="hero">
 
 
 # ------------------------------------------------------------------ pagina prodotto
+def buy_box(k, p):
+    if p.get("free"):
+        return (free_dl(k, ic("download", "ic sm") + t("Scarica gratis", "Free download"), "btn teal wide")
+                + t("Gratis per sempre, nessuna registrazione. Finché il download diretto non è attivo, scrivici e te lo mandiamo.",
+                    "Free forever, no sign-up. Until the direct download is live, write to us and we'll send it to you.", "p", "small"))
+    return (ext(SHOP_LINK[k], ic("cart", "ic sm") + t("Acquista ora", "Buy now"), "btn teal wide", "shop.html#" + k)
+            + f'<div class="or">{t("oppure", "or")}</div>'
+            + ext(DEMO_LINK[k], ic("download", "ic sm") + t("Scarica la demo gratuita", "Download the free demo"), "btn ghost wide", "demo.html")
+            + t("Demo completa, con un breve silenzio periodico.", "Full demo, with a short periodic silence.", "p", "small"))
+
+
 def product_page(k):
     p = PLUGINS[k]
     icons = "".join(f"<div>{ic(n)}{t(i, e)}</div>" for n, i, e in p["icons"])
@@ -385,7 +484,7 @@ def product_page(k):
         {t(*p['lead'], "p", "lead")}
         <div class="btns">
           <a class="btn cream" href="#audio">{ic("play", "ic sm")}{t("Ascolta il demo", "Listen to the demo")}</a>
-          {ext(DEMO_LINK[k], t("Scarica la demo gratuita", "Download the free demo") + " " + ic("download", "ic sm"), "btn ghost", "demo.html")}
+          {side_btn(k, "btn ghost")}
         </div>
       </div>
       <div>{switch}<img id="shot-{k}" class="shot" src="{p['shot']}" alt="{p['full']}" width="{p['w']}" height="{p['h']}"></div>
@@ -410,21 +509,18 @@ def product_page(k):
       </div>
       <h2 class="mt">{t("In evidenza", "Highlights")}</h2>
       <div class="details">{details}</div>
-      <h3 class="mini">{t("Preset", "Presets")}</h3>
+      <h3 class="mini">{t(*p.get("presets_title", ("Preset", "Presets")))}</h3>
       <div class="presets">{presets}</div>
     </div>
     <aside>
       <div class="buybox" id="buy">
         <h3>{p['full']}</h3>
         <div class="bigprice">{price(k)}</div>
-        {ext(SHOP_LINK[k], ic("cart", "ic sm") + t("Acquista ora", "Buy now"), "btn teal wide", "shop.html#" + k)}
-        <div class="or">{t("oppure", "or")}</div>
-        {ext(DEMO_LINK[k], ic("download", "ic sm") + t("Scarica la demo gratuita", "Download the free demo"), "btn ghost wide", "demo.html")}
-        {t("Demo completa, con un breve silenzio periodico.", "Full demo, with a short periodic silence.", "p", "small")}
+        {buy_box(k, p)}
       </div>
       <div class="reqbox">
         <h3>{ic("monitor", "ic sm")}{t("Requisiti di sistema", "System requirements")}</h3>
-        <p>macOS (Apple Silicon / Intel)<br>{t("Formati", "Formats")}: VST3, AU, Standalone<br>{t("Windows: in arrivo", "Windows: coming soon")}</p>
+        {t(*p["req"], "p") if p.get("req") else '<p>macOS (Apple Silicon / Intel)<br>' + t("Formati", "Formats") + ': VST3, AU, Standalone<br>' + t("Windows: in arrivo", "Windows: coming soon") + '</p>'}
       </div>
     </aside>
   </div>
@@ -443,17 +539,17 @@ PLUGIN = page_head("Plugin", "Plugins", "Strumenti audio per producer, chitarris
       <button type="button" data-filter="reverb" aria-pressed="false">{t("Riverbero", "Reverb")}</button>
       <button type="button" data-filter="utility" aria-pressed="false">Utility</button>
     </div>
-    <div class="pgrid">{plugin_card("pf2", PLUGINS["pf2"])}{plugin_card("verb", PLUGINS["verb"])}{SOON_CARD}</div>
+    <div class="pgrid two">{ALL_CARDS}</div>
     {t("Nessun plugin in questa categoria, per ora: è in preparazione.", "No plugins in this category yet: it's in the works.", "p", "empty-msg muted")}
   </div>
 </section>"""
 
 # ------------------------------------------------------------------ freeware / demo
-FREEWARE = page_head("Freeware", "Freeware", "Strumenti di qualità, gratis, per il tuo studio. Il primo arriva presto.",
-                     "Quality tools, free, for your studio. The first one is coming soon.") + f"""
+FREEWARE = page_head("Freeware", "Freeware", "Strumenti di qualità, gratis, per il tuo studio: per macOS e Windows.",
+                     "Quality tools, free, for your studio: for macOS and Windows.") + f"""
 <section class="tight">
-  <div class="wrap narrow">
-    <div class="row-item soon-row">{ic("download")}<div><h3>{t("Il primo freeware è in laboratorio", "The first freeware is in the lab")}</h3>{t("Iscriviti alla newsletter qui sotto e te lo mandiamo appena è pronto.", "Subscribe to the newsletter below and we'll send it as soon as it's ready.", "p")}</div><span class="soon-pill">{t("In arrivo", "Coming soon")}</span></div>
+  <div class="wrap">
+    <div class="pgrid two">{"".join(plugin_card(k, PLUGINS[k]) for k in FREE)}</div>
   </div>
 </section>"""
 
@@ -461,7 +557,7 @@ DEMO = page_head("Demo", "Demos", "Prova i plugin completi prima di comprarli: t
                  "Try the full plugins before you buy: every feature, with a short periodic silence.") + f"""
 <section class="tight">
   <div class="wrap narrow">
-    {"".join(f'<div class="row-item"><img src="{p["shot"]}" alt="" loading="lazy" width="{p["w"]}" height="{p["h"]}"><div><h3>{p["full"]}</h3>{t(*p["short"], "p")}</div>' + (f'<a class="btn teal sm" href="{DEMO_LINK[k]}">{ic("download", "ic sm")}Demo</a>' if DEMO_LINK[k] else f'<span class="soon-pill">{t("In arrivo", "Coming soon")}</span>') + '</div>' for k, p in PLUGINS.items())}
+    {"".join(f'<div class="row-item"><img src="{p["shot"]}" alt="" loading="lazy" width="{p["w"]}" height="{p["h"]}"><div><h3>{p["full"]}</h3>{t(*p["short"], "p")}</div>' + (f'<a class="btn teal sm" href="{DEMO_LINK[k]}">{ic("download", "ic sm")}Demo</a>' if DEMO_LINK[k] else f'<span class="soon-pill">{t("In arrivo", "Coming soon")}</span>') + '</div>' for k, p in PLUGINS.items() if not p.get("free"))}
   </div>
 </section>"""
 
@@ -496,7 +592,7 @@ SHOP = page_head("Shop", "Shop", "Paghi con carta o PayPal e ricevi subito via e
                  "Pay by card or PayPal and get the download link and your licence key by email straight away. Until the shop opens, the Buy button notifies you at launch.") + f"""
 <section class="tight">
   <div class="wrap">
-    <div class="pgrid two">{"".join(shop_item(k, p) for k, p in PLUGINS.items())}</div>
+    <div class="pgrid two">{"".join(shop_item(k, PLUGINS[k]) for k in PAID)}</div>
     <div class="shop-notes">
       <div>{ic("download")}<b>{t("Download immediato", "Instant download")}</b></div>
       <div>{ic("undo")}<b>{t("Aggiornamenti gratuiti", "Free updates")}</b></div>
@@ -524,8 +620,8 @@ ABOUT = f"""<section class="about-hero">
 
 FAQ = [
     ("Quali sistemi sono supportati?", "Which systems are supported?",
-     "macOS (Apple Silicon e Intel) in formato VST3, AU e Standalone. La versione per Windows è in preparazione.",
-     "macOS (Apple Silicon and Intel) as VST3, AU and Standalone. The Windows version is on the way."),
+     "macOS (Apple Silicon e Intel) in formato VST3, AU e Standalone. I freeware ERIN TUNA ed ERIN Vinyl Crackle sono anche per Windows 10/11 (VST3 e Standalone); per PF2 ed ERIN Verb la versione Windows è in preparazione.",
+     "macOS (Apple Silicon and Intel) as VST3, AU and Standalone. The free ERIN TUNA and ERIN Vinyl Crackle also run on Windows 10/11 (VST3 and Standalone); the Windows version of PF2 and ERIN Verb is on the way."),
     ("Come installo un plugin?", "How do I install a plugin?",
      "Apri l'installer e segui i passaggi: i plugin vanno nelle cartelle standard. Poi riapri la DAW e cerca il produttore \"ERIN Audio\".",
      "Open the installer and follow the steps: the plugins go into the standard folders. Then reopen your DAW and look for the manufacturer \"ERIN Audio\"."),
@@ -574,11 +670,13 @@ PRIVACY = page_head("Privacy", "Privacy", "Come trattiamo i tuoi dati, in breve 
 </section>"""
 
 PAGES = [
-    ("index.html", "Plugin audio per musicisti creativi", "Audio plugins for creative musicians", HOME, "ERIN Soundlab: plugin audio per musicisti creativi. PF2 Parametric Fuzz ed ERIN Verb."),
-    ("plugin.html", "Plugin", "Plugins", PLUGIN, "I plugin ERIN Audio: PF2 Parametric Fuzz ed ERIN Verb."),
+    ("index.html", "Plugin audio per musicisti creativi", "Audio plugins for creative musicians", HOME, "ERIN Soundlab: plugin audio per musicisti creativi. PF2 Parametric Fuzz, ERIN Verb e i freeware ERIN TUNA ed ERIN Vinyl Crackle."),
+    ("plugin.html", "Plugin", "Plugins", PLUGIN, "I plugin ERIN Audio: PF2 Parametric Fuzz, ERIN Verb, ERIN Vinyl Crackle ed ERIN TUNA."),
     ("pf2.html", "PF2 Parametric Fuzz", "PF2 Parametric Fuzz", product_page("pf2"), "PF2 Parametric Fuzz: fuzz parametrico a valvola con modi Clean e Dirty."),
     ("verb.html", "ERIN Verb", "ERIN Verb", product_page("verb"), "ERIN Verb: riverbero a convoluzione e ibrido con 16 stanze progettate."),
-    ("freeware.html", "Freeware", "Freeware", FREEWARE, "Plugin gratuiti di ERIN Soundlab."),
+    ("crackle.html", "ERIN Vinyl Crackle", "ERIN Vinyl Crackle", product_page("crackle"), "ERIN Vinyl Crackle: rumore di vinile, gommalacca, nastro e radio AM, gratis per macOS e Windows."),
+    ("tuna.html", "ERIN TUNA", "ERIN TUNA", product_page("tuna"), "ERIN TUNA: accordatore cromatico di precisione per chitarra, basso e ukulele, gratis per macOS e Windows."),
+    ("freeware.html", "Freeware", "Freeware", FREEWARE, "Plugin gratuiti di ERIN Soundlab: ERIN TUNA ed ERIN Vinyl Crackle."),
     ("demo.html", "Demo", "Demos", DEMO, "Demo gratuite dei plugin ERIN Audio."),
     ("tutorial.html", "Tutorial", "Tutorials", TUTORIAL, "Video e guide per i plugin ERIN Audio."),
     ("shop.html", "Shop", "Shop", SHOP, "Acquista le licenze dei plugin ERIN Audio."),

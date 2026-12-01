@@ -553,3 +553,32 @@ JA.update({
     "Tape": "テープ",
     "AM radio": "AM ラジオ",
 })
+
+
+# ------------------------------------------------------------------ correzioni dopo la revisione (01/12/2026)
+DE.update({
+    "19 ready-made<br>tunings": "19 fertige<br>Stimmungen",
+    "macOS · Windows for the freeware": "macOS · Windows für die Gratis-Plugins",
+    "Free forever, no sign-up.": "Für immer gratis, ohne Registrierung.",
+    "Audio examples coming soon": "Audiobeispiele folgen bald",
+    "Lo-fi<br>& texture": "Lo-fi<br>& Textur",
+    "Procedural<br>no samples": "Prozedural<br>ohne Samples",
+    "No recorded samples": "Keine aufgenommenen Samples",
+    "Crackle, hiss, pops, wow & flutter and four stages of ageing: all generated in real time, without a single recorded sample, so it never sounds like a loop.":
+        "Knistern, Rauschen, Pops, Wow & Flutter und vier Alterungsstufen: alles in Echtzeit erzeugt, ohne ein einziges aufgenommenes Sample, deshalb klingt es nie nach Loop.",
+    "Rescan the plugins from your DAW. On Mac, in Logic, if the AU doesn't show up, restart the Mac. On Windows, make sure your DAW scans the C:\\Program Files\\Common Files\\VST3 folder. If that doesn't help, write to us with your DAW and operating system version.":
+        "Lass deine DAW die Plugins neu scannen. Auf dem Mac: Erscheint die AU in Logic nicht, starte den Mac neu. Unter Windows: Prüfe, ob deine DAW den Ordner C:\\Program Files\\Common Files\\VST3 durchsucht. Hilft das nicht, schreib uns mit deiner DAW und der Version deines Betriebssystems.",
+})
+JA.update({
+    "19 ready-made<br>tunings": "19 種類の<br>プリセット・チューニング",
+    "macOS · Windows for the freeware": "macOS · Windows(フリーウェア)",
+    "Free forever, no sign-up.": "ずっと無料、登録不要。",
+    "Audio examples coming soon": "オーディオサンプルは近日公開",
+    "Lo-fi<br>& texture": "ローファイ<br>& テクスチャー",
+    "Procedural<br>no samples": "プロシージャル<br>サンプル不使用",
+    "No recorded samples": "録音サンプル不使用",
+    "Crackle, hiss, pops, wow & flutter and four stages of ageing: all generated in real time, without a single recorded sample, so it never sounds like a loop.":
+        "クラックル、ヒスノイズ、ポップ、ワウ・フラッター、4 段階のエイジング。録音サンプルを一切使わずリアルタイムで生成するので、ループのようには聞こえません。",
+    "Rescan the plugins from your DAW. On Mac, in Logic, if the AU doesn't show up, restart the Mac. On Windows, make sure your DAW scans the C:\\Program Files\\Common Files\\VST3 folder. If that doesn't help, write to us with your DAW and operating system version.":
+        "DAW でプラグインを再スキャンしてください。Mac の Logic で AU が表示されない場合は Mac を再起動してください。Windows では、DAW が C:\\Program Files\\Common Files\\VST3 フォルダをスキャンしているか確認してください。それでも解決しない場合は、DAW と OS のバージョンを添えてご連絡ください。",
+})

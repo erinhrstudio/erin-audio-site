@@ -146,7 +146,7 @@ PLUGINS = {
         checks=[("Cromatico, chitarra, basso, ukulele", "Chromatic, guitar, bass, ukulele"), ("Accordature alternative", "Alternate tunings"),
                 ("Mute e nota di riferimento", "Mute and reference tone"), ("macOS e Windows", "macOS and Windows")],
         icons=[("dial", "Precisione<br>0,4 cent", "0.4 cent<br>accuracy"), ("bolt", "Risposta<br>in ~85 ms", "Responds<br>in ~85 ms"),
-               ("layers", "19 accordature<br>alternative", "19 alternate<br>tunings"), ("sliders", "Calibrazione<br>La4 430–450 Hz", "A4 calibration<br>430–450 Hz"),
+               ("layers", "19 accordature<br>pronte", "19 ready-made<br>tunings"), ("sliders", "Calibrazione<br>La4 430–450 Hz", "A4 calibration<br>430–450 Hz"),
                ("lang", "Interfaccia IT / EN<br>C D E o Do Re Mi", "IT / EN interface<br>C D E or Do Re Mi"), ("monitor", "macOS · Windows<br>VST3 · AU · Standalone", "macOS · Windows<br>VST3 · AU · Standalone")],
         story=("Accordato, subito", "In tune, right away",
                "TUNA legge la nota con un'analisi di periodicità fatta su misura per gli strumenti a corda: trova la fondamentale anche sulle corde basse del basso a cinque corde, tiene ferma la lancetta e non si lascia ingannare dalle armoniche. Nei modi per strumento ti indica la corda più vicina dell'accordatura scelta.",
@@ -169,18 +169,18 @@ PLUGINS = {
         req=("macOS: VST3, AU, Standalone<br>Windows 10/11: VST3, Standalone", "macOS: VST3, AU, Standalone<br>Windows 10/11: VST3, Standalone"),
     ),
     "crackle": dict(
-        page="crackle.html", name="Vinyl", sub="Crackle", full="ERIN Vinyl Crackle", short_name="Vinyl Crackle", cat="modulation", free=True,
+        page="crackle.html", name="Vinyl", sub="Crackle", full="ERIN Vinyl Crackle", short_name="Vinyl Crackle", cat="lofi", free=True,
         cat_l=("Lo-fi · Texture", "Lo-fi · Texture"), badge=("Gratis", "Free"),
         shot="img/crackle.jpg", shot2=None, w=1774, h=887,
         short=("Rumore di superficie di vinile, gommalacca, nastro e radio AM, generato in tempo reale.",
                "Surface noise of vinyl, shellac, tape and AM radio, generated in real time."),
-        lead=("Crackle, fruscio, pop, wow & flutter e quattro stadi d'invecchiamento: tutto generato in tempo reale, senza un solo campione registrato, così non si ripete mai.",
-              "Crackle, hiss, pops, wow & flutter and four stages of ageing: all generated in real time, without a single recorded sample, so it never loops."),
+        lead=("Crackle, fruscio, pop, wow & flutter e quattro stadi d'invecchiamento: tutto generato in tempo reale, senza un solo campione registrato, così non suona mai come un loop.",
+              "Crackle, hiss, pops, wow & flutter and four stages of ageing: all generated in real time, without a single recorded sample, so it never sounds like a loop."),
         checks=[("Vinile, gommalacca, nastro, radio AM", "Vinyl, shellac, tape, AM radio"), ("Quattro stadi d'invecchiamento", "Four ageing stages"),
-                ("Nessun campione: mai un loop", "No samples: never loops"), ("macOS e Windows", "macOS and Windows")],
-        icons=[("layers", "4 supporti<br>diversi", "4 different<br>media"), ("wave", "Crackle, hiss<br>e pop", "Crackle, hiss<br>and pops"),
-               ("dial", "Wow<br>& flutter", "Wow<br>& flutter"), ("infinity", "Procedurale<br>mai un loop", "Procedural<br>never loops"),
-               ("monitor", "Vinile che gira<br>e VU", "Spinning record<br>and VU"), ("apple", "macOS · Windows<br>VST3 · AU · Standalone", "macOS · Windows<br>VST3 · AU · Standalone")],
+                ("Nessun campione registrato", "No recorded samples"), ("macOS e Windows", "macOS and Windows")],
+        icons=[("sliders", "4 supporti<br>diversi", "4 different<br>media"), ("wave", "Crackle, hiss<br>e pop", "Crackle, hiss<br>and pops"),
+               ("dial", "Wow<br>& flutter", "Wow<br>& flutter"), ("infinity", "Procedurale<br>senza campioni", "Procedural<br>no samples"),
+               ("layers", "Vinile che gira<br>e VU", "Spinning record<br>and VU"), ("monitor", "macOS · Windows<br>VST3 · AU · Standalone", "macOS · Windows<br>VST3 · AU · Standalone")],
         story=("Il suono del tempo", "The sound of time",
                "Ogni supporto ha il suo carattere: il vinile con i graffi che tornano a ogni giro, la gommalacca ruggente dei 78 giri, il nastro con fruscio chiaro e dropout, la radio AM che svanisce e torna. Il cursore AGE porta tutto da un disco quasi nuovo a uno consumato, e il vinile al centro gira a tempo con il motore.",
                "Every medium has its own character: vinyl with scratches that come back on every turn, the roaring shellac of 78s, tape with bright hiss and dropouts, AM radio that fades away and comes back. The AGE slider takes everything from an almost new record to a worn-out one, and the record in the middle spins in time with the engine."),
@@ -355,7 +355,7 @@ def slide(k, p, first):
 CATS = f"""<div class="cats">
   <a href="plugin.html?cat=distortion">{ic("wave")}{t("Distorsione<br>& fuzz", "Distortion<br>& fuzz")}</a>
   <a href="plugin.html?cat=reverb">{ic("layers")}{t("Riverbero<br>& spazio", "Reverb<br>& space")}</a>
-  <a href="plugin.html?cat=modulation">{ic("dial")}{t("Modulazione<br>& movimento", "Modulation<br>& movement")}</a>
+  <a href="plugin.html?cat=lofi">{ic("dial")}{t("Lo-fi<br>& texture", "Lo-fi<br>& texture")}</a>
   <a href="plugin.html?cat=utility">{ic("gear")}{t("Utility<br>& strumenti", "Utilities<br>& tools")}</a>
 </div>"""
 
@@ -423,7 +423,7 @@ HOME = f"""<section class="hero">
 <section class="feats-row">
   <div class="wrap">
     <div class="features">
-      <div>{ic("monitor")}<b>VST3 · AU · Standalone</b>{t("macOS e Windows", "macOS and Windows")}</div>
+      <div>{ic("monitor")}<b>VST3 · AU · Standalone</b>{t("macOS · Windows per i freeware", "macOS · Windows for the freeware")}</div>
       <div>{ic("layers")}<b>{t("Qualità da studio", "Studio quality")}</b>{t("modelli verificati", "verified models")}</div>
       <div>{ic("sliders")}<b>{t("Controllo creativo", "Creative control")}</b>{t("e workflow semplice", "and simple workflow")}</div>
       <div>{ic("infinity")}<b>{t("Freeware e demo", "Freeware &amp; demos")}</b>{t("prova prima di comprare", "try before you buy")}</div>
@@ -452,9 +452,10 @@ HOME = f"""<section class="hero">
 # ------------------------------------------------------------------ pagina prodotto
 def buy_box(k, p):
     if p.get("free"):
-        return (free_dl(k, ic("download", "ic sm") + t("Scarica gratis", "Free download"), "btn teal wide")
-                + t("Gratis per sempre, nessuna registrazione. Finché il download diretto non è attivo, scrivici e te lo mandiamo.",
-                    "Free forever, no sign-up. Until the direct download is live, write to us and we'll send it to you.", "p", "small"))
+        note = (t("Gratis per sempre, nessuna registrazione.", "Free forever, no sign-up.", "p", "small") if FREE_LINK[k] else
+                t("Gratis per sempre, nessuna registrazione. Finché il download diretto non è attivo, scrivici e te lo mandiamo.",
+                  "Free forever, no sign-up. Until the direct download is live, write to us and we'll send it to you.", "p", "small"))
+        return free_dl(k, ic("download", "ic sm") + t("Scarica gratis", "Free download"), "btn teal wide") + note
     return (ext(SHOP_LINK[k], ic("cart", "ic sm") + t("Acquista ora", "Buy now"), "btn teal wide", "shop.html#" + k)
             + f'<div class="or">{t("oppure", "or")}</div>'
             + ext(DEMO_LINK[k], ic("download", "ic sm") + t("Scarica la demo gratuita", "Download the free demo"), "btn ghost wide", "demo.html")
@@ -483,7 +484,7 @@ def product_page(k):
         <div class="brush"></div>
         {t(*p['lead'], "p", "lead")}
         <div class="btns">
-          <a class="btn cream" href="#audio">{ic("play", "ic sm")}{t("Ascolta il demo", "Listen to the demo")}</a>
+          {"" if p.get("free") else '<a class="btn cream" href="#audio">' + ic("play", "ic sm") + t("Ascolta il demo", "Listen to the demo") + '</a>'}
           {side_btn(k, "btn ghost")}
         </div>
       </div>
@@ -500,7 +501,7 @@ def product_page(k):
           <h2>{t(s_it, s_en)}</h2>
           {t(st_it, st_en, "p", "muted")}
           <h3 class="mini" id="audio">{t("Audio demo", "Audio demo")}</h3>
-          <div class="player">{ic("play")}<span>{t("Gli esempi audio arrivano con il lancio", "Audio examples arrive with the launch")}</span><svg class="mini-wave" viewBox="0 0 200 30" aria-hidden="true"><path d="M0 15h20l3-5 3 10 3-12 3 14 3-16 3 18 3-14 3 10 3-6 3 4h30l3-8 3 12 3-14 3 16 3-10 3 6h70"/></svg></div>
+          <div class="player">{ic("play")}<span>{t("Gli esempi audio arrivano presto", "Audio examples coming soon") if p.get("free") else t("Gli esempi audio arrivano con il lancio", "Audio examples arrive with the launch")}</span><svg class="mini-wave" viewBox="0 0 200 30" aria-hidden="true"><path d="M0 15h20l3-5 3 10 3-12 3 14 3-16 3 18 3-14 3 10 3-6 3 4h30l3-8 3 12 3-14 3 16 3-10 3 6h70"/></svg></div>
         </div>
         <div>
           <h2 class="amber">{t("Caratteristiche principali", "Key features")}</h2>
@@ -535,7 +536,7 @@ PLUGIN = page_head("Plugin", "Plugins", "Strumenti audio per producer, chitarris
     <div class="filters" role="group" aria-label="Filtro">
       <button type="button" data-filter="all" aria-pressed="true">{t("Tutti", "All")}</button>
       <button type="button" data-filter="distortion" aria-pressed="false">{t("Distorsione", "Distortion")}</button>
-      <button type="button" data-filter="modulation" aria-pressed="false">{t("Modulazione", "Modulation")}</button>
+      <button type="button" data-filter="lofi" aria-pressed="false">Lo-fi</button>
       <button type="button" data-filter="reverb" aria-pressed="false">{t("Riverbero", "Reverb")}</button>
       <button type="button" data-filter="utility" aria-pressed="false">Utility</button>
     </div>
@@ -626,8 +627,8 @@ FAQ = [
      "Apri l'installer e segui i passaggi: i plugin vanno nelle cartelle standard. Poi riapri la DAW e cerca il produttore \"ERIN Audio\".",
      "Open the installer and follow the steps: the plugins go into the standard folders. Then reopen your DAW and look for the manufacturer \"ERIN Audio\"."),
     ("La DAW non vede il plugin", "My DAW doesn't see the plugin",
-     "Fai una nuova scansione dei plugin dalla DAW. In Logic, se l'AU non compare, riavvia il Mac. Se non basta scrivici con il nome della DAW e la versione di macOS.",
-     "Rescan the plugins from your DAW. In Logic, if the AU doesn't show up, restart the Mac. If that doesn't help, write to us with your DAW and macOS version."),
+     "Fai una nuova scansione dei plugin dalla DAW. Su Mac, in Logic, se l'AU non compare riavvia il Mac. Su Windows controlla che la DAW cerchi i VST3 nella cartella C:\\Program Files\\Common Files\\VST3. Se non basta scrivici con il nome della DAW e la versione del sistema operativo.",
+     "Rescan the plugins from your DAW. On Mac, in Logic, if the AU doesn't show up, restart the Mac. On Windows, make sure your DAW scans the C:\\Program Files\\Common Files\\VST3 folder. If that doesn't help, write to us with your DAW and operating system version."),
     ("Posso cambiare la lingua?", "Can I change the language?",
      "Sì: l'interfaccia è in italiano o in inglese e la scelta resta salvata per tutte le sessioni.",
      "Yes: the interface is in Italian or English and your choice is saved for every session."),

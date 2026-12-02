@@ -407,13 +407,13 @@ DE.update({
     "Utility · Tuner": "Utility · Stimmgerät",
     "Precision chromatic tuner for guitar, bass and ukulele, with alternate tunings.":
         "Chromatisches Präzisionsstimmgerät für Gitarre, Bass und Ukulele, mit alternativen Stimmungen.",
-    "Accurate to within 0.4 cents, responds in about 85 ms, and your audio passes through untouched. Put it first in the chain and tune without leaving your DAW.":
-        "Genau auf 0,4 Cent, reagiert in etwa 85 ms, und dein Audio bleibt unverändert. Setz es an den Anfang der Kette und stimm, ohne die DAW zu verlassen.",
+    "Accurate to within 0.5 cents, responds in under 200 ms, and your audio passes through untouched. Put it first in the chain and tune without leaving your DAW.":
+        "Genau auf 0,5 Cent, reagiert in unter 200 ms, und dein Audio bleibt unverändert. Setz es an den Anfang der Kette und stimm, ohne die DAW zu verlassen.",
     "Chromatic, guitar, bass, ukulele": "Chromatisch, Gitarre, Bass, Ukulele",
     "Alternate tunings": "Alternative Stimmungen",
     "Mute and reference tone": "Mute und Referenzton",
-    "0.4 cent<br>accuracy": "0,4 Cent<br>Genauigkeit",
-    "Responds<br>in ~85 ms": "Reagiert<br>in ~85 ms",
+    "Within<br>0.5 cent": "Genau auf<br>0,5 Cent",
+    "Responds<br>under 200 ms": "Reagiert<br>unter 200 ms",
     "19 alternate<br>tunings": "19 alternative<br>Stimmungen",
     "A4 calibration<br>430–450 Hz": "A4-Kalibrierung<br>430–450 Hz",
     "IT / EN interface<br>C D E or Do Re Mi": "Oberfläche IT / EN<br>C D E oder Do Re Mi",
@@ -424,7 +424,7 @@ DE.update({
     "Drop D, half step down, DADGAD, Open G/D/E, 7 strings, 4/5/6-string bass and more":
         "Drop D, Halbton tiefer, DADGAD, Open G/D/E, 7 Saiten, Bass mit 4/5/6 Saiten und mehr",
     "±50 cent needle, note, octave, frequency and offset": "Nadel ±50 Cent, Note, Oktave, Frequenz und Abweichung",
-    "Accurate to within 0.4 cents from B0 to C8": "Genau auf 0,4 Cent von B0 bis C8",
+    "Accurate to within 0.5 cents from B0 to C8": "Genau auf 0,5 Cent von B0 bis C8",
     "Mute for silent tuning": "Mute zum lautlosen Stimmen",
     "Reference tone for tuning by ear": "Referenzton zum Stimmen nach Gehör",
     "A4 calibration from 430 to 450 Hz": "A4-Kalibrierung von 430 bis 450 Hz",
@@ -488,13 +488,13 @@ JA.update({
     "Utility · Tuner": "ユーティリティ · チューナー",
     "Precision chromatic tuner for guitar, bass and ukulele, with alternate tunings.":
         "ギター、ベース、ウクレレ用の高精度クロマチック・チューナー。変則チューニングにも対応。",
-    "Accurate to within 0.4 cents, responds in about 85 ms, and your audio passes through untouched. Put it first in the chain and tune without leaving your DAW.":
-        "精度 0.4 セント以内、反応は約 85 ms、音声はそのまま通過します。チェーンの最初に挿せば、DAW から離れずにチューニングできます。",
+    "Accurate to within 0.5 cents, responds in under 200 ms, and your audio passes through untouched. Put it first in the chain and tune without leaving your DAW.":
+        "精度 0.5 セント以内、反応は 200 ms 未満、音声はそのまま通過します。チェーンの最初に挿せば、DAW から離れずにチューニングできます。",
     "Chromatic, guitar, bass, ukulele": "クロマチック、ギター、ベース、ウクレレ",
     "Alternate tunings": "変則チューニング",
     "Mute and reference tone": "ミュートと基準音",
-    "0.4 cent<br>accuracy": "精度<br>0.4 セント",
-    "Responds<br>in ~85 ms": "反応<br>約 85 ms",
+    "Within<br>0.5 cent": "精度<br>0.5 セント以内",
+    "Responds<br>under 200 ms": "反応<br>200 ms 未満",
     "19 alternate<br>tunings": "19 種類の<br>変則チューニング",
     "A4 calibration<br>430–450 Hz": "A4 キャリブレーション<br>430–450 Hz",
     "IT / EN interface<br>C D E or Do Re Mi": "IT / EN 表示<br>C D E またはドレミ",
@@ -505,7 +505,7 @@ JA.update({
     "Drop D, half step down, DADGAD, Open G/D/E, 7 strings, 4/5/6-string bass and more":
         "ドロップ D、半音下げ、DADGAD、オープン G/D/E、7 弦、4/5/6 弦ベースなど",
     "±50 cent needle, note, octave, frequency and offset": "±50 セントの針、音名、オクターブ、周波数、ずれ",
-    "Accurate to within 0.4 cents from B0 to C8": "B0 から C8 まで精度 0.4 セント以内",
+    "Accurate to within 0.5 cents from B0 to C8": "B0 から C8 まで精度 0.5 セント以内",
     "Mute for silent tuning": "無音でチューニングできるミュート",
     "Reference tone for tuning by ear": "耳で合わせるための基準音",
     "A4 calibration from 430 to 450 Hz": "A4 を 430〜450 Hz でキャリブレーション",

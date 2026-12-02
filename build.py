@@ -1,10 +1,15 @@
 #!/usr/bin/env python3
 """Genera le pagine del sito ERIN Soundlab (plugin ERIN Audio).
 
-Testi in italiano (data-it) e inglese (data-en); la lingua si cambia con IT/EN.
-Modifica qui testi, plugin, prezzi e link, poi lancia `python3 build.py`.
+Ogni testo si scrive in italiano e inglese con t(it, en); tedesco e giapponese
+vengono da i18n.py (chiave = testo inglese). `python3 build.py` genera una copia
+del sito per lingua: italiano nella radice, poi en/, de/, ja/ (con hreflang),
+così Google indicizza ogni lingua separatamente.
 """
+import os, re, subprocess, sys
 from pathlib import Path
+
+LANG_ONLY = os.environ.get("ERIN_LANG")   # impostata da build.py stesso per ogni lingua
 
 OUT = Path(__file__).parent
 EMAIL = "erinhrstudio@proton.me"
@@ -36,7 +41,19 @@ def t(it, en, tag="span", cls=""):
     """Testo nelle 4 lingue; DE e JA vengono da i18n.py (se mancano resta l'inglese)."""
     c = f' class="{cls}"' if cls else ""
     texts = {"it": it, "en": en, "de": DE.get(en, en), "ja": JA.get(en, en)}
+    if LANG_ONLY:
+        return f'<{tag}{c}>{texts[LANG_ONLY]}</{tag}>'
     return "".join(f'<{tag}{c} data-{l} lang="{l}">{texts[l]}</{tag}>' for l in LANGS)
+
+
+def tx(it, en):
+    """Testo semplice (senza tag) nella lingua della pagina, per title e meta."""
+    l = LANG_ONLY or "it"
+    return {"it": it, "en": en, "de": DE.get(en, en), "ja": JA.get(en, en)}[l]
+
+
+def lang_dir(l):
+    return "" if l == "it" else l + "/"
 
 
 NAV = [
@@ -266,20 +283,35 @@ def page(name, title_it, title_en, body, desc):
         ("support.html", "Supporto", "Support"), ("support.html#faq", "FAQ", "FAQ"),
         ("licenze.html", "Licenze", "Licences"), ("support.html#aggiornamenti", "Aggiornamenti", "Updates"),
         ("privacy.html", "Privacy", "Privacy")])
-    url = BASE + ("" if name == "index.html" else name)
+    lang = LANG_ONLY or "it"
+    file = "" if name == "index.html" else name
+    url = BASE + lang_dir(lang) + file
+    seo = SEO.get(name)
+    title = tx(*seo[:2]) if seo else tx(title_it, title_en)
+    desc = (tx(*seo[2:]) if seo else desc).replace('"', "&quot;")
+    alts = "".join(f'<link rel="alternate" hreflang="{l}" href="{BASE}{lang_dir(l)}{file}">\n' for l in LANGS)
+    alts += f'<link rel="alternate" hreflang="x-default" href="{BASE}en/{file}">'
+    root = "" if lang == "it" else "../"
+    langlinks = "".join(f'<a href="{root}{lang_dir(l)}{name if name != "index.html" else ""}" hreflang="{l}" lang="{l}"'
+                        f'{" aria-current=true" if l == lang else ""}{" title=日本語" if l == "ja" else ""}>{l.upper()}</a>' for l in LANGS)
+    if name == "index.html":
+        langlinks = langlinks.replace(f'href="{root}"', f'href="{root or "./"}"')
+    ld = LDJSON.get(name, "")
     return f"""<!doctype html>
-<html lang="it">
+<html lang="{lang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{title_it} · ERIN Soundlab</title>
+<title>{title} · ERIN Soundlab</title>
 <meta name="description" content="{desc}">
 <link rel="canonical" href="{url}">
+{alts}
 <meta name="theme-color" content="#0c0a0e">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ERIN Soundlab">
 <meta property="og:url" content="{url}">
-<meta property="og:title" content="ERIN Soundlab · {title_en}">
+<meta property="og:title" content="{title} · ERIN Soundlab">
+<meta property="og:locale" content="{ {"it": "it_IT", "en": "en_US", "de": "de_DE", "ja": "ja_JP"}[lang] }">
 <meta property="og:description" content="{desc}">
 <meta property="og:image" content="{BASE}img/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -287,11 +319,11 @@ def page(name, title_it, title_en, body, desc):
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="{BASE}img/og.jpg">
 <link rel="icon" href="img/logo-erin-v2.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/oswald-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="style.css">
 <script src="site.js" defer></script>
+{ld}
 </head>
 <body>
 <header class="top">
@@ -302,13 +334,8 @@ def page(name, title_it, title_en, body, desc):
         <a class="wordmark" href="index.html">ERIN SOUNDLAB</a>
         <span class="tagline">Audio plugins for creative musicians</span>
         <div class="top-tools">
-          <div class="lang" role="group" aria-label="Lingua / Language">
-            <button type="button" data-set-lang="it" aria-pressed="true">IT</button>
-            <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
-            <button type="button" data-set-lang="de" aria-pressed="false">DE</button>
-            <button type="button" data-set-lang="ja" aria-pressed="false" title="日本語">JA</button>
-          </div>
-          <a class="cart" href="shop.html" aria-label="Shop">{ic("cart")}</a>
+          <nav class="lang" aria-label="Lingua / Language">{langlinks}</nav>
+          <a class="cart" href="download.html" aria-label="Download" title="Download">{ic("download")}</a>
           <button class="burger" type="button" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button>
         </div>
       </div>
@@ -472,7 +499,7 @@ def product_page(k):
     p = PLUGINS[k]
     icons = "".join(f"<div>{ic(n)}{t(i, e)}</div>" for n, i, e in p["icons"])
     feats = "".join(f"<li>{ic('check')}{t(i, e)}</li>" for i, e in p["feats"])
-    details = "".join(f'<figure><img src="{src}" alt="" loading="lazy" width="480" height="360"><figcaption>{t(i, e)}</figcaption></figure>' for src, i, e in p["details"])
+    details = "".join(f'<figure><img src="{src}" alt="{p['full']}: {tx(i, e)}" loading="lazy" width="480" height="360"><figcaption>{t(i, e)}</figcaption></figure>' for src, i, e in p["details"])
     presets = "".join(f"<span>{t(i, e)}</span>" for i, e in p["presets"])
     switch = ""
     if p["shot2"]:
@@ -764,8 +791,8 @@ PRIVACY = page_head("Privacy", "Privacy", "Come trattiamo i tuoi dati, in breve 
     {t(f"Il titolare del trattamento è ERIN Audio / ERIN Soundlab. Per qualsiasi richiesta sui tuoi dati scrivi a <a href=\"mailto:{EMAIL}\">{EMAIL}</a>.",
        f"The data controller is ERIN Audio / ERIN Soundlab. For any request about your data write to <a href=\"mailto:{EMAIL}\">{EMAIL}</a>.", "p")}
     <h2>{t("Cosa raccogliamo", "What we collect")}</h2>
-    {t("Questo sito non usa cookie di profilazione né strumenti di statistica. Ricorda solo la lingua che scegli, salvata nel tuo browser. I caratteri vengono caricati da Google Fonts, che riceve il tuo indirizzo IP per servirli.",
-       "This site uses no tracking cookies or analytics. It only remembers the language you pick, stored in your browser. Fonts are loaded from Google Fonts, which receives your IP address to serve them.", "p")}
+    {t("Questo sito non usa cookie di profilazione né strumenti di statistica. Ricorda solo la lingua che scegli, salvata nel tuo browser. I caratteri sono ospitati su questo sito: nessun servizio esterno riceve i tuoi dati.",
+       "This site uses no tracking cookies or analytics. It only remembers the language you pick, stored in your browser. Fonts are hosted on this site: no external service receives your data.", "p")}
     {t("Se ci scrivi o ti iscrivi alla newsletter, usiamo la tua email solo per risponderti e mandarti le novità di ERIN Soundlab. Puoi chiedere in ogni momento di essere cancellato.",
        "If you write to us or subscribe to the newsletter, we use your email only to reply and to send you ERIN Soundlab news. You can ask to be removed at any time.", "p")}
     <h2>{t("Acquisti", "Purchases")}</h2>
@@ -795,14 +822,114 @@ PAGES = [
     ("support.html", "Supporto", "Support", SUPPORT, "FAQ, licenza e aggiornamenti dei plugin ERIN Audio."),
 ]
 
-if __name__ == "__main__":
+# ------------------------------------------------------------------ SEO: titoli, descrizioni, dati strutturati
+SEO = {  # pagina: (titolo it, titolo en, descrizione it, descrizione en) — de/ja da i18n.py
+    "index.html": ("Plugin audio per musicisti creativi", "Audio plugins for creative musicians",
+        "ERIN Soundlab crea plugin audio VST3, AU e Standalone per chitarristi e producer: PF2 Parametric Fuzz, ERIN Verb e i freeware ERIN TUNA e Vinyl Crackle.",
+        "ERIN Soundlab makes VST3, AU and Standalone audio plugins for guitarists and producers: PF2 Parametric Fuzz, ERIN Verb and the free ERIN TUNA and Vinyl Crackle."),
+    "plugin.html": ("Plugin audio VST3 e AU", "VST3 and AU audio plugins",
+        "Tutti i plugin ERIN Audio: fuzz parametrico a valvola, riverbero a convoluzione, rumore vinile lo-fi e accordatore. VST3, AU e Standalone.",
+        "All ERIN Audio plugins: valve parametric fuzz, convolution reverb, lo-fi vinyl noise and a tuner. VST3, AU and Standalone."),
+    "pf2.html": ("PF2 Parametric Fuzz: plugin fuzz a valvola (VST3, AU)", "PF2 Parametric Fuzz: valve fuzz plugin (VST3, AU)",
+        "PF2 è un fuzz parametrico a valvola simulato componente per componente: modo Clean per scolpire il tono, Dirty per un fuzz ricco e reattivo. VST3, AU, Standalone.",
+        "PF2 is a valve parametric fuzz simulated component by component: Clean mode to sculpt your tone, Dirty for a rich, touch-sensitive fuzz. VST3, AU, Standalone."),
+    "verb.html": ("ERIN Verb: riverbero a convoluzione e ibrido (VST3, AU)", "ERIN Verb: convolution and hybrid reverb (VST3, AU)",
+        "ERIN Verb è un riverbero a convoluzione e ibrido con 16 stanze, lastre e molla progettate con l'acustica fisica, Reverb Scope e ducking. VST3, AU, Standalone.",
+        "ERIN Verb is a convolution and hybrid reverb with 16 rooms, plates and spring designed with physical acoustics, plus Reverb Scope and ducking. VST3, AU, Standalone."),
+    "crackle.html": ("ERIN Vinyl Crackle: plugin gratuito di rumore vinile e lo-fi", "ERIN Vinyl Crackle: free vinyl noise and lo-fi plugin",
+        "Plugin gratuito di rumore di superficie: vinile, gommalacca, nastro e radio AM con crackle, fruscio, wow & flutter e invecchiamento. Per macOS e Windows.",
+        "Free surface noise plugin: vinyl, shellac, tape and AM radio with crackle, hiss, wow & flutter and ageing. For macOS and Windows, VST3, AU and Standalone."),
+    "tuna.html": ("ERIN TUNA: accordatore gratuito per chitarra, basso e ukulele", "ERIN TUNA: free tuner plugin for guitar, bass and ukulele",
+        "Accordatore cromatico gratuito in plugin: chitarra, basso e ukulele, accordature alternative, nota di riferimento e mute. VST3, AU, Standalone per Mac e Windows.",
+        "Free chromatic tuner plugin: guitar, bass and ukulele, alternate tunings, reference tone and mute. VST3, AU and Standalone for Mac and Windows."),
+    "freeware.html": ("Plugin gratuiti VST3 e AU", "Free VST3 and AU plugins",
+        "Plugin gratuiti di ERIN Soundlab per macOS e Windows: l'accordatore ERIN TUNA e il generatore di rumore vinile ERIN Vinyl Crackle.",
+        "Free plugins from ERIN Soundlab for macOS and Windows: the ERIN TUNA tuner and the ERIN Vinyl Crackle vinyl noise generator."),
+    "download.html": ("Download di demo e freeware", "Download demos and freeware",
+        "Scarica le demo dei plugin ERIN Audio e i freeware completi per macOS e Windows: PF2, ERIN Verb, ERIN Vinyl Crackle ed ERIN TUNA.",
+        "Download ERIN Audio plugin demos and the full freeware for macOS and Windows: PF2, ERIN Verb, ERIN Vinyl Crackle and ERIN TUNA."),
+}
+
+def _app(k, os_list):
+    p = PLUGINS[k]
+    d = {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": p["full"],
+         "applicationCategory": "MultimediaApplication", "applicationSubCategory": "Audio plugin",
+         "operatingSystem": os_list, "url": BASE + p["page"], "image": BASE + p["shot"],
+         "description": SEO[p["page"]][3], "author": {"@type": "Organization", "name": "ERIN Audio"}}
+    if p.get("free"):
+        d["offers"] = {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}
+    return d
+
+def _ld(obj):
+    import json
+    return f'<script type="application/ld+json">{json.dumps(obj, ensure_ascii=False)}</script>'
+
+LDJSON = {
+    "index.html": _ld({"@context": "https://schema.org", "@type": "Organization", "name": "ERIN Soundlab", "alternateName": "ERIN Audio",
+                       "url": BASE, "logo": BASE + "img/logo-erin-v2.png", "email": EMAIL, "sameAs": [v for v in SOCIAL.values() if v]}),
+    "pf2.html": _ld(_app("pf2", "macOS")), "verb.html": _ld(_app("verb", "macOS")),
+    "crackle.html": _ld(_app("crackle", "macOS, Windows")), "tuna.html": _ld(_app("tuna", "macOS, Windows")),
+}
+
+
+def page404():
+    html = page("404.html", "Pagina non trovata", "Page not found", page_head("Pagina non trovata", "Page not found", "Questa pagina non esiste. Torna alla home o guarda i plugin.", "This page doesn't exist. Go back home or browse the plugins.") + f'<section class="tight"><div class="wrap"><div class="btns"><a class="btn cream" href="{BASE}">Home</a><a class="btn ghost" href="{BASE}plugin.html">Plugin</a></div></div></section>', "Pagina non trovata")
+    # la 404 può essere servita a qualsiasi profondità: percorsi assoluti
+    return re.sub(r'(src|href)="(?!https?:|mailto:|#|/)([^"]+)"', lambda m: f'{m.group(1)}="{BASE}{m.group(2)}"', html)
+
+
+def fix_paths(html):
+    """Le copie in en/ de/ ja/ prendono immagini, CSS e JS dalla radice."""
+    html = re.sub(r'(src|href|data-shot)="(img/|fonts/|style\.css|site\.js)', r'\1="../\2', html)
+    html = re.sub(r'srcset="([^"]+)"', lambda m: 'srcset="' + re.sub(r'(^|, )img/', r'\1../img/', m.group(1)) + '"', html)
+    return html
+
+
+def opt_images(html):
+    """Immagini leggere: WebP al posto di JPG/PNG e una versione da 800 px per i telefoni."""
+    html = html.replace('<img src="img/logo-erin-v2.png" alt="ERIN Soundlab" width="240" height="240">',
+                        '<img src="img/logo-erin-v2-320.webp" alt="ERIN Soundlab" width="240" height="240" fetchpriority="high">')
+    html = html.replace('<img src="img/logo-erin-v2.png" alt="" width="64" height="64">',
+                        '<img src="img/logo-erin-v2-160.webp" alt="" width="64" height="64" loading="lazy">')
+    def img(m):
+        attr, path, ext = m.group(1), m.group(2), m.group(3)
+        if not (OUT / f"{path}.webp").exists():
+            return m.group(0)
+        out = f'{attr}="{path}.webp"'
+        if attr == "src" and (OUT / f"{path}-800.webp").exists():
+            out += f' srcset="{path}-800.webp 800w, {path}.webp 1600w" sizes="(max-width: 760px) 100vw, 50vw"'
+        return out
+    return re.sub(r'(src|data-shot)="(img/[\w-]+)\.(jpg|png)"', img, html)
+
+
+def write_lang_pages():
+    lang = LANG_ONLY
+    d = OUT / lang_dir(lang)
+    d.mkdir(exist_ok=True)
     for name, ti, te, body, desc in PAGES:
-        (OUT / name).write_text(page(name, ti, te, body, desc), encoding="utf-8")
-        print("scritto", name)
+        html = opt_images(page(name, ti, te, body, desc))
+        if lang != "it":
+            html = fix_paths(html)
+        (d / name).write_text(html, encoding="utf-8")
+    print("scritte", len(PAGES), "pagine in", lang_dir(lang) or "radice", f"({lang})")
+
+
+if __name__ == "__main__":
+    if LANG_ONLY:
+        write_lang_pages()
+        sys.exit(0)
+    for l in LANGS:
+        subprocess.run([sys.executable, __file__], env={**os.environ, "ERIN_LANG": l}, check=True)
     today = __import__("datetime").date.today().isoformat()
-    urls = "".join(f"  <url><loc>{BASE}{'' if n == 'index.html' else n}</loc><lastmod>{today}</lastmod></url>\n" for n, *_ in PAGES)
-    (OUT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n', encoding="utf-8")
+    urls = ""
+    for n, *_ in PAGES:
+        f = "" if n == "index.html" else n
+        alt = "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{BASE}{lang_dir(l)}{f}"/>' for l in LANGS)
+        for l in LANGS:
+            urls += f"  <url><loc>{BASE}{lang_dir(l)}{f}</loc><lastmod>{today}</lastmod>{alt}</url>\n"
+    (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + urls + "</urlset>\n", encoding="utf-8")
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {BASE}sitemap.xml\n", encoding="utf-8")
-    (OUT / "404.html").write_text(page("404.html", "Pagina non trovata", "Page not found", page_head("Pagina non trovata", "Page not found", "Questa pagina non esiste. Torna alla home o guarda i plugin.", "This page doesn't exist. Go back home or browse the plugins.") + f'<section class="tight"><div class="wrap"><div class="btns"><a class="btn cream" href="{BASE}">Home</a><a class="btn ghost" href="{BASE}plugin.html">Plugin</a></div></div></section>', "Pagina non trovata"), encoding="utf-8")
+    os.environ["ERIN_LANG"] = "it"
+    (OUT / "404.html").write_text(subprocess.run([sys.executable, "-c", "import build; print(build.page404(), end='')"], env={**os.environ, "ERIN_LANG": "it"}, capture_output=True, text=True, cwd=OUT, check=True).stdout, encoding="utf-8")
     (OUT / "demo.html").write_text(DEMO_REDIRECT, encoding="utf-8")
-    print("scritti sitemap.xml, robots.txt, 404.html, demo.html (rimanda a download.html)")
+    print("scritti sitemap.xml (con hreflang), robots.txt, 404.html, demo.html")

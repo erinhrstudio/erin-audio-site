@@ -1,15 +1,8 @@
 (function () {
-  var root = document.documentElement;
-  function setLang(l) {
-    root.lang = l;
-    document.querySelectorAll('[data-set-lang]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.setLang === l); });
-    try { localStorage.setItem('erin-lang', l); } catch (e) {}
-  }
-  var saved = null;
-  try { saved = localStorage.getItem('erin-lang'); } catch (e) {}
-  var nav = (navigator.language || 'en').toLowerCase().slice(0, 2);
-  setLang(['it', 'en', 'de', 'ja'].indexOf(saved) >= 0 ? saved : (['it', 'de', 'ja'].indexOf(nav) >= 0 ? nav : 'en'));
-  document.querySelectorAll('[data-set-lang]').forEach(function (b) { b.addEventListener('click', function () { setLang(b.dataset.setLang); }); });
+  // lingua: ogni lingua ha le sue pagine (radice = it, en/, de/, ja/); si ricorda solo la scelta
+  document.querySelectorAll('.lang a').forEach(function (a) {
+    a.addEventListener('click', function () { try { localStorage.setItem('erin-lang', a.getAttribute('hreflang')); } catch (e) {} });
+  });
 
   // menu mobile
   var burger = document.querySelector('.burger'), links = document.querySelector('nav.links');

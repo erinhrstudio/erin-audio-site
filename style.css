@@ -5,7 +5,7 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;color:var(--text);font:16px/1.6 Inter,system-ui,sans-serif;background:var(--bg) url(img/texture.jpg) top center/1600px auto fixed}
+body{margin:0;color:var(--text);font:16px/1.6 Inter,system-ui,sans-serif;background:var(--bg) url(img/texture.webp) top center/1600px auto fixed}
 main{background:linear-gradient(rgba(12,10,14,.86),rgba(12,10,14,.94))}
 img{max-width:100%;height:auto;display:block}
 a{color:var(--accent-2)}
@@ -42,8 +42,8 @@ header.top .wrap{display:flex;align-items:stretch;gap:24px;position:relative}
 .cart{color:var(--cream)}
 .cart .ic{width:28px;height:28px}
 .lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
-.lang button{background:none;border:0;color:var(--muted);font:600 13px Inter,sans-serif;padding:5px 9px;cursor:pointer}
-.lang button[aria-pressed=true]{background:var(--accent);color:var(--cream)}
+.lang button,.lang a{background:none;border:0;color:var(--muted);font:600 13px Inter,sans-serif;padding:5px 9px;cursor:pointer}
+.lang button[aria-pressed=true],.lang a[aria-current]{background:var(--accent);color:var(--cream)}
 nav.links{display:flex;justify-content:space-between;max-width:900px;height:50px;align-items:center}
 nav.links a{color:var(--text);text-decoration:none;font:500 17px Oswald,sans-serif;text-transform:uppercase;letter-spacing:.08em;padding:10px 4px;border-bottom:3px solid transparent}
 nav.links a:hover{color:var(--cream)}
@@ -63,7 +63,7 @@ nav.links a[aria-current]{color:var(--cream);border-color:var(--accent)}
 .soon-pill{display:inline-block;border:1px dashed var(--cream);color:var(--cream);font:500 12px Oswald,sans-serif;letter-spacing:.2em;text-transform:uppercase;padding:3px 12px;border-radius:4px;white-space:nowrap}
 
 /* ---------- hero home */
-.hero{padding:40px 0 30px;background:linear-gradient(90deg,rgba(12,10,14,.92) 30%,rgba(12,10,14,.55)),url(img/valvola.jpg) 46% 30%/auto 130% no-repeat,url(img/texture.jpg) center/cover;border-bottom:1px solid var(--line)}
+.hero{padding:40px 0 30px;background:linear-gradient(90deg,rgba(12,10,14,.92) 30%,rgba(12,10,14,.55)),url(img/valvola.webp) 46% 30%/auto 130% no-repeat,url(img/texture.webp) center/cover;border-bottom:1px solid var(--line)}
 .hero-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:40px;align-items:center}
 .hero-left{padding-top:70px}
 .kicker{font:500 15px Oswald,sans-serif;letter-spacing:.4em;color:var(--accent-2);display:flex;align-items:center;gap:14px}
@@ -162,11 +162,11 @@ h2.hline::after{content:"";flex:1;height:2px;background:linear-gradient(90deg,va
 .thumbs img{border-radius:6px;aspect-ratio:4/3;object-fit:cover;border:1px solid var(--line)}
 
 /* ---------- page head / product */
-.page-head{padding:56px 0 24px;background:linear-gradient(100deg,rgba(12,10,14,.9),rgba(10,40,40,.82)),url(img/texture.jpg) center/cover;border-bottom:1px solid var(--line);margin-bottom:36px}
+.page-head{padding:56px 0 24px;background:linear-gradient(100deg,rgba(12,10,14,.9),rgba(10,40,40,.82)),url(img/texture.webp) center/cover;border-bottom:1px solid var(--line);margin-bottom:36px}
 .page-head h1{font-size:clamp(44px,6vw,72px);color:var(--cream);font-style:italic;text-transform:none}
 .crumb{font-size:13px;color:var(--muted);margin-bottom:14px}
 .crumb a{color:var(--muted)}
-.prod-hero{padding:36px 0 40px;background:linear-gradient(90deg,rgba(12,10,14,.95) 25%,rgba(12,10,14,.6)),url(img/valvola.jpg) 0 40%/auto 120% no-repeat;border-bottom:1px solid var(--line)}
+.prod-hero{padding:36px 0 40px;background:linear-gradient(90deg,rgba(12,10,14,.95) 25%,rgba(12,10,14,.6)),url(img/valvola.webp) 0 40%/auto 120% no-repeat;border-bottom:1px solid var(--line)}
 .ph-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:44px;align-items:center}
 .brush{height:8px;width:260px;max-width:80%;margin:4px 0 20px;background:linear-gradient(90deg,var(--accent),var(--accent-2) 60%,transparent);border-radius:8px;transform:skewX(-20deg)}
 .switch{display:flex;gap:8px;margin-bottom:12px}
@@ -238,7 +238,7 @@ details.faq summary{cursor:pointer;font:500 18px Oswald,sans-serif;letter-spacin
 details.faq p{color:var(--muted);margin:10px 0 0}
 
 /* ---------- newsletter + footer */
-.newsletter{padding:30px 0;border-top:1px solid var(--line);background:linear-gradient(100deg,rgba(16,80,78,.88),rgba(10,30,30,.94)),url(img/texture.jpg) center/cover}
+.newsletter{padding:30px 0;border-top:1px solid var(--line);background:linear-gradient(100deg,rgba(16,80,78,.88),rgba(10,30,30,.94)),url(img/texture.webp) center/cover}
 .newsletter .wrap{display:grid;grid-template-columns:1fr 1.2fr auto;gap:30px;align-items:center}
 .newsletter h2{margin:0}
 .newsletter p{margin:0;color:#f1e0bd}
@@ -301,7 +301,7 @@ footer .legal a{color:var(--muted)}
   .ic.playbig{width:56px;height:56px}
   footer nav{border:0;padding:0}
   section{padding:44px 0}
-  .hero{background:linear-gradient(rgba(12,10,14,.82),rgba(12,10,14,.92)),url(img/valvola.jpg) center top/cover}
+  .hero{background:linear-gradient(rgba(12,10,14,.82),rgba(12,10,14,.92)),url(img/valvola.webp) center top/cover}
   .prod-hero{background:rgba(12,10,14,.9)}
 }
 @media (max-width:520px){
@@ -312,13 +312,13 @@ footer .legal a{color:var(--muted)}
   header.top .wrap{gap:10px}
   .cart{display:none}
   .wordmark{font-size:15px}
-  .lang button{padding:5px 8px}
+  .lang button,.lang a{padding:5px 8px}
   .top-tools{gap:8px}
 }
 
 /* ================= TEMA TOLEX (fondo panna come il rivestimento di un ampli vintage) ================= */
 :root{--ink:#2a2018;--ink-2:#5e4b37;--tolex-edge:#bfa77c}
-body{background:#ecdcbd url(img/tolex.jpg) repeat;background-size:512px 512px}
+body{background:#ecdcbd url(img/tolex.webp) repeat;background-size:512px 512px}
 main{background:radial-gradient(ellipse at 50% 0%,rgba(255,250,235,.35),transparent 60%),linear-gradient(180deg,rgba(60,40,20,.10),transparent 18%,transparent 82%,rgba(60,40,20,.14))}
 /* le zone su tolex usano inchiostro scuro */
 main>section:not(.hero):not(.band):not(.prod-hero){--text:var(--ink);--muted:var(--ink-2);--cream:var(--ink);--line:rgba(60,40,20,.22);color:var(--ink)}
@@ -347,7 +347,7 @@ h2.hline::after{background:linear-gradient(90deg,#1b7675,transparent)}
 /* cuciture: bordo in rilievo tra le fasce scure e il tolex */
 .band,.hero,.prod-hero,.newsletter{box-shadow:0 6px 14px rgba(40,25,10,.35)}
 footer{box-shadow:0 -4px 12px rgba(40,25,10,.3)}
-.prod-hero{background-color:#0c0a0e;background-image:linear-gradient(90deg,rgba(12,10,14,.95) 25%,rgba(12,10,14,.6)),url(img/valvola.jpg),url(img/texture.jpg);background-position:0 0,0 40%,center;background-size:auto,auto 120%,cover;background-repeat:no-repeat}
+.prod-hero{background-color:#0c0a0e;background-image:linear-gradient(90deg,rgba(12,10,14,.95) 25%,rgba(12,10,14,.6)),url(img/valvola.webp),url(img/texture.webp);background-position:0 0,0 40%,center;background-size:auto,auto 120%,cover;background-repeat:no-repeat}
 .fcard,.buybox{background-color:#151217}
 .fcard{background-image:linear-gradient(180deg,rgba(30,44,46,.7),rgba(16,14,18,.95))}
 .fcard:nth-child(2){background-image:linear-gradient(180deg,rgba(20,90,88,.45),rgba(16,14,18,.95))}
@@ -371,3 +371,18 @@ html[lang=ja] .cats a{font-size:12.5px}
 @media (max-width:760px){.dl-item{grid-template-columns:1fr}}
 .dl-item .btn.ghost{color:var(--cream);border-color:var(--line);background:transparent}
 .licence-text{white-space:pre-wrap;font:12px/1.5 ui-monospace,Menlo,Consolas,monospace;background:rgba(255,248,230,.45);border:1px solid var(--line);border-radius:8px;padding:14px 16px;color:var(--ink)}
+
+/* ---------- ritocchi dall'analisi SEO/design (02/12/2026) */
+.pimg img{aspect-ratio:16/10;object-fit:contain;object-position:center;background:#0d0b10}
+.lang a{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;color:inherit}
+.lang a[aria-current]{background:var(--accent);color:#fff}
+@media (max-width:760px){
+  .btn.sm,.dl-btns .btn{min-height:44px;padding-top:10px;padding-bottom:10px}
+  .lang a{min-width:40px;min-height:40px}
+  nav.links a{padding-top:12px;padding-bottom:12px}
+  .dots i{width:14px;height:14px}
+  .car-nav button{min-width:44px;min-height:44px}
+  .soc a,.dl-jump a{min-height:44px;display:inline-flex;align-items:center}
+}
+.pd-grid>*,.pd-cols>*,.ph-grid>*{min-width:0}
+html[lang=de] main{hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}

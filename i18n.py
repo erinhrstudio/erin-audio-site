@@ -634,3 +634,63 @@ JA.update({
     "Free forever, no sign-up. <a href=\"licenze.html#freeware\">Licence</a>": "ずっと無料、登録不要。<a href=\"licenze.html#freeware\">ライセンス</a>",
     "The freeware is free forever: the terms are on the <a href=\"licenze.html\">Licences</a> page.": "フリーウェアはずっと無料です。条件は<a href=\"licenze.html\">ライセンス</a>ページをご覧ください。",
 })
+
+
+# ------------------------------------------------------------------ SEO: titoli e descrizioni (02/12/2026)
+DE.update({
+    "Audio plugins for creative musicians": "Audio-Plugins für kreative Musiker",
+    "ERIN Soundlab makes VST3, AU and Standalone audio plugins for guitarists and producers: PF2 Parametric Fuzz, ERIN Verb and the free ERIN TUNA and Vinyl Crackle.":
+        "ERIN Soundlab entwickelt Audio-Plugins als VST3, AU und Standalone für Gitarristen und Produzenten: PF2 Parametric Fuzz, ERIN Verb und die Gratis-Plugins ERIN TUNA und Vinyl Crackle.",
+    "VST3 and AU audio plugins": "Audio-Plugins als VST3 und AU",
+    "All ERIN Audio plugins: valve parametric fuzz, convolution reverb, lo-fi vinyl noise and a tuner. VST3, AU and Standalone.":
+        "Alle Plugins von ERIN Audio: parametrischer Röhren-Fuzz, Faltungshall, Lo-fi-Vinylrauschen und ein Stimmgerät. VST3, AU und Standalone.",
+    "PF2 Parametric Fuzz: valve fuzz plugin (VST3, AU)": "PF2 Parametric Fuzz: Röhren-Fuzz-Plugin (VST3, AU)",
+    "PF2 is a valve parametric fuzz simulated component by component: Clean mode to sculpt your tone, Dirty for a rich, touch-sensitive fuzz. VST3, AU, Standalone.":
+        "PF2 ist ein parametrischer Röhren-Fuzz, Bauteil für Bauteil simuliert: Clean-Modus zum Formen des Klangs, Dirty für einen satten, anschlagsdynamischen Fuzz. VST3, AU, Standalone.",
+    "ERIN Verb: convolution and hybrid reverb (VST3, AU)": "ERIN Verb: Faltungs- und Hybridhall (VST3, AU)",
+    "ERIN Verb is a convolution and hybrid reverb with 16 rooms, plates and spring designed with physical acoustics, plus Reverb Scope and ducking. VST3, AU, Standalone.":
+        "ERIN Verb ist ein Faltungs- und Hybridhall mit 16 Räumen, Plates und Feder, entworfen mit physikalischer Akustik, dazu Reverb Scope und Ducking. VST3, AU, Standalone.",
+    "ERIN Vinyl Crackle: free vinyl noise and lo-fi plugin": "ERIN Vinyl Crackle: kostenloses Vinylrauschen- und Lo-fi-Plugin",
+    "Free surface noise plugin: vinyl, shellac, tape and AM radio with crackle, hiss, wow & flutter and ageing. For macOS and Windows, VST3, AU and Standalone.":
+        "Kostenloses Plugin für Oberflächenrauschen: Vinyl, Schellack, Band und AM-Radio mit Knistern, Rauschen, Wow & Flutter und Alterung. Für macOS und Windows, VST3, AU und Standalone.",
+    "ERIN TUNA: free tuner plugin for guitar, bass and ukulele": "ERIN TUNA: kostenloses Stimmgerät-Plugin für Gitarre, Bass und Ukulele",
+    "Free chromatic tuner plugin: guitar, bass and ukulele, alternate tunings, reference tone and mute. VST3, AU and Standalone for Mac and Windows.":
+        "Kostenloses chromatisches Stimmgerät als Plugin: Gitarre, Bass und Ukulele, alternative Stimmungen, Referenzton und Mute. VST3, AU und Standalone für Mac und Windows.",
+    "Free VST3 and AU plugins": "Kostenlose VST3- und AU-Plugins",
+    "Free plugins from ERIN Soundlab for macOS and Windows: the ERIN TUNA tuner and the ERIN Vinyl Crackle vinyl noise generator.":
+        "Kostenlose Plugins von ERIN Soundlab für macOS und Windows: das Stimmgerät ERIN TUNA und der Vinylrauschen-Generator ERIN Vinyl Crackle.",
+    "Download demos and freeware": "Demos und Freeware herunterladen",
+    "Download ERIN Audio plugin demos and the full freeware for macOS and Windows: PF2, ERIN Verb, ERIN Vinyl Crackle and ERIN TUNA.":
+        "Lade die Demos der ERIN-Audio-Plugins und die vollständige Freeware für macOS und Windows herunter: PF2, ERIN Verb, ERIN Vinyl Crackle und ERIN TUNA.",
+})
+JA.update({
+    "Audio plugins for creative musicians": "クリエイティブな音楽家のためのオーディオプラグイン",
+    "ERIN Soundlab makes VST3, AU and Standalone audio plugins for guitarists and producers: PF2 Parametric Fuzz, ERIN Verb and the free ERIN TUNA and Vinyl Crackle.":
+        "ERIN Soundlab はギタリストとプロデューサーのための VST3・AU・スタンドアロン対応オーディオプラグインを開発しています。PF2 Parametric Fuzz、ERIN Verb、無料の ERIN TUNA と Vinyl Crackle。",
+    "VST3 and AU audio plugins": "VST3・AU オーディオプラグイン",
+    "All ERIN Audio plugins: valve parametric fuzz, convolution reverb, lo-fi vinyl noise and a tuner. VST3, AU and Standalone.":
+        "ERIN Audio の全プラグイン:真空管パラメトリック・ファズ、コンボリューション・リバーブ、ローファイなレコードノイズ、チューナー。VST3・AU・スタンドアロン。",
+    "PF2 Parametric Fuzz: valve fuzz plugin (VST3, AU)": "PF2 Parametric Fuzz:真空管ファズ・プラグイン(VST3、AU)",
+    "PF2 is a valve parametric fuzz simulated component by component: Clean mode to sculpt your tone, Dirty for a rich, touch-sensitive fuzz. VST3, AU, Standalone.":
+        "PF2 は部品単位でシミュレートした真空管パラメトリック・ファズ。Clean で音を作り込み、Dirty でタッチに反応する豊かなファズに。VST3・AU・スタンドアロン。",
+    "ERIN Verb: convolution and hybrid reverb (VST3, AU)": "ERIN Verb:コンボリューション&ハイブリッド・リバーブ(VST3、AU)",
+    "ERIN Verb is a convolution and hybrid reverb with 16 rooms, plates and spring designed with physical acoustics, plus Reverb Scope and ducking. VST3, AU, Standalone.":
+        "ERIN Verb は物理音響学で設計した 16 の空間・プレート・スプリングを備えたコンボリューション&ハイブリッド・リバーブ。Reverb Scope とダッキング付き。VST3・AU・スタンドアロン。",
+    "ERIN Vinyl Crackle: free vinyl noise and lo-fi plugin": "ERIN Vinyl Crackle:無料のレコードノイズ・ローファイ・プラグイン",
+    "Free surface noise plugin: vinyl, shellac, tape and AM radio with crackle, hiss, wow & flutter and ageing. For macOS and Windows, VST3, AU and Standalone.":
+        "無料のサーフェスノイズ・プラグイン。レコード、SP 盤、テープ、AM ラジオのクラックル、ヒス、ワウ・フラッター、エイジング。macOS と Windows、VST3・AU・スタンドアロン。",
+    "ERIN TUNA: free tuner plugin for guitar, bass and ukulele": "ERIN TUNA:ギター・ベース・ウクレレ用の無料チューナー・プラグイン",
+    "Free chromatic tuner plugin: guitar, bass and ukulele, alternate tunings, reference tone and mute. VST3, AU and Standalone for Mac and Windows.":
+        "無料のクロマチック・チューナー・プラグイン。ギター、ベース、ウクレレ、変則チューニング、基準音、ミュート。Mac と Windows 用 VST3・AU・スタンドアロン。",
+    "Free VST3 and AU plugins": "無料の VST3・AU プラグイン",
+    "Free plugins from ERIN Soundlab for macOS and Windows: the ERIN TUNA tuner and the ERIN Vinyl Crackle vinyl noise generator.":
+        "ERIN Soundlab の macOS・Windows 用無料プラグイン:チューナー ERIN TUNA とレコードノイズ・ジェネレーター ERIN Vinyl Crackle。",
+    "Download demos and freeware": "デモとフリーウェアのダウンロード",
+    "Download ERIN Audio plugin demos and the full freeware for macOS and Windows: PF2, ERIN Verb, ERIN Vinyl Crackle and ERIN TUNA.":
+        "ERIN Audio プラグインのデモと、フリーウェアの製品版(macOS・Windows)をダウンロード:PF2、ERIN Verb、ERIN Vinyl Crackle、ERIN TUNA。",
+})
+
+DE["This site uses no tracking cookies or analytics. It only remembers the language you pick, stored in your browser. Fonts are hosted on this site: no external service receives your data."] = \
+    "Diese Website verwendet keine Tracking-Cookies und keine Statistik-Tools. Sie merkt sich nur die gewählte Sprache, gespeichert in deinem Browser. Die Schriften liegen auf dieser Website: Kein externer Dienst erhält deine Daten."
+JA["This site uses no tracking cookies or analytics. It only remembers the language you pick, stored in your browser. Fonts are hosted on this site: no external service receives your data."] = \
+    "このサイトはトラッキング Cookie やアクセス解析を使用しません。選択した言語だけをブラウザに保存します。フォントはこのサイト上でホストしており、外部サービスにデータが送られることはありません。"

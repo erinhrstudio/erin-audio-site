@@ -6,11 +6,17 @@
 <title>Shop · ERIN Soundlab</title>
 <meta name="description" content="Acquista le licenze dei plugin ERIN Audio.">
 <link rel="canonical" href="https://erinhrstudio.github.io/erin-audio-site/shop.html">
+<link rel="alternate" hreflang="it" href="https://erinhrstudio.github.io/erin-audio-site/shop.html">
+<link rel="alternate" hreflang="en" href="https://erinhrstudio.github.io/erin-audio-site/en/shop.html">
+<link rel="alternate" hreflang="de" href="https://erinhrstudio.github.io/erin-audio-site/de/shop.html">
+<link rel="alternate" hreflang="ja" href="https://erinhrstudio.github.io/erin-audio-site/ja/shop.html">
+<link rel="alternate" hreflang="x-default" href="https://erinhrstudio.github.io/erin-audio-site/en/shop.html">
 <meta name="theme-color" content="#0c0a0e">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ERIN Soundlab">
 <meta property="og:url" content="https://erinhrstudio.github.io/erin-audio-site/shop.html">
-<meta property="og:title" content="ERIN Soundlab · Shop">
+<meta property="og:title" content="Shop · ERIN Soundlab">
+<meta property="og:locale" content="it_IT">
 <meta property="og:description" content="Acquista le licenze dei plugin ERIN Audio.">
 <meta property="og:image" content="https://erinhrstudio.github.io/erin-audio-site/img/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -18,63 +24,58 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://erinhrstudio.github.io/erin-audio-site/img/og.jpg">
 <link rel="icon" href="img/logo-erin-v2.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/oswald-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="style.css">
 <script src="site.js" defer></script>
+
 </head>
 <body>
 <header class="top">
   <div class="wrap">
-    <a class="logo" href="index.html" aria-label="ERIN Soundlab"><img src="img/logo-erin-v2.png" alt="ERIN Soundlab" width="240" height="240"></a>
+    <a class="logo" href="index.html" aria-label="ERIN Soundlab"><img src="img/logo-erin-v2-320.webp" alt="ERIN Soundlab" width="240" height="240" fetchpriority="high"></a>
     <div class="top-main">
       <div class="top-line">
         <a class="wordmark" href="index.html">ERIN SOUNDLAB</a>
         <span class="tagline">Audio plugins for creative musicians</span>
         <div class="top-tools">
-          <div class="lang" role="group" aria-label="Lingua / Language">
-            <button type="button" data-set-lang="it" aria-pressed="true">IT</button>
-            <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
-            <button type="button" data-set-lang="de" aria-pressed="false">DE</button>
-            <button type="button" data-set-lang="ja" aria-pressed="false" title="日本語">JA</button>
-          </div>
-          <a class="cart" href="shop.html" aria-label="Shop"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M3 7h7l5 25h24l4-17H13"/><circle cx="18" cy="40" r="3"/><circle cx="36" cy="40" r="3"/></svg></a>
+          <nav class="lang" aria-label="Lingua / Language"><a href="shop.html" hreflang="it" lang="it" aria-current=true>IT</a><a href="en/shop.html" hreflang="en" lang="en">EN</a><a href="de/shop.html" hreflang="de" lang="de">DE</a><a href="ja/shop.html" hreflang="ja" lang="ja" title=日本語>JA</a></nav>
+          <a class="cart" href="download.html" aria-label="Download" title="Download"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6v24M14 20l10 10 10-10M8 34v8h32v-8"/></svg></a>
           <button class="burger" type="button" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button>
         </div>
       </div>
-      <nav class="links"><a href="index.html"><span data-it lang="it">Home</span><span data-en lang="en">Home</span><span data-de lang="de">Home</span><span data-ja lang="ja">ホーム</span></a><a href="plugin.html"><span data-it lang="it">Plugin</span><span data-en lang="en">Plugins</span><span data-de lang="de">Plugins</span><span data-ja lang="ja">プラグイン</span></a><a href="freeware.html"><span data-it lang="it">Freeware</span><span data-en lang="en">Freeware</span><span data-de lang="de">Freeware</span><span data-ja lang="ja">フリーウェア</span></a><a href="download.html"><span data-it lang="it">Download</span><span data-en lang="en">Download</span><span data-de lang="de">Download</span><span data-ja lang="ja">Download</span></a><a href="tutorial.html"><span data-it lang="it">Tutorial</span><span data-en lang="en">Tutorials</span><span data-de lang="de">Tutorials</span><span data-ja lang="ja">チュートリアル</span></a><a href="shop.html" aria-current=page><span data-it lang="it">Shop</span><span data-en lang="en">Shop</span><span data-de lang="de">Shop</span><span data-ja lang="ja">ショップ</span></a><a href="about.html"><span data-it lang="it">Chi siamo</span><span data-en lang="en">About</span><span data-de lang="de">Über uns</span><span data-ja lang="ja">私たちについて</span></a></nav>
+      <nav class="links"><a href="index.html"><span>Home</span></a><a href="plugin.html"><span>Plugin</span></a><a href="freeware.html"><span>Freeware</span></a><a href="download.html"><span>Download</span></a><a href="tutorial.html"><span>Tutorial</span></a><a href="shop.html" aria-current=page><span>Shop</span></a><a href="about.html"><span>Chi siamo</span></a></nav>
     </div>
   </div>
 </header>
 <main>
 <section class="page-head">
   <div class="wrap">
-    <h1><span data-it lang="it">Shop</span><span data-en lang="en">Shop</span><span data-de lang="de">Shop</span><span data-ja lang="ja">ショップ</span></h1>
-    <p class="lead" data-it lang="it">Paghi con carta o PayPal e ricevi subito via email il link per scaricare e la tua chiave di licenza. Finché il negozio non apre, il pulsante Acquista ti avvisa al lancio.</p><p class="lead" data-en lang="en">Pay by card or PayPal and get the download link and your licence key by email straight away. Until the shop opens, the Buy button notifies you at launch.</p><p class="lead" data-de lang="de">Bezahle per Karte oder PayPal und erhalte Download-Link und Lizenzschlüssel sofort per E-Mail. Bis der Shop öffnet, benachrichtigt dich der Kaufen-Button zum Launch.</p><p class="lead" data-ja lang="ja">カードまたは PayPal でお支払いいただくと、ダウンロードリンクとライセンスキーがすぐにメールで届きます。ショップ開店までは、購入ボタンから発売のお知らせを受け取れます。</p>
+    <h1><span>Shop</span></h1>
+    <p class="lead">Paghi con carta o PayPal e ricevi subito via email il link per scaricare e la tua chiave di licenza. Finché il negozio non apre, il pulsante Acquista ti avvisa al lancio.</p>
   </div>
 </section>
 <section class="tight">
   <div class="wrap">
     <div class="pgrid two"><article class="pcard" id="pf2">
-  <a class="pimg" href="pf2.html"><img src="img/pf2-dirty.jpg" alt="PF2 Parametric Fuzz" loading="lazy" width="1437" height="1096"></a>
+  <a class="pimg" href="pf2.html"><img src="img/pf2-dirty.webp" srcset="img/pf2-dirty-800.webp 800w, img/pf2-dirty.webp 1600w" sizes="(max-width: 760px) 100vw, 50vw" alt="PF2 Parametric Fuzz" loading="lazy" width="1437" height="1096"></a>
   <div class="body">
-    <div class="ptitle"><h3>PF2 Parametric Fuzz</h3><span class="price"><b data-it lang="it">Prezzo in arrivo</b><b data-en lang="en">Price coming soon</b><b data-de lang="de">Preis folgt</b><b data-ja lang="ja">価格は近日発表</b></span></div>
-    <p data-it lang="it">Fuzz parametrico a valvola: modo Clean per scolpire il tono, Dirty per farlo urlare.</p><p data-en lang="en">Valve parametric fuzz: Clean mode to sculpt your tone, Dirty to make it scream.</p><p data-de lang="de">Parametrischer Röhren-Fuzz: Clean formt deinen Ton, Dirty lässt ihn schreien.</p><p data-ja lang="ja">真空管パラメトリック・ファズ。Clean で音を削り出し、Dirty で叫ばせる。</p>
-    <div class="pbtns"><a class="btn teal sm" href="mailto:erinhrstudio@proton.me?subject=Avvisami%20al%20lancio%20-%20PF2%20Parametric%20Fuzz"><svg class="ic sm" viewBox="0 0 48 48" aria-hidden="true"><path d="M3 7h7l5 25h24l4-17H13"/><circle cx="18" cy="40" r="3"/><circle cx="36" cy="40" r="3"/></svg><span data-it lang="it">Acquista ora</span><span data-en lang="en">Buy now</span><span data-de lang="de">Jetzt kaufen</span><span data-ja lang="ja">今すぐ購入</span></a><a class="btn ghost sm" href="pf2.html">Info</a></div>
+    <div class="ptitle"><h3>PF2 Parametric Fuzz</h3><span class="price"><b>Prezzo in arrivo</b></span></div>
+    <p>Fuzz parametrico a valvola: modo Clean per scolpire il tono, Dirty per farlo urlare.</p>
+    <div class="pbtns"><a class="btn teal sm" href="mailto:erinhrstudio@proton.me?subject=Avvisami%20al%20lancio%20-%20PF2%20Parametric%20Fuzz"><svg class="ic sm" viewBox="0 0 48 48" aria-hidden="true"><path d="M3 7h7l5 25h24l4-17H13"/><circle cx="18" cy="40" r="3"/><circle cx="36" cy="40" r="3"/></svg><span>Acquista ora</span></a><a class="btn ghost sm" href="pf2.html">Info</a></div>
   </div>
 </article><article class="pcard" id="verb">
-  <a class="pimg" href="verb.html"><img src="img/verb.jpg" alt="ERIN Verb" loading="lazy" width="1536" height="1024"></a>
+  <a class="pimg" href="verb.html"><img src="img/verb.webp" srcset="img/verb-800.webp 800w, img/verb.webp 1600w" sizes="(max-width: 760px) 100vw, 50vw" alt="ERIN Verb" loading="lazy" width="1536" height="1024"></a>
   <div class="body">
-    <div class="ptitle"><h3>ERIN Verb</h3><span class="price"><b data-it lang="it">Prezzo in arrivo</b><b data-en lang="en">Price coming soon</b><b data-de lang="de">Preis folgt</b><b data-ja lang="ja">価格は近日発表</b></span></div>
-    <p data-it lang="it">Riverbero a convoluzione e ibrido: 16 stanze progettate con l'acustica fisica.</p><p data-en lang="en">Convolution and hybrid reverb: 16 rooms designed with physical acoustics.</p><p data-de lang="de">Faltungs- und Hybridhall: 16 Räume, entworfen mit physikalischer Akustik.</p><p data-ja lang="ja">コンボリューション&ハイブリッド・リバーブ。物理音響学で設計した 16 の空間。</p>
-    <div class="pbtns"><a class="btn teal sm" href="mailto:erinhrstudio@proton.me?subject=Avvisami%20al%20lancio%20-%20ERIN%20Verb"><svg class="ic sm" viewBox="0 0 48 48" aria-hidden="true"><path d="M3 7h7l5 25h24l4-17H13"/><circle cx="18" cy="40" r="3"/><circle cx="36" cy="40" r="3"/></svg><span data-it lang="it">Acquista ora</span><span data-en lang="en">Buy now</span><span data-de lang="de">Jetzt kaufen</span><span data-ja lang="ja">今すぐ購入</span></a><a class="btn ghost sm" href="verb.html">Info</a></div>
+    <div class="ptitle"><h3>ERIN Verb</h3><span class="price"><b>Prezzo in arrivo</b></span></div>
+    <p>Riverbero a convoluzione e ibrido: 16 stanze progettate con l'acustica fisica.</p>
+    <div class="pbtns"><a class="btn teal sm" href="mailto:erinhrstudio@proton.me?subject=Avvisami%20al%20lancio%20-%20ERIN%20Verb"><svg class="ic sm" viewBox="0 0 48 48" aria-hidden="true"><path d="M3 7h7l5 25h24l4-17H13"/><circle cx="18" cy="40" r="3"/><circle cx="36" cy="40" r="3"/></svg><span>Acquista ora</span></a><a class="btn ghost sm" href="verb.html">Info</a></div>
   </div>
 </article></div>
     <div class="shop-notes">
-      <div><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6v24M14 20l10 10 10-10M8 34v8h32v-8"/></svg><b><span data-it lang="it">Download immediato</span><span data-en lang="en">Instant download</span><span data-de lang="de">Sofortiger Download</span><span data-ja lang="ja">すぐにダウンロード</span></b></div>
-      <div><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M16 14 6 24l10 10"/><path d="M6 24h24a12 12 0 0 1 0 24"/></svg><b><span data-it lang="it">Aggiornamenti gratuiti</span><span data-en lang="en">Free updates</span><span data-de lang="de">Kostenlose Updates</span><span data-ja lang="ja">無料アップデート</span></b></div>
-      <div><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="m8 25 10 10 22-22"/></svg><b><span data-it lang="it">Pagamento sicuro</span><span data-en lang="en">Secure payment</span><span data-de lang="de">Sichere Zahlung</span><span data-ja lang="ja">安全なお支払い</span></b></div>
+      <div><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6v24M14 20l10 10 10-10M8 34v8h32v-8"/></svg><b><span>Download immediato</span></b></div>
+      <div><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M16 14 6 24l10 10"/><path d="M6 24h24a12 12 0 0 1 0 24"/></svg><b><span>Aggiornamenti gratuiti</span></b></div>
+      <div><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="m8 25 10 10 22-22"/></svg><b><span>Pagamento sicuro</span></b></div>
     </div>
   </div>
 </section>
@@ -82,23 +83,23 @@
 <section class="newsletter">
   <div class="wrap">
     <div>
-      <h2><span data-it lang="it">Resta aggiornato</span><span data-en lang="en">Stay updated</span><span data-de lang="de">Bleib auf dem Laufenden</span><span data-ja lang="ja">最新情報を受け取る</span></h2>
-      <p data-it lang="it">Nuovi plugin, versioni, tutorial e offerte esclusive.</p><p data-en lang="en">New plugins, releases, tutorials and exclusive offers.</p><p data-de lang="de">Neue Plugins, Updates, Tutorials und exklusive Angebote.</p><p data-ja lang="ja">新しいプラグイン、アップデート、チュートリアル、限定オファー。</p>
+      <h2><span>Resta aggiornato</span></h2>
+      <p>Nuovi plugin, versioni, tutorial e offerte esclusive.</p>
     </div>
     <form class="nl" data-mail="erinhrstudio@proton.me">
       <svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="10" width="38" height="28" rx="4"/><path d="m6 12 18 14 18-14"/></svg><input type="email" required placeholder="Email" aria-label="Email">
-      <button type="submit"><span data-it lang="it">Iscriviti</span><span data-en lang="en">Subscribe</span><span data-de lang="de">Abonnieren</span><span data-ja lang="ja">登録</span></button>
+      <button type="submit"><span>Iscriviti</span></button>
     </form>
     <div class="soc"><a href="https://www.youtube.com/@erinhrstudio" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="10" width="40" height="28" rx="8"/><path d="m20 18 10 6-10 6z"/></svg><span>YouTube</span></a><a href="https://www.instagram.com/erin.soundlab/" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="8" width="32" height="32" rx="9"/><circle cx="24" cy="24" r="7"/><circle cx="34" cy="14" r="1.5"/></svg><span>Instagram</span></a><a href="https://www.tiktok.com/@erinhrstudio" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M27 6v24a8 8 0 1 1-6-7.7M27 6c2 6 7 9 13 9"/></svg><span>TikTok</span></a></div>
   </div>
 </section>
 <footer>
   <div class="wrap">
-    <a class="foot-brand" href="index.html"><img src="img/logo-erin-v2.png" alt="" width="64" height="64"><span><b>ERIN SOUNDLAB</b><small>Audio plugins for creative musicians</small></span></a>
-    <nav><a href="support.html"><span data-it lang="it">Supporto</span><span data-en lang="en">Support</span><span data-de lang="de">Support</span><span data-ja lang="ja">サポート</span></a><a href="support.html#faq"><span data-it lang="it">FAQ</span><span data-en lang="en">FAQ</span><span data-de lang="de">FAQ</span><span data-ja lang="ja">よくある質問</span></a><a href="licenze.html"><span data-it lang="it">Licenze</span><span data-en lang="en">Licences</span><span data-de lang="de">Lizenzen</span><span data-ja lang="ja">ライセンス</span></a><a href="support.html#aggiornamenti"><span data-it lang="it">Aggiornamenti</span><span data-en lang="en">Updates</span><span data-de lang="de">Updates</span><span data-ja lang="ja">アップデート</span></a><a href="privacy.html"><span data-it lang="it">Privacy</span><span data-en lang="en">Privacy</span><span data-de lang="de">Datenschutz</span><span data-ja lang="ja">プライバシー</span></a></nav>
+    <a class="foot-brand" href="index.html"><img src="img/logo-erin-v2-160.webp" alt="" width="64" height="64" loading="lazy"><span><b>ERIN SOUNDLAB</b><small>Audio plugins for creative musicians</small></span></a>
+    <nav><a href="support.html"><span>Supporto</span></a><a href="support.html#faq"><span>FAQ</span></a><a href="licenze.html"><span>Licenze</span></a><a href="support.html#aggiornamenti"><span>Aggiornamenti</span></a><a href="privacy.html"><span>Privacy</span></a></nav>
     <div class="soc small"><a href="https://www.youtube.com/@erinhrstudio" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="10" width="40" height="28" rx="8"/><path d="m20 18 10 6-10 6z"/></svg><span>YouTube</span></a><a href="https://www.instagram.com/erin.soundlab/" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="8" width="32" height="32" rx="9"/><circle cx="24" cy="24" r="7"/><circle cx="34" cy="14" r="1.5"/></svg><span>Instagram</span></a><a href="https://www.tiktok.com/@erinhrstudio" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M27 6v24a8 8 0 1 1-6-7.7M27 6c2 6 7 9 13 9"/></svg><span>TikTok</span></a></div>
   </div>
-  <div class="wrap legal">© <span class="yr">2026</span> ERIN Audio · <a href="mailto:erinhrstudio@proton.me">erinhrstudio@proton.me</a> · <span data-it lang="it">Fatto in Italia</span><span data-en lang="en">Made in Italy</span><span data-de lang="de">Made in Italy</span><span data-ja lang="ja">Made in Italy</span></div>
+  <div class="wrap legal">© <span class="yr">2026</span> ERIN Audio · <a href="mailto:erinhrstudio@proton.me">erinhrstudio@proton.me</a> · <span>Fatto in Italia</span></div>
 </footer>
 </body>
 </html>

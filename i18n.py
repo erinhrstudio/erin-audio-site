@@ -611,3 +611,26 @@ JA.update({
     "After downloading, open the installer and follow the steps, then reopen your DAW and look for the manufacturer \"ERIN Audio\". Trouble? See <a href=\"support.html\">Support</a>.":
         "ダウンロード後、インストーラーを開いて手順に従い、DAW を再起動してメーカー「ERIN Audio」を探してください。お困りの場合は<a href=\"support.html\">サポート</a>をご覧ください。",
 })
+
+
+# ------------------------------------------------------------------ pagina licenze (02/12/2026): testi legali in EN per DE/JA
+DE.update({
+    "Licences": "Lizenzen", "Freeware licence": "Freeware-Lizenz", "Paid plugins": "Kostenpflichtige Plugins",
+    "Third-party components": "Komponenten von Drittanbietern",
+    "The terms of use of the plugins and the third-party components they use.": "Die Nutzungsbedingungen der Plugins und die Komponenten von Drittanbietern, die sie verwenden.",
+    "1. Grant": "1. Gewährung", "2. Your music is yours": "2. Deine Musik gehört dir", "3. What you can't do": "3. Was nicht erlaubt ist",
+    "4. Ownership": "4. Eigentum", "5. No warranty": "5. Keine Gewährleistung", "6. Governing law": "6. Anwendbares Recht",
+    "Last updated: 2 December 2026": "Zuletzt aktualisiert: 2. Dezember 2026",
+    "Free forever, no sign-up. <a href=\"licenze.html#freeware\">Licence</a>": "Für immer gratis, ohne Registrierung. <a href=\"licenze.html#freeware\">Lizenz</a>",
+    "The freeware is free forever: the terms are on the <a href=\"licenze.html\">Licences</a> page.": "Die Freeware ist für immer gratis: Die Bedingungen stehen auf der Seite <a href=\"licenze.html\">Lizenzen</a>.",
+})
+JA.update({
+    "Licences": "ライセンス", "Freeware licence": "フリーウェア・ライセンス", "Paid plugins": "有料プラグイン",
+    "Third-party components": "サードパーティ・コンポーネント",
+    "The terms of use of the plugins and the third-party components they use.": "プラグインの利用条件と、使用しているサードパーティ・コンポーネント。",
+    "1. Grant": "1. 許諾", "2. Your music is yours": "2. あなたの音楽はあなたのもの", "3. What you can't do": "3. 禁止事項",
+    "4. Ownership": "4. 権利の帰属", "5. No warranty": "5. 無保証", "6. Governing law": "6. 準拠法",
+    "Last updated: 2 December 2026": "最終更新:2026 年 12 月 2 日",
+    "Free forever, no sign-up. <a href=\"licenze.html#freeware\">Licence</a>": "ずっと無料、登録不要。<a href=\"licenze.html#freeware\">ライセンス</a>",
+    "The freeware is free forever: the terms are on the <a href=\"licenze.html\">Licences</a> page.": "フリーウェアはずっと無料です。条件は<a href=\"licenze.html\">ライセンス</a>ページをご覧ください。",
+})

@@ -278,7 +278,7 @@ def page(name, title_it, title_en, body, desc):
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="{BASE}img/og.jpg">
-<link rel="icon" href="img/erin-soundlab.png">
+<link rel="icon" href="img/logo-erin-v2.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
@@ -288,7 +288,7 @@ def page(name, title_it, title_en, body, desc):
 <body>
 <header class="top">
   <div class="wrap">
-    <a class="logo" href="index.html" aria-label="ERIN Soundlab"><img src="img/erin-soundlab.png" alt="ERIN Soundlab" width="240" height="240"></a>
+    <a class="logo" href="index.html" aria-label="ERIN Soundlab"><img src="img/logo-erin-v2.png" alt="ERIN Soundlab" width="240" height="240"></a>
     <div class="top-main">
       <div class="top-line">
         <a class="wordmark" href="index.html">ERIN SOUNDLAB</a>
@@ -314,7 +314,7 @@ def page(name, title_it, title_en, body, desc):
 {NEWSLETTER}
 <footer>
   <div class="wrap">
-    <a class="foot-brand" href="index.html"><img src="img/erin-soundlab.png" alt="" width="64" height="64"><span><b>ERIN SOUNDLAB</b><small>Audio plugins for creative musicians</small></span></a>
+    <a class="foot-brand" href="index.html"><img src="img/logo-erin-v2.png" alt="" width="64" height="64"><span><b>ERIN SOUNDLAB</b><small>Audio plugins for creative musicians</small></span></a>
     <nav>{flinks}</nav>
     {social_links("soc small")}
   </div>

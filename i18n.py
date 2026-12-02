@@ -582,3 +582,32 @@ JA.update({
     "Rescan the plugins from your DAW. On Mac, in Logic, if the AU doesn't show up, restart the Mac. On Windows, make sure your DAW scans the C:\\Program Files\\Common Files\\VST3 folder. If that doesn't help, write to us with your DAW and operating system version.":
         "DAW でプラグインを再スキャンしてください。Mac の Logic で AU が表示されない場合は Mac を再起動してください。Windows では、DAW が C:\\Program Files\\Common Files\\VST3 フォルダをスキャンしているか確認してください。それでも解決しない場合は、DAW と OS のバージョンを添えてご連絡ください。",
 })
+
+
+# ------------------------------------------------------------------ pagina download (02/12/2026)
+DE.update({
+    "Demos and freeware": "Demos und Freeware",
+    "Free forever, no sign-up.": "Für immer gratis, ohne Registrierung.",
+    "Demo for macOS": "Demo für macOS", "Demo for Windows": "Demo für Windows",
+    "coming soon": "folgt bald",
+    "Free · full version": "Gratis · Vollversion",
+    "Full demo, with a short periodic silence": "Volle Demo, mit kurzer periodischer Stille",
+    "macOS: VST3, AU, Standalone · Windows: coming soon": "macOS: VST3, AU, Standalone · Windows: folgt bald",
+    "Every download in one place: plugin demos and the full freeware, for macOS and Windows.":
+        "Alle Downloads an einem Ort: Plugin-Demos und die vollständige Freeware, für macOS und Windows.",
+    "After downloading, open the installer and follow the steps, then reopen your DAW and look for the manufacturer \"ERIN Audio\". Trouble? See <a href=\"support.html\">Support</a>.":
+        "Öffne nach dem Download den Installer und folge den Schritten, dann starte deine DAW neu und suche den Hersteller \"ERIN Audio\". Probleme? Siehe <a href=\"support.html\">Support</a>.",
+})
+JA.update({
+    "Demos and freeware": "デモとフリーウェア",
+    "Free forever, no sign-up.": "ずっと無料、登録不要。",
+    "Demo for macOS": "macOS 版デモ", "Demo for Windows": "Windows 版デモ",
+    "coming soon": "近日公開",
+    "Free · full version": "無料 · 製品版",
+    "Full demo, with a short periodic silence": "全機能デモ(定期的に短い無音が入ります)",
+    "macOS: VST3, AU, Standalone · Windows: coming soon": "macOS:VST3、AU、スタンドアロン · Windows:近日公開",
+    "Every download in one place: plugin demos and the full freeware, for macOS and Windows.":
+        "すべてのダウンロードをここに。プラグインのデモとフリーウェアの製品版を、macOS と Windows 向けに。",
+    "After downloading, open the installer and follow the steps, then reopen your DAW and look for the manufacturer \"ERIN Audio\". Trouble? See <a href=\"support.html\">Support</a>.":
+        "ダウンロード後、インストーラーを開いて手順に従い、DAW を再起動してメーカー「ERIN Audio」を探してください。お困りの場合は<a href=\"support.html\">サポート</a>をご覧ください。",
+})

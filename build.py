@@ -16,7 +16,15 @@ HANDLE = {"youtube": "@erinhrstudio", "instagram": "@erin.soundlab", "tiktok": "
 SHOP_LINK = {"pf2": "", "verb": ""}      # link di acquisto del negozio esterno
 DEMO_LINK = {"pf2": "", "verb": ""}      # link di download delle demo
 PRICE = {"pf2": "", "verb": ""}          # es. "€ 49" — vuoto = "prezzo in arrivo"
-FREE_LINK = {"tuna": "", "crackle": ""}  # link di download dei freeware — vuoto = "scrivici per riceverlo"
+FREE_LINK = {"tuna": "", "crackle": ""}  # (facoltativo) link diretto; vuoto = pulsante verso download.html#<plugin>
+# File da scaricare per la pagina download.html: per i plugin a pagamento sono le demo,
+# per i freeware la versione completa. Vuoto = "in arrivo".
+DL = {
+    "pf2":     {"mac": "", "win": "", "ver": ""},
+    "verb":    {"mac": "", "win": "", "ver": ""},
+    "crackle": {"mac": "", "win": "", "ver": "0.1.0"},
+    "tuna":    {"mac": "", "win": "", "ver": "0.2.0"},
+}
 
 
 from i18n import DE, JA   # traduzioni tedesco e giapponese, chiave = testo inglese
@@ -35,7 +43,7 @@ NAV = [
     ("index.html", "Home", "Home"),
     ("plugin.html", "Plugin", "Plugins"),
     ("freeware.html", "Freeware", "Freeware"),
-    ("demo.html", "Demo", "Demos"),
+    ("download.html", "Download", "Download"),
     ("tutorial.html", "Tutorial", "Tutorials"),
     ("shop.html", "Shop", "Shop"),
     ("about.html", "Chi siamo", "About"),
@@ -215,14 +223,14 @@ def price(k):
 def free_dl(k, label_html, cls):
     """Download di un freeware; finché il link non c'è, una email per riceverlo."""
     p = PLUGINS[k]
-    return ext(FREE_LINK[k], label_html, cls, "mailto:" + EMAIL + "?subject=Download%20" + p['full'].replace(' ', '%20'))
+    return ext(FREE_LINK[k], label_html, cls, "download.html#" + k)
 
 
 def side_btn(k, cls):
     """Secondo pulsante: demo per i plugin a pagamento, download per i gratuiti."""
     if PLUGINS[k].get("free"):
         return free_dl(k, t("Scarica gratis", "Free download") + " " + ic("download", "ic sm"), cls)
-    return ext(DEMO_LINK[k], t("Demo gratuita", "Free demo") + " " + ic("download", "ic sm"), cls, "demo.html")
+    return ext(DEMO_LINK[k], t("Demo gratuita", "Free demo") + " " + ic("download", "ic sm"), cls, "download.html#" + k)
 
 
 # ------------------------------------------------------------------ cornice
@@ -361,7 +369,7 @@ CATS = f"""<div class="cats">
 
 TILES = f"""<div class="tiles">
   <a href="freeware.html">{ic("download")}<span><b>{t("Download gratuiti", "Free downloads")}</b>{t("Plugin gratuiti e utility", "Free plugins and utilities")}</span></a>
-  <a href="demo.html">{ic("flask")}<span><b>Demo</b>{t("Prova i plugin completi", "Try the full plugins")}</span></a>
+  <a href="download.html">{ic("flask")}<span><b>Download</b>{t("Demo e freeware", "Demos and freeware")}</span></a>
   <a href="shop.html">{ic("cart")}<span><b>Shop</b>{t("Licenze e versioni complete", "Licences and full versions")}</span></a>
   <svg class="tile-wave" viewBox="0 0 300 60" aria-hidden="true"><path d="M0 30h40l6-6 6 12 6-20 6 28 6-34 6 40 6-44 6 46 6-40 6 30 6-22 6 16 6-10 6 6h120"/></svg>
 </div>"""
@@ -383,7 +391,7 @@ def card_btns(k, p):
         return (free_dl(k, ic("download", "ic sm") + t("Scarica gratis", "Free download"), "btn teal sm")
                 + f'<a class="btn ghost sm" href="{p["page"]}">Info</a>')
     return (ext(SHOP_LINK[k], ic("cart", "ic sm") + t("Acquista", "Buy"), "btn teal sm", "shop.html#" + k)
-            + ext(DEMO_LINK[k], ic("download", "ic sm") + "Demo", "btn ghost sm", "demo.html")
+            + ext(DEMO_LINK[k], ic("download", "ic sm") + "Demo", "btn ghost sm", "download.html#" + k)
             + f'<a class="btn ghost sm" href="tutorial.html">{ic("play", "ic sm")}Video</a>')
 
 
@@ -452,13 +460,11 @@ HOME = f"""<section class="hero">
 # ------------------------------------------------------------------ pagina prodotto
 def buy_box(k, p):
     if p.get("free"):
-        note = (t("Gratis per sempre, nessuna registrazione.", "Free forever, no sign-up.", "p", "small") if FREE_LINK[k] else
-                t("Gratis per sempre, nessuna registrazione. Finché il download diretto non è attivo, scrivici e te lo mandiamo.",
-                  "Free forever, no sign-up. Until the direct download is live, write to us and we'll send it to you.", "p", "small"))
+        note = t("Gratis per sempre, nessuna registrazione.", "Free forever, no sign-up.", "p", "small")
         return free_dl(k, ic("download", "ic sm") + t("Scarica gratis", "Free download"), "btn teal wide") + note
     return (ext(SHOP_LINK[k], ic("cart", "ic sm") + t("Acquista ora", "Buy now"), "btn teal wide", "shop.html#" + k)
             + f'<div class="or">{t("oppure", "or")}</div>'
-            + ext(DEMO_LINK[k], ic("download", "ic sm") + t("Scarica la demo gratuita", "Download the free demo"), "btn ghost wide", "demo.html")
+            + ext(DEMO_LINK[k], ic("download", "ic sm") + t("Scarica la demo gratuita", "Download the free demo"), "btn ghost wide", "download.html#" + k)
             + t("Demo completa, con un breve silenzio periodico.", "Full demo, with a short periodic silence.", "p", "small"))
 
 
@@ -561,6 +567,46 @@ DEMO = page_head("Demo", "Demos", "Prova i plugin completi prima di comprarli: t
     {"".join(f'<div class="row-item"><img src="{p["shot"]}" alt="" loading="lazy" width="{p["w"]}" height="{p["h"]}"><div><h3>{p["full"]}</h3>{t(*p["short"], "p")}</div>' + (f'<a class="btn teal sm" href="{DEMO_LINK[k]}">{ic("download", "ic sm")}Demo</a>' if DEMO_LINK[k] else f'<span class="soon-pill">{t("In arrivo", "Coming soon")}</span>') + '</div>' for k, p in PLUGINS.items() if not p.get("free"))}
   </div>
 </section>"""
+
+# ------------------------------------------------------------------ download
+def dl_btn(k, os_key):
+    p, url = PLUGINS[k], DL[k][os_key]
+    name = "macOS" if os_key == "mac" else "Windows"
+    icon = ic("apple" if os_key == "mac" else "monitor", "ic sm")
+    label = name if p.get("free") else t(f"Demo per {name}", f"Demo for {name}")
+    if url:
+        return f'<a class="btn teal sm" href="{url}">{icon}{label}</a>'
+    return f'<span class="btn ghost sm off">{icon}{label} · {t("in arrivo", "coming soon")}</span>'
+
+
+def dl_item(k):
+    p = PLUGINS[k]
+    ver = DL[k]["ver"]
+    kind = t("Gratis · versione completa", "Free · full version") if p.get("free") else t("Demo completa, con un breve silenzio periodico", "Full demo, with a short periodic silence")
+    req = t(*p["req"]) if p.get("req") else t("macOS: VST3, AU, Standalone · Windows: in arrivo", "macOS: VST3, AU, Standalone · Windows: coming soon")
+    return f"""<article class="dl-item" id="{k}">
+  <a href="{p['page']}"><img src="{p['shot']}" alt="{p['full']}" loading="lazy" width="{p['w']}" height="{p['h']}"></a>
+  <div>
+    <h3>{p['full']}{f' <small>v{ver}</small>' if ver else ''}</h3>
+    <p class="dl-kind">{kind}</p>
+    <div class="dl-btns">{dl_btn(k, "mac")}{dl_btn(k, "win")}</div>
+    <p class="dl-req">{req}</p>
+  </div>
+</article>"""
+
+
+DOWNLOAD = page_head("Download", "Download", "Tutti i download in un posto: le demo dei plugin e i freeware completi, per macOS e Windows.",
+                     "Every download in one place: plugin demos and the full freeware, for macOS and Windows.") + f"""
+<section class="tight">
+  <div class="wrap narrow">
+    <nav class="dl-jump">{"".join(f'<a href="#{k}">{PLUGINS[k]["full"]}</a>' for k in ORDER)}</nav>
+    {"".join(dl_item(k) for k in ORDER)}
+    {t("Dopo il download apri l'installer e segui i passaggi, poi riapri la DAW e cerca il produttore \"ERIN Audio\". Problemi? Guarda il <a href=\"support.html\">Supporto</a>.",
+       "After downloading, open the installer and follow the steps, then reopen your DAW and look for the manufacturer \"ERIN Audio\". Trouble? See <a href=\"support.html\">Support</a>.", "p", "muted")}
+  </div>
+</section>"""
+
+DEMO_REDIRECT = '<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=download.html"><link rel="canonical" href="download.html"><title>Download</title><a href="download.html">Download</a>'
 
 # ------------------------------------------------------------------ tutorial
 TUTS = [
@@ -678,7 +724,7 @@ PAGES = [
     ("crackle.html", "ERIN Vinyl Crackle", "ERIN Vinyl Crackle", product_page("crackle"), "ERIN Vinyl Crackle: rumore di vinile, gommalacca, nastro e radio AM, gratis per macOS e Windows."),
     ("tuna.html", "ERIN TUNA", "ERIN TUNA", product_page("tuna"), "ERIN TUNA: accordatore cromatico di precisione per chitarra, basso e ukulele, gratis per macOS e Windows."),
     ("freeware.html", "Freeware", "Freeware", FREEWARE, "Plugin gratuiti di ERIN Soundlab: ERIN TUNA ed ERIN Vinyl Crackle."),
-    ("demo.html", "Demo", "Demos", DEMO, "Demo gratuite dei plugin ERIN Audio."),
+    ("download.html", "Download", "Download", DOWNLOAD, "Download delle demo e dei freeware ERIN Audio per macOS e Windows."),
     ("tutorial.html", "Tutorial", "Tutorials", TUTORIAL, "Video e guide per i plugin ERIN Audio."),
     ("shop.html", "Shop", "Shop", SHOP, "Acquista le licenze dei plugin ERIN Audio."),
     ("about.html", "Chi siamo", "About", ABOUT, "ERIN Soundlab, il laboratorio dietro ai plugin ERIN Audio."),
@@ -695,4 +741,5 @@ if __name__ == "__main__":
     (OUT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n', encoding="utf-8")
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {BASE}sitemap.xml\n", encoding="utf-8")
     (OUT / "404.html").write_text(page("404.html", "Pagina non trovata", "Page not found", page_head("Pagina non trovata", "Page not found", "Questa pagina non esiste. Torna alla home o guarda i plugin.", "This page doesn't exist. Go back home or browse the plugins.") + f'<section class="tight"><div class="wrap"><div class="btns"><a class="btn cream" href="{BASE}">Home</a><a class="btn ghost" href="{BASE}plugin.html">Plugin</a></div></div></section>', "Pagina non trovata"), encoding="utf-8")
-    print("scritti sitemap.xml, robots.txt, 404.html")
+    (OUT / "demo.html").write_text(DEMO_REDIRECT, encoding="utf-8")
+    print("scritti sitemap.xml, robots.txt, 404.html, demo.html (rimanda a download.html)")

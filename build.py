@@ -18,15 +18,17 @@ BASE = "https://erinhrstudio.github.io/erin-audio-site/"   # indirizzo pubblico 
 # Link esterni: lascia "" finché non esistono (il sito mostra "in arrivo").
 SOCIAL = {"youtube": "https://www.youtube.com/@erinhrstudio", "instagram": "https://www.instagram.com/erin.soundlab/", "tiktok": "https://www.tiktok.com/@erinhrstudio"}
 HANDLE = {"youtube": "@erinhrstudio", "instagram": "@erin.soundlab", "tiktok": "@erinhrstudio"}
-SHOP_LINK = {"pf2": "", "verb": ""}      # link di acquisto del negozio esterno
-DEMO_LINK = {"pf2": "", "verb": ""}      # link di download delle demo
-PRICE = {"pf2": "", "verb": ""}          # es. "€ 49" — vuoto = "prezzo in arrivo"
+SHOP_LINK = {"pf2": "", "verb": "", "impact": "", "neon": ""}      # link di acquisto del negozio esterno
+DEMO_LINK = {"pf2": "", "verb": "", "impact": "", "neon": ""}      # link di download delle demo
+PRICE = {"pf2": "", "verb": "", "impact": "", "neon": ""}          # es. "€ 49" — vuoto = "prezzo in arrivo"
 FREE_LINK = {"tuna": "", "crackle": ""}  # (facoltativo) link diretto; vuoto = pulsante verso download.html#<plugin>
 # File da scaricare per la pagina download.html: per i plugin a pagamento sono le demo,
 # per i freeware la versione completa. Vuoto = "in arrivo".
 DL = {
     "pf2":     {"mac": "", "win": "", "ver": ""},
     "verb":    {"mac": "", "win": "", "ver": ""},
+    "impact":  {"mac": "", "win": "", "ver": ""},
+    "neon":    {"mac": "", "win": "", "ver": ""},
     "crackle": {"mac": "", "win": "", "ver": "0.1.0"},
     "tuna":    {"mac": "", "win": "", "ver": "0.2.0"},
 }
@@ -65,7 +67,7 @@ NAV = [
     ("shop.html", "Shop", "Shop"),
     ("about.html", "Chi siamo", "About"),
 ]
-NAV_ACTIVE = {"pf2.html": "plugin.html", "verb.html": "plugin.html", "tuna.html": "freeware.html", "crackle.html": "freeware.html", "support.html": "about.html"}
+NAV_ACTIVE = {"pf2.html": "plugin.html", "verb.html": "plugin.html", "impact.html": "plugin.html", "neon.html": "plugin.html", "tuna.html": "freeware.html", "crackle.html": "freeware.html", "support.html": "about.html"}
 
 I = {  # icone SVG a tratto
     "wave": '<path d="M2 24h8l4-10 6 22 6-30 6 26 4-8h10"/>',
@@ -89,6 +91,7 @@ I = {  # icone SVG a tratto
     "search": '<circle cx="21" cy="21" r="13"/><path d="m31 31 11 11"/>',
     "arrow": '<path d="M6 24h34M28 12l12 12-12 12"/>',
     "lang": '<circle cx="24" cy="24" r="18"/><path d="M6 24h36M24 6c6 6 6 30 0 36M24 6c-6 6-6 30 0 36"/>',
+    "keys": '<rect x="4" y="10" width="40" height="28" rx="3"/><path d="M14 10v28M24 10v28M34 10v28"/><path d="M11 10v16h6V10M21 10v16h6V10M31 10v16h6V10"/>',
     "undo": '<path d="M16 14 6 24l10 10"/><path d="M6 24h24a12 12 0 0 1 0 24"/>',
 }
 
@@ -159,6 +162,66 @@ PLUGINS = {
         presets=[(n, n) for n in ["Recital Hall", "Concert Hall", "Cathedral", "Brick Hall", "Live Room", "Wood Studio", "Stone Chamber",
                                   "Velvet Booth", "Close Air", "Gold Plate", "Silver Plate", "Chrome Plate", "Punch Plate", "Coil Tank",
                                   "Snap Gate", "Backwash"]],
+    ),
+    "impact": dict(
+        page="impact.html", name="Impact", sub="Adaptive Clipper", full="ERIN Impact", short_name="Impact", cat="dynamics",
+        cat_l=("Dinamica · Clipper", "Dynamics · Clipper"), badge=("Nuovo", "New"),
+        shot="img/impact.jpg", shot2=None, w=1774, h=887,
+        short=("Clipper stereo a soglia adattiva: ogni transiente perde la stessa quantità di picco, forte o piano che sia.",
+               "Adaptive-threshold stereo clipper: every transient loses the same amount of peak, loud or soft."),
+        lead=("Più volume senza schiacciare il groove. Impact Lock segue ogni colpo e ne taglia il picco della quantità che scegli, Body Guard protegge i bassi e il soffitto True Peak tiene l'uscita sotto controllo.",
+              "More loudness without flattening the groove. Impact Lock follows every hit and trims its peak by the amount you choose, Body Guard protects the low end and the True Peak ceiling keeps the output in check."),
+        checks=[("Impact Lock: soglia adattiva per transiente", "Impact Lock: per-transient adaptive threshold"), ("Hard, Soft, Clean e Tube", "Hard, Soft, Clean and Tube"),
+                ("Oversampling fino a 16× e soffitto True Peak", "Up to 16× oversampling and True Peak ceiling"), ("VST3 / AU / Standalone", "VST3 / AU / Standalone")],
+        icons=[("bolt", "Impact Lock<br>adattivo", "Adaptive<br>Impact Lock"), ("wave", "Hard, Soft<br>Clean, Tube", "Hard, Soft<br>Clean, Tube"),
+               ("layers", "Oversampling<br>da 1× a 16×", "Oversampling<br>1× to 16×"), ("dial", "Soffitto<br>True Peak", "True Peak<br>ceiling"),
+               ("sliders", "Body Guard<br>e Auto Gain", "Body Guard<br>and Auto Gain"), ("apple", "macOS<br>VST3 · AU · Standalone", "macOS<br>VST3 · AU · Standalone")],
+        story=("Il picco giusto, colpo per colpo", "The right peak, hit by hit",
+               "Un clipper normale taglia tutto sopra la stessa soglia: i colpi forti perdono tanto, quelli piano niente. ERIN Impact riconosce ogni transiente e sposta la soglia insieme a lui, così ogni colpo perde più o meno gli stessi dB e la dinamica del groove resta viva. L'oversampling a fase lineare e l'antialiasing tengono pulite le alte frequenze, e Delta ti fa sentire esattamente cosa stai togliendo.",
+               "A normal clipper cuts everything above the same threshold: loud hits lose a lot, soft ones nothing. ERIN Impact recognises every transient and moves the threshold with it, so each hit loses about the same number of dB and the groove's dynamics stay alive. Linear-phase oversampling and antialiasing keep the highs clean, and Delta lets you hear exactly what you're taking away."),
+        feats=[("Impact Lock: soglia adattiva per ogni transiente", "Impact Lock: adaptive threshold for every transient"),
+               ("Modi Hard, Soft, Clean e Tube", "Hard, Soft, Clean and Tube modes"),
+               ("Oversampling a fase lineare 1×, 2×, 4×, 8×, 16× con antialiasing", "Linear-phase oversampling 1×, 2×, 4×, 8×, 16× with antialiasing"),
+               ("Soffitto Off, Sample o True Peak", "Ceiling Off, Sample or True Peak"),
+               ("Body Guard per i bassi, con frequenza da 40 a 300 Hz", "Body Guard for the low end, from 40 to 300 Hz"),
+               ("Auto Gain a volume percepito, Delta e Bypass", "Loudness-matched Auto Gain, Delta and Bypass"),
+               ("Mix, Softness e passa-alto", "Mix, Softness and high-pass filter"),
+               ("Meter del clipping in dB e true peak in uscita", "Clipping meter in dB and true peak output")],
+        details=[("img/impact-d-meter.jpg", "Meter del clipping", "Clipping meter"), ("img/impact-d-modi.jpg", "Hard, Soft, Clean, Tube", "Hard, Soft, Clean, Tube"),
+                 ("img/impact-d-character.jpg", "Mix, Softness, Body Guard", "Mix, Softness, Body Guard"), ("img/impact-d-ceiling.jpg", "Soffitto Sample o True Peak", "Sample or True Peak ceiling")],
+        presets_title=("Modi e soffitto", "Modes and ceiling"),
+        presets=[("Hard", "Hard"), ("Soft", "Soft"), ("Clean", "Clean"), ("Tube", "Tube"), ("Oversampling 1×–16×", "Oversampling 1×–16×"),
+                 ("Soffitto Off", "Ceiling Off"), ("Soffitto Sample", "Sample ceiling"), ("Soffitto True Peak", "True Peak ceiling")],
+    ),
+    "neon": dict(
+        page="neon.html", name="Neon", sub="Analog Poly Synth", full="ERIN Neon", short_name="Neon", cat="synth",
+        cat_l=("Strumenti · Synth", "Instruments · Synth"), badge=("Nuovo", "New"),
+        shot="img/neon.jpg", shot2=None, w=1774, h=887,
+        short=("Synth analogico polifonico dal suono anni '80: pad, arpeggi e sequenze synthwave, con un'anima rock.",
+               "Polyphonic analog synth with an '80s sound: synthwave pads, arpeggios and sequences, with a rock soul."),
+        lead=("Il primo strumento ERIN Audio. Oscillatori e filtro dal carattere analogico, arpeggiatore e sequencer a tempo con la DAW, chorus, eco a nastro e una sezione ROCK con overdrive, fuzz e ottava.",
+              "The first ERIN Audio instrument. Oscillators and a filter with analog character, an arpeggiator and sequencer synced to your DAW, chorus, tape echo and a ROCK section with overdrive, fuzz and octave."),
+        checks=[("Synth polifonico fino a 16 voci", "Polyphonic synth, up to 16 voices"), ("Arpeggiatore e sequencer a 16 passi", "Arpeggiator and 16-step sequencer"),
+                ("Sezione ROCK e GESTO registrabile", "ROCK section and recordable GESTO"), ("VST3 / AU / Standalone", "VST3 / AU / Standalone")],
+        icons=[("keys", "Fino a<br>16 voci", "Up to<br>16 voices"), ("wave", "Classico o<br>a due oscillatori", "Classic or<br>dual-oscillator"),
+               ("sliders", "Arp e sequencer<br>a 16 passi", "Arp and<br>16-step sequencer"), ("bolt", "ROCK: OD<br>FUZZ, OCT", "ROCK: OD<br>FUZZ, OCT"),
+               ("layers", "52 preset<br>in 12 categorie", "52 presets<br>in 12 categories"), ("apple", "macOS<br>VST3 · AU · Standalone", "macOS<br>VST3 · AU · Standalone")],
+        story=("Notti al neon", "Neon nights",
+               "ERIN Neon nasce per i suoni delle colonne sonore anni '80: pad larghi che respirano, arpeggi che corrono a tempo, bassi in sequenza e lead d'ottava. Ogni voce ha la sua piccola deriva analogica, e il motore POLY classico somma saw, pulse e sub da un solo oscillatore come i polifonici d'epoca. Poi la sezione ROCK lo spinge altrove: overdrive, fuzz e ottava prima del chorus o dopo gli effetti, con i bassi puliti in parallelo. Il NEON SCOPE mostra la forma d'onda e il filtro sopra una città al neon.",
+               "ERIN Neon is made for the sounds of '80s soundtracks: wide breathing pads, arpeggios running in time, sequenced basses and octave leads. Every voice has its own touch of analog drift, and the classic POLY engine sums saw, pulse and sub from a single oscillator like the polysynths of the era. Then the ROCK section pushes it somewhere else: overdrive, fuzz and octave before the chorus or after the effects, with clean lows in parallel. The NEON SCOPE shows the waveform and the filter over a neon city."),
+        feats=[("2 oscillatori con hard sync, sub e rumore, o motore POLY classico", "2 oscillators with hard sync, sub and noise, or classic POLY engine"),
+               ("Filtro a 4 poli con risonanza e saturazione, passa-alto a 4 posizioni", "4-pole filter with resonance and saturation, 4-position high-pass"),
+               ("Arpeggiatore e sequencer a 16 passi a tempo, con swing", "Tempo-synced arpeggiator and 16-step sequencer, with swing"),
+               ("Ombra, Bordone, Muta e Lock per arpeggi che cambiano", "Shadow, Drone, Mutate and Lock for evolving arpeggios"),
+               ("ROCK: overdrive, fuzz e ottava, leva ±12 semitoni, accordo power", "ROCK: overdrive, fuzz and octave, ±12 semitone whammy, power chord"),
+               ("Chorus I / II, eco a nastro ping-pong, molla o sala, pompa a tempo", "Chorus I / II, ping-pong tape echo, spring or hall, tempo-synced pump"),
+               ("GESTO: una manopola che apre tutto, registrabile in loop di 2 battute", "GESTO: one knob that opens everything up, recordable as a 2-bar loop"),
+               ("VINTAGE, preset utente, A/B, interfaccia in italiano o inglese", "VINTAGE, user presets, A/B, interface in Italian or English")],
+        details=[("img/neon-d-scope.jpg", "NEON SCOPE", "NEON SCOPE"), ("img/neon-d-arp.jpg", "Arpeggiatore e sequencer", "Arpeggiator and sequencer"),
+                 ("img/neon-d-rock.jpg", "ROCK e SPACE", "ROCK and SPACE"), ("img/neon-d-gesto.jpg", "GESTO registrabile", "Recordable GESTO")],
+        presets_title=("52 preset in 12 categorie", "52 presets in 12 categories"),
+        presets=[("Pad", "Pads"), ("Arpeggi", "Arpeggios"), ("Sequenze", "Sequences"), ("Bassi", "Basses"), ("Lead", "Leads"), ("Keys", "Keys"),
+                 ("Brass", "Brass"), ("Droni", "Drones"), ("Rock", "Rock"), ("FX", "FX"), ("Poly classico", "Classic poly"), ("Vintage", "Vintage")],
     ),
     "tuna": dict(
         page="tuna.html", name="TUNA", sub="Precision Tuner", full="ERIN TUNA", short_name="TUNA", cat="utility", free=True,
@@ -388,7 +451,9 @@ def slide(k, p, first):
 
 
 CATS = f"""<div class="cats">
+  <a href="plugin.html?cat=synth">{ic("keys")}{t("Synth<br>& strumenti", "Synths<br>& instruments")}</a>
   <a href="plugin.html?cat=distortion">{ic("wave")}{t("Distorsione<br>& fuzz", "Distortion<br>& fuzz")}</a>
+  <a href="plugin.html?cat=dynamics">{ic("bolt")}{t("Dinamica<br>& clipper", "Dynamics<br>& clipping")}</a>
   <a href="plugin.html?cat=reverb">{ic("layers")}{t("Riverbero<br>& spazio", "Reverb<br>& space")}</a>
   <a href="plugin.html?cat=lofi">{ic("dial")}{t("Lo-fi<br>& texture", "Lo-fi<br>& texture")}</a>
   <a href="plugin.html?cat=utility">{ic("gear")}{t("Utility<br>& strumenti", "Utilities<br>& tools")}</a>
@@ -422,7 +487,7 @@ def card_btns(k, p):
             + f'<a class="btn ghost sm" href="tutorial.html">{ic("play", "ic sm")}Video</a>')
 
 
-ORDER = ["pf2", "verb", "crackle", "tuna"]
+ORDER = ["neon", "impact", "pf2", "verb", "crackle", "tuna"]
 PAID = [k for k in ORDER if not PLUGINS[k].get("free")]
 FREE = [k for k in ORDER if PLUGINS[k].get("free")]
 ALL_CARDS = "".join(plugin_card(k, PLUGINS[k]) for k in ORDER)
@@ -439,8 +504,8 @@ HOME = f"""<section class="hero">
     <div class="hero-left">
       <div class="kicker">ERIN SOUNDLAB</div>
       <h1>{t("Plugin audio<br>per musicisti<br>creativi", "Audio plugins<br>for creative<br>musicians")}</h1>
-      {t("ERIN Soundlab è il laboratorio dove nascono i plugin ERIN Audio: circuiti modellati componente per componente e stanze calcolate con l'acustica fisica, per chitarristi, bassisti, producer e sound designer.",
-         "ERIN Soundlab is the lab where ERIN Audio plugins are born: circuits modelled component by component and rooms computed with physical acoustics, for guitarists, bassists, producers and sound designers.", "p", "hero-p")}
+      {t("ERIN Soundlab è il laboratorio dove nascono i plugin ERIN Audio: circuiti modellati componente per componente, stanze calcolate con l'acustica fisica e ora anche un synth, per chitarristi, bassisti, producer e sound designer.",
+         "ERIN Soundlab is the lab where ERIN Audio plugins are born: circuits modelled component by component, rooms computed with physical acoustics and now a synth too, for guitarists, bassists, producers and sound designers.", "p", "hero-p")}
       {CATS}
     </div>
     <div class="hero-right">
@@ -568,7 +633,9 @@ PLUGIN = page_head("Plugin", "Plugins", "Strumenti audio per producer, chitarris
   <div class="wrap">
     <div class="filters" role="group" aria-label="Filtro">
       <button type="button" data-filter="all" aria-pressed="true">{t("Tutti", "All")}</button>
+      <button type="button" data-filter="synth" aria-pressed="false">Synth</button>
       <button type="button" data-filter="distortion" aria-pressed="false">{t("Distorsione", "Distortion")}</button>
+      <button type="button" data-filter="dynamics" aria-pressed="false">{t("Dinamica", "Dynamics")}</button>
       <button type="button" data-filter="lofi" aria-pressed="false">Lo-fi</button>
       <button type="button" data-filter="reverb" aria-pressed="false">{t("Riverbero", "Reverb")}</button>
       <button type="button" data-filter="utility" aria-pressed="false">Utility</button>
@@ -646,8 +713,8 @@ LICENZE = page_head("Licenze", "Licences", "Le condizioni d'uso dei plugin e i c
     <h2 id="freeware">{t("Licenza dei freeware", "Freeware licence")}</h2>
     {"".join(f"<h3>{t(hi, he)}</h3>" + t(pi, pe, "p") for hi, he, pi, pe in FREE_EULA)}
     <h2 id="plugin">{t("Plugin a pagamento", "Paid plugins")}</h2>
-    {t("La licenza di PF2 ed ERIN Verb è personale e vale per i tuoi computer; le condizioni complete arrivano con l'apertura del negozio e saranno pubblicate qui.",
-       "The PF2 and ERIN Verb licence is personal and covers your computers; the full terms come with the shop launch and will be published here.", "p")}
+    {t("La licenza dei plugin a pagamento (ERIN Neon, ERIN Impact, PF2 ed ERIN Verb) è personale e vale per i tuoi computer; le condizioni complete arrivano con l'apertura del negozio e saranno pubblicate qui.",
+       "The licence for the paid plugins (ERIN Neon, ERIN Impact, PF2 and ERIN Verb) is personal and covers your computers; the full terms come with the shop launch and will be published here.", "p")}
     <h2 id="terzi">{t("Componenti di terzi", "Third-party components")}</h2>
     {t("I plugin ERIN Audio sono costruiti con il framework JUCE, usato secondo la licenza JUCE 8 (livello Starter), e includono il kit di sviluppo VST 3, distribuito con la licenza MIT riportata qui sotto. VST è un marchio registrato di Steinberg Media Technologies GmbH.",
        "ERIN Audio plugins are built with the JUCE framework, used under the JUCE 8 licence (Starter tier), and include the VST 3 SDK, distributed under the MIT licence reproduced below. VST is a registered trademark of Steinberg Media Technologies GmbH.", "p")}
@@ -755,8 +822,8 @@ ABOUT = f"""<section class="about-hero">
 
 FAQ = [
     ("Quali sistemi sono supportati?", "Which systems are supported?",
-     "macOS (Apple Silicon e Intel) in formato VST3, AU e Standalone. I freeware ERIN TUNA ed ERIN Vinyl Crackle sono anche per Windows 10/11 (VST3 e Standalone); per PF2 ed ERIN Verb la versione Windows è in preparazione.",
-     "macOS (Apple Silicon and Intel) as VST3, AU and Standalone. The free ERIN TUNA and ERIN Vinyl Crackle also run on Windows 10/11 (VST3 and Standalone); the Windows version of PF2 and ERIN Verb is on the way."),
+     "macOS (Apple Silicon e Intel) in formato VST3, AU e Standalone. I freeware ERIN TUNA ed ERIN Vinyl Crackle sono anche per Windows 10/11 (VST3 e Standalone); per gli altri plugin la versione Windows è in preparazione.",
+     "macOS (Apple Silicon and Intel) as VST3, AU and Standalone. The free ERIN TUNA and ERIN Vinyl Crackle also run on Windows 10/11 (VST3 and Standalone); the Windows version of the other plugins is on the way."),
     ("Come installo un plugin?", "How do I install a plugin?",
      "Apri l'installer e segui i passaggi: i plugin vanno nelle cartelle standard. Poi riapri la DAW e cerca il produttore \"ERIN Audio\".",
      "Open the installer and follow the steps: the plugins go into the standard folders. Then reopen your DAW and look for the manufacturer \"ERIN Audio\"."),
@@ -806,8 +873,10 @@ PRIVACY = page_head("Privacy", "Privacy", "Come trattiamo i tuoi dati, in breve 
 </section>"""
 
 PAGES = [
-    ("index.html", "Plugin audio per musicisti creativi", "Audio plugins for creative musicians", HOME, "ERIN Soundlab: plugin audio per musicisti creativi. PF2 Parametric Fuzz, ERIN Verb e i freeware ERIN TUNA ed ERIN Vinyl Crackle."),
-    ("plugin.html", "Plugin", "Plugins", PLUGIN, "I plugin ERIN Audio: PF2 Parametric Fuzz, ERIN Verb, ERIN Vinyl Crackle ed ERIN TUNA."),
+    ("index.html", "Plugin audio per musicisti creativi", "Audio plugins for creative musicians", HOME, "ERIN Soundlab: plugin audio per musicisti creativi. ERIN Neon, ERIN Impact, PF2 Parametric Fuzz, ERIN Verb e i freeware ERIN TUNA ed ERIN Vinyl Crackle."),
+    ("plugin.html", "Plugin", "Plugins", PLUGIN, "I plugin ERIN Audio: ERIN Neon, ERIN Impact, PF2 Parametric Fuzz, ERIN Verb, ERIN Vinyl Crackle ed ERIN TUNA."),
+    ("neon.html", "ERIN Neon", "ERIN Neon", product_page("neon"), "ERIN Neon: synth analogico polifonico anni '80 con arpeggiatore, sequencer e sezione ROCK."),
+    ("impact.html", "ERIN Impact", "ERIN Impact", product_page("impact"), "ERIN Impact: clipper stereo a soglia adattiva per transiente con soffitto True Peak."),
     ("pf2.html", "PF2 Parametric Fuzz", "PF2 Parametric Fuzz", product_page("pf2"), "PF2 Parametric Fuzz: fuzz parametrico a valvola con modi Clean e Dirty."),
     ("verb.html", "ERIN Verb", "ERIN Verb", product_page("verb"), "ERIN Verb: riverbero a convoluzione e ibrido con 16 stanze progettate."),
     ("crackle.html", "ERIN Vinyl Crackle", "ERIN Vinyl Crackle", product_page("crackle"), "ERIN Vinyl Crackle: rumore di vinile, gommalacca, nastro e radio AM, gratis per macOS e Windows."),
@@ -825,11 +894,17 @@ PAGES = [
 # ------------------------------------------------------------------ SEO: titoli, descrizioni, dati strutturati
 SEO = {  # pagina: (titolo it, titolo en, descrizione it, descrizione en) — de/ja da i18n.py
     "index.html": ("Plugin audio per musicisti creativi", "Audio plugins for creative musicians",
-        "ERIN Soundlab crea plugin audio VST3, AU e Standalone per chitarristi e producer: PF2 Parametric Fuzz, ERIN Verb e i freeware ERIN TUNA e Vinyl Crackle.",
-        "ERIN Soundlab makes VST3, AU and Standalone audio plugins for guitarists and producers: PF2 Parametric Fuzz, ERIN Verb and the free ERIN TUNA and Vinyl Crackle."),
+        "ERIN Soundlab crea plugin audio VST3, AU e Standalone per chitarristi e producer: il synth ERIN Neon, il clipper ERIN Impact, PF2 Parametric Fuzz, ERIN Verb e i freeware ERIN TUNA e Vinyl Crackle.",
+        "ERIN Soundlab makes VST3, AU and Standalone audio plugins for guitarists and producers: the ERIN Neon synth, the ERIN Impact clipper, PF2 Parametric Fuzz, ERIN Verb and the free ERIN TUNA and Vinyl Crackle."),
     "plugin.html": ("Plugin audio VST3 e AU", "VST3 and AU audio plugins",
-        "Tutti i plugin ERIN Audio: fuzz parametrico a valvola, riverbero a convoluzione, rumore vinile lo-fi e accordatore. VST3, AU e Standalone.",
-        "All ERIN Audio plugins: valve parametric fuzz, convolution reverb, lo-fi vinyl noise and a tuner. VST3, AU and Standalone."),
+        "Tutti i plugin ERIN Audio: synth anni '80, clipper adattivo, fuzz parametrico a valvola, riverbero a convoluzione, rumore vinile lo-fi e accordatore. VST3, AU e Standalone.",
+        "All ERIN Audio plugins: '80s synth, adaptive clipper, valve parametric fuzz, convolution reverb, lo-fi vinyl noise and a tuner. VST3, AU and Standalone."),
+    "neon.html": ("ERIN Neon: synth analogico polifonico anni '80 (VST3, AU)", "ERIN Neon: '80s analog polyphonic synth (VST3, AU)",
+        "ERIN Neon è un synth polifonico dal suono anni '80 per pad, arpeggi e sequenze synthwave, con arpeggiatore, sequencer, sezione ROCK e 52 preset. VST3, AU, Standalone.",
+        "ERIN Neon is a polyphonic synth with an '80s sound for synthwave pads, arpeggios and sequences, with arpeggiator, sequencer, ROCK section and 52 presets. VST3, AU, Standalone."),
+    "impact.html": ("ERIN Impact: clipper adattivo per transienti (VST3, AU)", "ERIN Impact: adaptive transient clipper (VST3, AU)",
+        "ERIN Impact è un clipper stereo a soglia adattiva per transiente: modi Hard, Soft, Clean e Tube, oversampling fino a 16× e soffitto True Peak. VST3, AU, Standalone.",
+        "ERIN Impact is a stereo clipper with a per-transient adaptive threshold: Hard, Soft, Clean and Tube modes, up to 16× oversampling and a True Peak ceiling. VST3, AU, Standalone."),
     "pf2.html": ("PF2 Parametric Fuzz: plugin fuzz a valvola (VST3, AU)", "PF2 Parametric Fuzz: valve fuzz plugin (VST3, AU)",
         "PF2 è un fuzz parametrico a valvola simulato componente per componente: modo Clean per scolpire il tono, Dirty per un fuzz ricco e reattivo. VST3, AU, Standalone.",
         "PF2 is a valve parametric fuzz simulated component by component: Clean mode to sculpt your tone, Dirty for a rich, touch-sensitive fuzz. VST3, AU, Standalone."),
@@ -846,8 +921,8 @@ SEO = {  # pagina: (titolo it, titolo en, descrizione it, descrizione en) — de
         "Plugin gratuiti di ERIN Soundlab per macOS e Windows: l'accordatore ERIN TUNA e il generatore di rumore vinile ERIN Vinyl Crackle.",
         "Free plugins from ERIN Soundlab for macOS and Windows: the ERIN TUNA tuner and the ERIN Vinyl Crackle vinyl noise generator."),
     "download.html": ("Download di demo e freeware", "Download demos and freeware",
-        "Scarica le demo dei plugin ERIN Audio e i freeware completi per macOS e Windows: PF2, ERIN Verb, ERIN Vinyl Crackle ed ERIN TUNA.",
-        "Download ERIN Audio plugin demos and the full freeware for macOS and Windows: PF2, ERIN Verb, ERIN Vinyl Crackle and ERIN TUNA."),
+        "Scarica le demo dei plugin ERIN Audio e i freeware completi per macOS e Windows: ERIN Neon, ERIN Impact, PF2, ERIN Verb, ERIN Vinyl Crackle ed ERIN TUNA.",
+        "Download ERIN Audio plugin demos and the full freeware for macOS and Windows: ERIN Neon, ERIN Impact, PF2, ERIN Verb, ERIN Vinyl Crackle and ERIN TUNA."),
 }
 
 def _app(k, os_list):
@@ -867,6 +942,7 @@ def _ld(obj):
 LDJSON = {
     "index.html": _ld({"@context": "https://schema.org", "@type": "Organization", "name": "ERIN Soundlab", "alternateName": "ERIN Audio",
                        "url": BASE, "logo": BASE + "img/logo-erin-v2.png", "email": EMAIL, "sameAs": [v for v in SOCIAL.values() if v]}),
+    "neon.html": _ld(_app("neon", "macOS")), "impact.html": _ld(_app("impact", "macOS")),
     "pf2.html": _ld(_app("pf2", "macOS")), "verb.html": _ld(_app("verb", "macOS")),
     "crackle.html": _ld(_app("crackle", "macOS, Windows")), "tuna.html": _ld(_app("tuna", "macOS, Windows")),
 }

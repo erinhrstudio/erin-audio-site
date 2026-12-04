@@ -1,9 +1,9 @@
 # Sito ERIN Soundlab / ERIN Audio
 
 Sito statico in italiano, inglese, tedesco e giapponese che presenta i plugin ERIN Audio
-(ERIN PF2 Parametric Fuzz, ERIN Verb). Pubblicato con GitHub Pages dal branch `main`.
+(ERIN Neon, ERIN Impact, ERIN PF2 Parametric Fuzz, ERIN Verb e i freeware ERIN TUNA ed ERIN Vinyl Crackle). Pubblicato con GitHub Pages dal branch `main`.
 
-- Pagine: home, plugin (con filtri), PF2, ERIN Verb, freeware, demo, tutorial, shop, chi siamo, supporto.
+- Pagine: home, plugin (con filtri), ERIN Neon, ERIN Impact, PF2, ERIN Verb, ERIN TUNA, ERIN Vinyl Crackle, freeware, demo, tutorial, shop, chi siamo, supporto.
 - `i18n.py` contiene le traduzioni DE e JA (chiave = testo inglese).
 - `build.py` genera tutte le pagine `.html` (testi IT/EN, menu, piè di pagina):
   modifica lì i testi e lancia `python3 build.py`.

@@ -694,3 +694,145 @@ DE["This site uses no tracking cookies or analytics. It only remembers the langu
     "Diese Website verwendet keine Tracking-Cookies und keine Statistik-Tools. Sie merkt sich nur die gewählte Sprache, gespeichert in deinem Browser. Die Schriften liegen auf dieser Website: Kein externer Dienst erhält deine Daten."
 JA["This site uses no tracking cookies or analytics. It only remembers the language you pick, stored in your browser. Fonts are hosted on this site: no external service receives your data."] = \
     "このサイトはトラッキング Cookie やアクセス解析を使用しません。選択した言語だけをブラウザに保存します。フォントはこのサイト上でホストしており、外部サービスにデータが送られることはありません。"
+
+
+# ---- ERIN Neon ed ERIN Impact (04/12/2026)
+DE.update({
+    "Synths<br>& instruments": "Synths<br>& Instrumente",
+    "Dynamics<br>& clipping": "Dynamik<br>& Clipping",
+    "Dynamics": "Dynamik",
+    "ERIN Soundlab is the lab where ERIN Audio plugins are born: circuits modelled component by component, rooms computed with physical acoustics and now a synth too, for guitarists, bassists, producers and sound designers.":
+        "ERIN Soundlab ist das Labor, in dem die Plugins von ERIN Audio entstehen: Schaltungen, Bauteil für Bauteil modelliert, Räume, mit physikalischer Akustik berechnet, und jetzt auch ein Synth – für Gitarristen, Bassisten, Produzenten und Sounddesigner.",
+    "The licence for the paid plugins (ERIN Neon, ERIN Impact, PF2 and ERIN Verb) is personal and covers your computers; the full terms come with the shop launch and will be published here.":
+        "Die Lizenz der kostenpflichtigen Plugins (ERIN Neon, ERIN Impact, PF2 und ERIN Verb) ist persönlich und gilt für deine Computer; die vollständigen Bedingungen kommen mit dem Start des Shops und werden hier veröffentlicht.",
+    "macOS (Apple Silicon and Intel) as VST3, AU and Standalone. The free ERIN TUNA and ERIN Vinyl Crackle also run on Windows 10/11 (VST3 and Standalone); the Windows version of the other plugins is on the way.":
+        "macOS (Apple Silicon und Intel) als VST3, AU und Standalone. Die Gratis-Plugins ERIN TUNA und ERIN Vinyl Crackle laufen auch unter Windows 10/11 (VST3 und Standalone); die Windows-Version der anderen Plugins ist in Arbeit.",
+    # ERIN Neon
+    "Instruments · Synth": "Instrumente · Synth",
+    "Polyphonic analog synth with an '80s sound: synthwave pads, arpeggios and sequences, with a rock soul.":
+        "Polyphoner Analog-Synth mit 80er-Sound: Synthwave-Pads, Arpeggios und Sequenzen, mit einer Rock-Seele.",
+    "The first ERIN Audio instrument. Oscillators and a filter with analog character, an arpeggiator and sequencer synced to your DAW, chorus, tape echo and a ROCK section with overdrive, fuzz and octave.":
+        "Das erste Instrument von ERIN Audio. Oszillatoren und Filter mit analogem Charakter, Arpeggiator und Sequencer synchron zur DAW, Chorus, Bandecho und eine ROCK-Sektion mit Overdrive, Fuzz und Oktave.",
+    "Polyphonic synth, up to 16 voices": "Polyphoner Synth, bis zu 16 Stimmen",
+    "Arpeggiator and 16-step sequencer": "Arpeggiator und 16-Step-Sequencer",
+    "ROCK section and recordable GESTO": "ROCK-Sektion und aufnehmbare GESTO",
+    "Up to<br>16 voices": "Bis zu<br>16 Stimmen",
+    "Classic or<br>dual-oscillator": "Klassisch oder<br>zwei Oszillatoren",
+    "Arp and<br>16-step sequencer": "Arp und<br>16-Step-Sequencer",
+    "ROCK: OD<br>FUZZ, OCT": "ROCK: OD<br>FUZZ, OCT",
+    "52 presets<br>in 12 categories": "52 Presets<br>in 12 Kategorien",
+    "Neon nights": "Neonnächte",
+    "ERIN Neon is made for the sounds of '80s soundtracks: wide breathing pads, arpeggios running in time, sequenced basses and octave leads. Every voice has its own touch of analog drift, and the classic POLY engine sums saw, pulse and sub from a single oscillator like the polysynths of the era. Then the ROCK section pushes it somewhere else: overdrive, fuzz and octave before the chorus or after the effects, with clean lows in parallel. The NEON SCOPE shows the waveform and the filter over a neon city.":
+        "ERIN Neon ist für die Klänge der Soundtracks der 80er gemacht: breite, atmende Pads, Arpeggios im Takt, sequenzierte Bässe und Oktav-Leads. Jede Stimme hat ihren eigenen analogen Drift, und die klassische POLY-Engine summiert Saw, Pulse und Sub aus einem einzigen Oszillator wie die Polysynths jener Zeit. Dann treibt die ROCK-Sektion ihn woandershin: Overdrive, Fuzz und Oktave vor dem Chorus oder nach den Effekten, mit sauberen Bässen parallel. Der NEON SCOPE zeigt Wellenform und Filter über einer Neonstadt.",
+    "2 oscillators with hard sync, sub and noise, or classic POLY engine": "2 Oszillatoren mit Hard Sync, Sub und Rauschen, oder klassische POLY-Engine",
+    "4-pole filter with resonance and saturation, 4-position high-pass": "4-Pol-Filter mit Resonanz und Sättigung, Hochpass mit 4 Stellungen",
+    "Tempo-synced arpeggiator and 16-step sequencer, with swing": "Tempo-synchroner Arpeggiator und 16-Step-Sequencer, mit Swing",
+    "Shadow, Drone, Mutate and Lock for evolving arpeggios": "Shadow, Drone, Mutate und Lock für lebendige Arpeggios",
+    "ROCK: overdrive, fuzz and octave, ±12 semitone whammy, power chord": "ROCK: Overdrive, Fuzz und Oktave, Whammy ±12 Halbtöne, Powerchord",
+    "Chorus I / II, ping-pong tape echo, spring or hall, tempo-synced pump": "Chorus I / II, Ping-Pong-Bandecho, Feder- oder Saalhall, tempo-synchrones Pumpen",
+    "GESTO: one knob that opens everything up, recordable as a 2-bar loop": "GESTO: ein Regler, der alles öffnet, aufnehmbar als Loop über 2 Takte",
+    "VINTAGE, user presets, A/B, interface in Italian or English": "VINTAGE, eigene Presets, A/B, Oberfläche auf Italienisch oder Englisch",
+    "Arpeggiator and sequencer": "Arpeggiator und Sequencer",
+    "ROCK and SPACE": "ROCK und SPACE",
+    "Recordable GESTO": "Aufnehmbare GESTO",
+    "52 presets in 12 categories": "52 Presets in 12 Kategorien",
+    "Arpeggios": "Arpeggios", "Sequences": "Sequenzen", "Basses": "Bässe", "Drones": "Drones", "Classic poly": "Klassisch Poly",
+    # ERIN Impact
+    "Dynamics · Clipper": "Dynamik · Clipper",
+    "Adaptive-threshold stereo clipper: every transient loses the same amount of peak, loud or soft.":
+        "Stereo-Clipper mit adaptiver Schwelle: Jeder Transient verliert gleich viel Spitze, ob laut oder leise.",
+    "More loudness without flattening the groove. Impact Lock follows every hit and trims its peak by the amount you choose, Body Guard protects the low end and the True Peak ceiling keeps the output in check.":
+        "Mehr Lautheit, ohne den Groove plattzudrücken. Impact Lock folgt jedem Schlag und kappt seine Spitze um den gewählten Betrag, Body Guard schützt den Bassbereich und die True-Peak-Decke hält den Ausgang im Griff.",
+    "Impact Lock: per-transient adaptive threshold": "Impact Lock: adaptive Schwelle pro Transient",
+    "Hard, Soft, Clean and Tube": "Hard, Soft, Clean und Tube",
+    "Up to 16× oversampling and True Peak ceiling": "Bis zu 16× Oversampling und True-Peak-Decke",
+    "Adaptive<br>Impact Lock": "Adaptiver<br>Impact Lock",
+    "Oversampling<br>1× to 16×": "Oversampling<br>1× bis 16×",
+    "True Peak<br>ceiling": "True-Peak-<br>Decke",
+    "Body Guard<br>and Auto Gain": "Body Guard<br>und Auto Gain",
+    "The right peak, hit by hit": "Die richtige Spitze, Schlag für Schlag",
+    "A normal clipper cuts everything above the same threshold: loud hits lose a lot, soft ones nothing. ERIN Impact recognises every transient and moves the threshold with it, so each hit loses about the same number of dB and the groove's dynamics stay alive. Linear-phase oversampling and antialiasing keep the highs clean, and Delta lets you hear exactly what you're taking away.":
+        "Ein normaler Clipper schneidet alles über derselben Schwelle ab: Laute Schläge verlieren viel, leise gar nichts. ERIN Impact erkennt jeden Transienten und verschiebt die Schwelle mit ihm, sodass jeder Schlag etwa gleich viele dB verliert und die Dynamik des Grooves lebendig bleibt. Linearphasiges Oversampling und Antialiasing halten die Höhen sauber, und Delta lässt dich genau hören, was du wegnimmst.",
+    "Impact Lock: adaptive threshold for every transient": "Impact Lock: adaptive Schwelle für jeden Transienten",
+    "Hard, Soft, Clean and Tube modes": "Modi Hard, Soft, Clean und Tube",
+    "Linear-phase oversampling 1×, 2×, 4×, 8×, 16× with antialiasing": "Linearphasiges Oversampling 1×, 2×, 4×, 8×, 16× mit Antialiasing",
+    "Ceiling Off, Sample or True Peak": "Decke Off, Sample oder True Peak",
+    "Body Guard for the low end, from 40 to 300 Hz": "Body Guard für den Bassbereich, von 40 bis 300 Hz",
+    "Loudness-matched Auto Gain, Delta and Bypass": "Lautheitsangepasstes Auto Gain, Delta und Bypass",
+    "Mix, Softness and high-pass filter": "Mix, Softness und Hochpassfilter",
+    "Clipping meter in dB and true peak output": "Clipping-Anzeige in dB und True Peak am Ausgang",
+    "Clipping meter": "Clipping-Anzeige",
+    "Sample or True Peak ceiling": "Decke Sample oder True Peak",
+    "Modes and ceiling": "Modi und Decke",
+    "Ceiling Off": "Decke Off", "Sample ceiling": "Decke Sample", "True Peak ceiling": "Decke True Peak",
+})
+JA.update({
+    "Synths<br>& instruments": "シンセ<br>& 音源",
+    "Dynamics<br>& clipping": "ダイナミクス<br>& クリッパー",
+    "Dynamics": "ダイナミクス",
+    "ERIN Soundlab is the lab where ERIN Audio plugins are born: circuits modelled component by component, rooms computed with physical acoustics and now a synth too, for guitarists, bassists, producers and sound designers.":
+        "ERIN Soundlab は ERIN Audio のプラグインが生まれるラボです。部品ひとつひとつまでモデリングした回路、物理音響で計算した空間、そして新たにシンセも。ギタリスト、ベーシスト、プロデューサー、サウンドデザイナーのために。",
+    "The licence for the paid plugins (ERIN Neon, ERIN Impact, PF2 and ERIN Verb) is personal and covers your computers; the full terms come with the shop launch and will be published here.":
+        "有料プラグイン(ERIN Neon、ERIN Impact、PF2、ERIN Verb)のライセンスは個人用で、ご自身のコンピューターで使えます。詳しい条件はショップ開店時にここで公開します。",
+    "macOS (Apple Silicon and Intel) as VST3, AU and Standalone. The free ERIN TUNA and ERIN Vinyl Crackle also run on Windows 10/11 (VST3 and Standalone); the Windows version of the other plugins is on the way.":
+        "macOS(Apple Silicon / Intel)の VST3、AU、スタンドアロンに対応。無料の ERIN TUNA と ERIN Vinyl Crackle は Windows 10/11(VST3、スタンドアロン)でも動作します。そのほかのプラグインの Windows 版は準備中です。",
+    # ERIN Neon
+    "Instruments · Synth": "音源 · シンセ",
+    "Polyphonic analog synth with an '80s sound: synthwave pads, arpeggios and sequences, with a rock soul.":
+        "80年代サウンドのポリフォニック・アナログシンセ。シンセウェイヴのパッド、アルペジオ、シーケンスに、ロックの魂を。",
+    "The first ERIN Audio instrument. Oscillators and a filter with analog character, an arpeggiator and sequencer synced to your DAW, chorus, tape echo and a ROCK section with overdrive, fuzz and octave.":
+        "ERIN Audio 初のインストゥルメント。アナログの個性をもつオシレーターとフィルター、DAW に同期するアルペジエーターとシーケンサー、コーラス、テープエコー、そしてオーバードライブ、ファズ、オクターブの ROCK セクション。",
+    "Polyphonic synth, up to 16 voices": "最大16ボイスのポリシンセ",
+    "Arpeggiator and 16-step sequencer": "アルペジエーターと16ステップ・シーケンサー",
+    "ROCK section and recordable GESTO": "ROCK セクションと記録できる GESTO",
+    "Up to<br>16 voices": "最大<br>16ボイス",
+    "Classic or<br>dual-oscillator": "クラシック<br>または2オシレーター",
+    "Arp and<br>16-step sequencer": "アルペジオと<br>16ステップ",
+    "ROCK: OD<br>FUZZ, OCT": "ROCK: OD<br>FUZZ, OCT",
+    "52 presets<br>in 12 categories": "52プリセット<br>12カテゴリー",
+    "Neon nights": "ネオンの夜",
+    "ERIN Neon is made for the sounds of '80s soundtracks: wide breathing pads, arpeggios running in time, sequenced basses and octave leads. Every voice has its own touch of analog drift, and the classic POLY engine sums saw, pulse and sub from a single oscillator like the polysynths of the era. Then the ROCK section pushes it somewhere else: overdrive, fuzz and octave before the chorus or after the effects, with clean lows in parallel. The NEON SCOPE shows the waveform and the filter over a neon city.":
+        "ERIN Neon は80年代サウンドトラックの音のために生まれました。呼吸するように広がるパッド、テンポに乗って走るアルペジオ、シーケンスのベース、オクターブのリード。各ボイスにはそれぞれアナログらしい揺らぎがあり、クラシック POLY エンジンは当時のポリシンセのように1つのオシレーターからソウ、パルス、サブを合成します。さらに ROCK セクションが別の世界へ。オーバードライブ、ファズ、オクターブをコーラスの前またはエフェクトの後に置き、低域はクリーンなまま並列で残せます。NEON SCOPE はネオンの街の上に波形とフィルターを描きます。",
+    "2 oscillators with hard sync, sub and noise, or classic POLY engine": "ハードシンク付き2オシレーター、サブ、ノイズ、またはクラシック POLY エンジン",
+    "4-pole filter with resonance and saturation, 4-position high-pass": "レゾナンスとサチュレーション付き4ポール・フィルター、4ポジションのハイパス",
+    "Tempo-synced arpeggiator and 16-step sequencer, with swing": "テンポ同期のアルペジエーターと16ステップ・シーケンサー(スウィング付き)",
+    "Shadow, Drone, Mutate and Lock for evolving arpeggios": "変化するアルペジオのための Shadow、Drone、Mutate、Lock",
+    "ROCK: overdrive, fuzz and octave, ±12 semitone whammy, power chord": "ROCK: オーバードライブ、ファズ、オクターブ、±12半音のワーミー、パワーコード",
+    "Chorus I / II, ping-pong tape echo, spring or hall, tempo-synced pump": "コーラス I / II、ピンポン・テープエコー、スプリングまたはホール、テンポ同期のポンプ",
+    "GESTO: one knob that opens everything up, recordable as a 2-bar loop": "GESTO: ひとつのノブで全体を開き、2小節ループとして記録できます",
+    "VINTAGE, user presets, A/B, interface in Italian or English": "VINTAGE、ユーザープリセット、A/B、イタリア語または英語のインターフェース",
+    "Arpeggiator and sequencer": "アルペジエーターとシーケンサー",
+    "ROCK and SPACE": "ROCK と SPACE",
+    "Recordable GESTO": "記録できる GESTO",
+    "52 presets in 12 categories": "52プリセット・12カテゴリー",
+    "Pads": "パッド", "Arpeggios": "アルペジオ", "Sequences": "シーケンス", "Basses": "ベース", "Leads": "リード", "Keys": "キー",
+    "Brass": "ブラス", "Drones": "ドローン", "Rock": "ロック", "Classic poly": "クラシック・ポリ", "Vintage": "ヴィンテージ",
+    # ERIN Impact
+    "Dynamics · Clipper": "ダイナミクス · クリッパー",
+    "Adaptive-threshold stereo clipper: every transient loses the same amount of peak, loud or soft.":
+        "アダプティブ・スレッショルドのステレオ・クリッパー。強いトランジェントも弱いトランジェントも、同じだけピークを削ります。",
+    "More loudness without flattening the groove. Impact Lock follows every hit and trims its peak by the amount you choose, Body Guard protects the low end and the True Peak ceiling keeps the output in check.":
+        "グルーヴをつぶさずに音圧を上げる。Impact Lock が一打ごとに追従して選んだ量だけピークを削り、Body Guard が低域を守り、True Peak シーリングが出力を抑えます。",
+    "Impact Lock: per-transient adaptive threshold": "Impact Lock: トランジェントごとのアダプティブ・スレッショルド",
+    "Hard, Soft, Clean and Tube": "Hard、Soft、Clean、Tube",
+    "Up to 16× oversampling and True Peak ceiling": "最大16倍オーバーサンプリングと True Peak シーリング",
+    "Adaptive<br>Impact Lock": "アダプティブ<br>Impact Lock",
+    "Oversampling<br>1× to 16×": "オーバーサンプリング<br>1×〜16×",
+    "True Peak<br>ceiling": "True Peak<br>シーリング",
+    "Body Guard<br>and Auto Gain": "Body Guard と<br>Auto Gain",
+    "The right peak, hit by hit": "一打ごとに、ちょうどいいピークを",
+    "A normal clipper cuts everything above the same threshold: loud hits lose a lot, soft ones nothing. ERIN Impact recognises every transient and moves the threshold with it, so each hit loses about the same number of dB and the groove's dynamics stay alive. Linear-phase oversampling and antialiasing keep the highs clean, and Delta lets you hear exactly what you're taking away.":
+        "普通のクリッパーは同じスレッショルドより上をすべて削るので、強い打音は大きく削られ、弱い打音はまったく削られません。ERIN Impact はトランジェントを一つずつ認識してスレッショルドを一緒に動かすため、どの打音もほぼ同じ dB だけ削られ、グルーヴのダイナミクスが生きたまま残ります。リニアフェイズのオーバーサンプリングとアンチエイリアシングで高域はクリーン、Delta で削っている音そのものを聴けます。",
+    "Impact Lock: adaptive threshold for every transient": "Impact Lock: トランジェントごとのアダプティブ・スレッショルド",
+    "Hard, Soft, Clean and Tube modes": "Hard、Soft、Clean、Tube の4モード",
+    "Linear-phase oversampling 1×, 2×, 4×, 8×, 16× with antialiasing": "リニアフェイズ・オーバーサンプリング 1×、2×、4×、8×、16×(アンチエイリアシング付き)",
+    "Ceiling Off, Sample or True Peak": "シーリング Off、Sample、True Peak",
+    "Body Guard for the low end, from 40 to 300 Hz": "低域を守る Body Guard(40〜300 Hz)",
+    "Loudness-matched Auto Gain, Delta and Bypass": "ラウドネスを揃える Auto Gain、Delta、Bypass",
+    "Mix, Softness and high-pass filter": "Mix、Softness、ハイパスフィルター",
+    "Clipping meter in dB and true peak output": "dB 表示のクリッピングメーターと出力トゥルーピーク",
+    "Clipping meter": "クリッピングメーター",
+    "Sample or True Peak ceiling": "Sample または True Peak シーリング",
+    "Modes and ceiling": "モードとシーリング",
+    "Ceiling Off": "シーリング Off", "Sample ceiling": "Sample シーリング", "True Peak ceiling": "True Peak シーリング",
+})
